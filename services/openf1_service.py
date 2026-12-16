@@ -23,7 +23,7 @@ disk cache, so a transient outage cannot become a permanent empty page.
 """
 
 import logging
-import random
+from secrets import SystemRandom
 import threading
 import time
 from collections import deque
@@ -109,7 +109,7 @@ def _get(endpoint, params=None):
             log.warning("[OpenF1] %s failed (attempt %d): %s", endpoint, attempt + 1, type(exc).__name__)
             if attempt >= MAX_CONNECT_RETRIES:
                 return []
-            _sleep(1 + random.random() * 0.25)
+            _sleep(1 + SystemRandom().random() * 0.25)
             continue
 
         if resp.status_code == 429 or resp.status_code >= 500:
@@ -121,7 +121,7 @@ def _get(endpoint, params=None):
                 delay = float(retry_after) if retry_after else 2 ** attempt
             except ValueError:
                 delay = 2 ** attempt
-            _sleep(min(delay, 10) + random.random() * 0.25)
+            _sleep(max(0, min(delay, 10)) + SystemRandom().random() * 0.25)
             continue
 
         if resp.status_code == 404:

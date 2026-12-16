@@ -21,6 +21,10 @@ class User(UserMixin, db.Model):
 
 
 class SavedReplay(db.Model):
+    __table_args__ = (
+        db.Index("ix_replays_owner_created", "user_id", "created_at"),
+        db.CheckConstraint("year BETWEEN 1950 AND 2100", name="ck_replay_year"),
+    )
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     year = db.Column(db.Integer, nullable=False)

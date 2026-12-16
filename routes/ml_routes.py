@@ -156,7 +156,8 @@ def _current_season_history(year, round_num, history):
             continue
         try:
             res = fastf1_service.get_session_results(year, rnd, "R").results
-        except Exception:
+        except Exception as exc:
+            log.warning("Skipping unavailable session for %s (%s)", year, type(exc).__name__)
             continue
         race_date = event.get("Session5DateUtc")
         race_date = event["EventDate"] if race_date is None or pd.isna(race_date) else race_date

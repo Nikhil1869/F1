@@ -99,6 +99,7 @@ def chat():
     messages.append({"role": "user", "content": msg})
 
     try:
+        timeout = max(0.1, min(60.0, float(current_app.config["LLM_TIMEOUT"])))
         response = requests.post(
             current_app.config["LLM_API_URL"],
             headers={"Authorization": f"Bearer {api_key}"},
@@ -108,7 +109,7 @@ def chat():
                 "max_tokens": 200,
                 "temperature": 0.3,
             },
-            timeout=current_app.config.get("LLM_TIMEOUT", 20),
+            timeout=timeout,
         )
         response.raise_for_status()
         reply = response.json()["choices"][0]["message"]["content"]

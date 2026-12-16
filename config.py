@@ -113,6 +113,21 @@ def resolve_secret_key(raw=None, is_production=None):
     return value
 
 
+def database_uri(value):
+    from sqlalchemy.engine import make_url
+    from sqlalchemy.exc import ArgumentError
+
+    try:
+        url = make_url(value)
+        if url.drivername == "sqlite":
+            return value
+        if url.drivername in {"postgres", "postgresql", "postgresql+psycopg"} and url.database:
+            return url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)
+    except (ArgumentError, ValueError):
+        pass
+    raise RuntimeError("DATABASE_URL must reference SQLite or a named PostgreSQL database.")
+
+
 class Config:
     APP_ENV = APP_ENV
     IS_PRODUCTION = IS_PRODUCTION
@@ -128,9 +143,10 @@ class Config:
     REMEMBER_COOKIE_HTTPONLY = True
     REMEMBER_COOKIE_SECURE = IS_PRODUCTION
 
-    SQLALCHEMY_DATABASE_URI = os.getenv(
+    SQLALCHEMY_DATABASE_URI = database_uri(os.getenv(
         "DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "f1lab.db")
-    )
+    ))
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Accounts exist only for saved replays. On free hosting the disk is
@@ -192,7 +208,7 @@ def resolve_accounts_enabled(database_uri, is_production=None, raw=None):
     is_production = IS_PRODUCTION if is_production is None else is_production
     raw = os.getenv("ACCOUNTS_ENABLED") if raw is None else raw
     enabled = (not is_production) if raw in (None, "") else str(raw).strip().lower() in {"1", "true", "yes", "on"}
-    if enabled and is_production and str(database_uri).startswith("sqlite"):
+    if enabled and is_production and not str(database_uri).startswith(("postgresql://", "postgresql+psycopg://", "postgres://")):
         raise RuntimeError(
             "ACCOUNTS_ENABLED=true needs a durable database in production. Set DATABASE_URL to a "
             "PostgreSQL database (and install psycopg), or leave accounts disabled."

@@ -10,6 +10,8 @@ templates deleted in the Next.js migration and always returned HTTP 500.
 import logging
 import re
 
+from sqlalchemy.exc import IntegrityError
+
 from flask import Blueprint, current_app, jsonify, request, session
 from flask_login import current_user, login_required, login_user, logout_user
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -43,7 +45,9 @@ MAX_PASSWORD_LENGTH = 128
 
 def _credentials():
     data = request.get_json(silent=True) or {}
-    username = str(data.get("username", "")).strip()
+    if any(not isinstance(data.get(k, ""), str) for k in ("username", "password")):
+        raise ValidationError("Credentials must be strings.", "username")
+    username = data.get("username", "").strip()
     password = str(data.get("password", ""))
     return username, password
 
@@ -85,7 +89,13 @@ def api_register():
     user = User(username=username)
     user.set_password(password)
     db.session.add(user)
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        if User.query.filter_by(username=username).first():
+            return jsonify({"error": "Username already taken."}), 409
+        raise
     session.clear()
     session.permanent = True
     login_user(user)
@@ -114,10 +124,17 @@ def api_me():
 def save_replay():
     data = request.get_json(silent=True) or {}
     try:
-        year = int(data.get("year"))
+        raw = str(data.get("year"))
+        if not re.fullmatch(r"[0-9]{4}", raw) or not 1950 <= int(raw) <= 2100:
+            raise ValueError
+        year = int(raw)
     except (TypeError, ValueError):
         raise ValidationError("'year' must be a whole number.", "year")
-    event_name = str(data.get("eventName", "")).strip()[:120]
+    for key, limit in (("eventName", 120), ("label", 200)):
+        value = data.get(key, "")
+        if not isinstance(value, str) or len(value) > limit:
+            raise ValidationError(f"{key} must be text up to {limit} characters.", key)
+    event_name = data.get("eventName", "").strip()
     label = str(data.get("label", "")).strip()[:200]
     if not event_name:
         raise ValidationError("'eventName' is required.", "eventName")

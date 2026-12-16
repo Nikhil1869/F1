@@ -141,7 +141,7 @@ def _maybe_gzip(resp):
     """Compress JSON bodies over 1 KB when the client accepts gzip (telemetry: ~73% smaller)."""
     if (resp.status_code != 200 or resp.direct_passthrough or resp.mimetype != "application/json"
             or "Content-Encoding" in resp.headers
-            or "gzip" not in request.headers.get("Accept-Encoding", "").lower()):
+            or request.accept_encodings["gzip"] <= 0):
         return
     data = resp.get_data()
     if len(data) < GZIP_MIN_BYTES:
@@ -163,6 +163,11 @@ def _register_request_hooks(app):
         if (request.method in _MUTATING and request.path.startswith("/api/")
                 and (request.content_length or 0) > 0 and not request.is_json):
             return jsonify({"error": "Requests with a body must use Content-Type: application/json."}), 415
+        if request.method in _MUTATING and request.path.startswith("/api/"):
+            if request.headers.get("Sec-Fetch-Site") == "cross-site":
+                return jsonify({"error": "Cross-site changes are forbidden."}), 403
+            if request.is_json and request.get_data() and not isinstance(request.get_json(silent=True), dict):
+                return jsonify({"error": "A valid JSON object is required."}), 400
         return None
 
     @app.after_request
@@ -177,6 +182,8 @@ def _register_request_hooks(app):
             resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
         if resp.status_code >= 400:
             resp.headers["Cache-Control"] = "no-store"
+        if request.path.startswith(("/api/auth/", "/api/replays/", "/api/chat")):
+            resp.headers["Cache-Control"] = "private, no-store"
         _maybe_gzip(resp)
         elapsed = time.monotonic() - getattr(g, "started", time.monotonic())
         if request.path.startswith("/api/"):
@@ -201,7 +208,9 @@ def _register_ops_routes(app):
 
     started = time.time()
 
+    @app.get("/health")
     @app.get("/api/health")
+    @limiter.exempt
     def health():
         """Liveness: the process is up and serving. Never calls a provider."""
         return jsonify({"status": "ok", "version": API_VERSION, "commit": GIT_SHA,
@@ -214,7 +223,9 @@ def _register_ops_routes(app):
                         # For post-deployment checks: did this request come through the website?
                         "viaTrustedProxy": bool(request.environ.get("f1lab.via_trusted_proxy"))})
 
+    @app.get("/ready")
     @app.get("/api/ready")
+    @limiter.exempt
     def ready():
         """
         Readiness: can this instance do its job? Critical checks are local
@@ -225,7 +236,7 @@ def _register_ops_routes(app):
         from services.fastf1_service import job_counts
 
         checks = {}
-        probe = os.path.join(CACHE_DIR, f".ready-{os.getpid()}")
+        probe = os.path.join(CACHE_DIR, f".ready-{uuid.uuid4().hex}")
         try:
             os.makedirs(CACHE_DIR, exist_ok=True)
             with open(probe, "w", encoding="ascii") as fh:
@@ -240,7 +251,8 @@ def _register_ops_routes(app):
 
             from models import db
             try:
-                db.session.execute(text("SELECT 1"))
+                db.session.execute(text('SELECT id FROM "user" LIMIT 0'))
+                db.session.execute(text("SELECT user_id FROM saved_replay LIMIT 0"))
                 checks["database"] = {"ok": True, "critical": True}
             except Exception as exc:
                 checks["database"] = {"ok": False, "critical": True, "error": type(exc).__name__}
@@ -366,7 +378,7 @@ def create_app(config_object=Config, overrides=None):
     _register_request_hooks(app)
     _register_blueprints(app)
 
-    if app.config["ACCOUNTS_ENABLED"]:
+    if app.config["ACCOUNTS_ENABLED"] and not app.config.get("IS_PRODUCTION"):
         with app.app_context():
             db.create_all()
 
@@ -383,4 +395,6 @@ app = create_app()
 
 
 if __name__ == "__main__":
+    if app.config["IS_PRODUCTION"]:
+        raise SystemExit("Use gunicorn -c gunicorn.conf.py app:app in production.")
     app.run(host="127.0.0.1", port=5000, debug=app.config["DEBUG"], threaded=True)

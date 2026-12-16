@@ -18,15 +18,17 @@ never logged. Requests that fail the check fall back to the safe one-hop rule.
 import hmac
 
 ORIGIN_HEADER = "HTTP_X_ORIGIN_SECRET"
-ALWAYS_ALLOWED = ("/api/health", "/api/ready")
+ALWAYS_ALLOWED = ("/api/health", "/api/ready", "/health", "/ready")
 
 
 class ClientIPMiddleware:
-    def __init__(self, app, trusted_hops=0, origin_secret="", require_secret=False):
+    def __init__(self, app, trusted_hops=0, origin_secret=None, require_secret=False):
         self.app = app
         self.trusted_hops = max(0, int(trusted_hops))
         self.origin_secret = origin_secret or ""
-        self.require_secret = bool(require_secret and origin_secret)
+        if require_secret and len(self.origin_secret.strip()) < 32:
+            raise RuntimeError("REQUIRE_ORIGIN_SECRET requires ORIGIN_SECRET with at least 32 characters.")
+        self.require_secret = require_secret
 
     def __call__(self, environ, start_response):
         supplied = environ.pop(ORIGIN_HEADER, "")

@@ -18,6 +18,8 @@ import os
 
 bind = f"0.0.0.0:{os.getenv('PORT', '5000')}"
 workers = int(os.getenv("WEB_CONCURRENCY", "1"))
+if workers != 1:
+    raise RuntimeError("Use one worker until session and job state are shared across processes.")
 worker_class = "gthread"
 threads = int(os.getenv("GUNICORN_THREADS", "8"))
 timeout = int(os.getenv("GUNICORN_TIMEOUT", "120"))
@@ -31,6 +33,7 @@ keepalive = 5
 max_requests = int(os.getenv("GUNICORN_MAX_REQUESTS", "10000"))
 max_requests_jitter = 1000
 accesslog = "-"
+access_log_format = '%(h)s %(m)s %(U)s %(s)s %(D)s'
 errorlog = "-"
 loglevel = os.getenv("GUNICORN_LOGLEVEL", "info")
 forwarded_allow_ips = os.getenv("FORWARDED_ALLOW_IPS", "*")

@@ -78,7 +78,8 @@ def _get_season_results(year):
             ]
             available = [c for c in cols if c in results.columns]
             frames.append(results[available])
-        except Exception:
+        except Exception as exc:
+            log.warning("Skipping unavailable session for %s (%s)", year, type(exc).__name__)
             continue
 
     if not frames:

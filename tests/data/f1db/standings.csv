@@ -1,0 +1,102 @@
+year,afterRound,kind,position,entry,points
+2024,24,driver,1,VER,437.0
+2024,24,driver,2,NOR,374.0
+2024,24,driver,3,LEC,356.0
+2024,24,driver,4,PIA,292.0
+2024,24,driver,5,SAI,290.0
+2024,24,driver,6,RUS,245.0
+2024,24,driver,7,HAM,223.0
+2024,24,driver,8,PER,152.0
+2024,24,driver,9,ALO,70.0
+2024,24,driver,10,GAS,42.0
+2024,24,driver,11,HUL,41.0
+2024,24,driver,12,TSU,30.0
+2024,24,driver,13,STR,24.0
+2024,24,driver,14,OCO,23.0
+2024,24,driver,15,MAG,16.0
+2024,24,driver,16,ALB,12.0
+2024,24,driver,17,RIC,12.0
+2024,24,driver,18,BEA,7.0
+2024,24,driver,19,COL,5.0
+2024,24,driver,20,ZHO,4.0
+2024,24,driver,21,LAW,4.0
+2024,24,driver,22,BOT,0.0
+2024,24,driver,23,SAR,0.0
+2024,24,driver,24,DOO,0.0
+2024,24,constructor,1,McLaren,666.0
+2024,24,constructor,2,Ferrari,652.0
+2024,24,constructor,3,Red Bull,589.0
+2024,24,constructor,4,Mercedes,468.0
+2024,24,constructor,5,Aston Martin,94.0
+2024,24,constructor,6,Alpine,65.0
+2024,24,constructor,7,Haas,58.0
+2024,24,constructor,8,RB,46.0
+2024,24,constructor,9,Williams,17.0
+2024,24,constructor,10,Kick Sauber,4.0
+2025,24,driver,1,NOR,423.0
+2025,24,driver,2,VER,421.0
+2025,24,driver,3,PIA,410.0
+2025,24,driver,4,RUS,319.0
+2025,24,driver,5,LEC,242.0
+2025,24,driver,6,HAM,156.0
+2025,24,driver,7,ANT,150.0
+2025,24,driver,8,ALB,73.0
+2025,24,driver,9,SAI,64.0
+2025,24,driver,10,ALO,56.0
+2025,24,driver,11,HUL,51.0
+2025,24,driver,12,HAD,51.0
+2025,24,driver,13,BEA,41.0
+2025,24,driver,14,LAW,38.0
+2025,24,driver,15,OCO,38.0
+2025,24,driver,16,STR,33.0
+2025,24,driver,17,TSU,33.0
+2025,24,driver,18,GAS,22.0
+2025,24,driver,19,BOR,19.0
+2025,24,driver,20,COL,0.0
+2025,24,driver,21,DOO,0.0
+2025,24,constructor,1,McLaren,833.0
+2025,24,constructor,2,Mercedes,469.0
+2025,24,constructor,3,Red Bull,451.0
+2025,24,constructor,4,Ferrari,398.0
+2025,24,constructor,5,Williams,137.0
+2025,24,constructor,6,Racing Bulls,92.0
+2025,24,constructor,7,Aston Martin,89.0
+2025,24,constructor,8,Haas,79.0
+2025,24,constructor,9,Kick Sauber,70.0
+2025,24,constructor,10,Alpine,22.0
+2026,22,driver,1,ANT,427.0
+2026,22,driver,2,VER,316.0
+2026,22,driver,3,RUS,282.0
+2026,22,driver,4,HAM,275.0
+2026,22,driver,5,NOR,274.0
+2026,22,driver,6,LEC,256.0
+2026,22,driver,7,PIA,182.0
+2026,22,driver,8,HAD,126.0
+2026,22,driver,9,LAW,91.0
+2026,22,driver,10,GAS,52.0
+2026,22,driver,11,LIN,38.0
+2026,22,driver,12,COL,35.0
+2026,22,driver,13,BEA,23.0
+2026,22,driver,14,BOR,15.0
+2026,22,driver,15,HUL,14.0
+2026,22,driver,16,SAI,11.0
+2026,22,driver,17,OCO,7.0
+2026,22,driver,18,ALO,7.0
+2026,22,driver,19,ALB,5.0
+2026,22,driver,20,TSU,1.0
+2026,22,driver,21,HIR,1.0
+2026,22,driver,22,STR,0.0
+2026,22,driver,23,BOT,0.0
+2026,22,driver,24,PER,0.0
+2026,22,driver,25,CAM,0.0
+2026,22,constructor,1,Mercedes,709.0
+2026,22,constructor,2,Ferrari,531.0
+2026,22,constructor,3,Red Bull,456.0
+2026,22,constructor,4,McLaren,456.0
+2026,22,constructor,5,Racing Bulls,116.0
+2026,22,constructor,6,Alpine,87.0
+2026,22,constructor,7,Haas,31.0
+2026,22,constructor,8,Audi,29.0
+2026,22,constructor,9,Williams,16.0
+2026,22,constructor,10,Aston Martin,7.0
+2026,22,constructor,11,Cadillac,0.0

@@ -13,6 +13,9 @@ export const CHART_COLORS = [
 ];
 
 export const TEAM_COLORS = {
+  'Racing Bulls': '#6692FF',
+  'Audi': '#B2BCC2',
+  'Cadillac': '#C5A46D',
   'Red Bull Racing': '#3671C6',
   'Ferrari': '#E8002D',
   'Mercedes': '#27F4D2',
@@ -29,15 +32,28 @@ export const TEAM_COLORS = {
 
 export const DRIVERS = ['VER', 'HAM', 'LEC', 'NOR', 'SAI', 'PIA', 'ALO', 'RUS', 'PER', 'STR'];
 
+/** First season with FastF1 lap/telemetry data. */
+export const FIRST_SEASON = 2018;
+
+/** Seasons from the current year back to `from` (newest first). */
+export function seasonOptions(from = FIRST_SEASON) {
+  const current = new Date().getUTCFullYear();
+  const years = [];
+  for (let y = current; y >= from; y -= 1) years.push(y);
+  return years;
+}
+
 export const NAV_ITEMS = [
   { href: '/', label: 'Race Data', icon: '📊' },
   { href: '/telemetry', label: 'Telemetry', icon: '🏎️' },
   { href: '/predictions', label: 'ML Baseline', icon: '🤖' },
-  { href: '/advanced', label: 'ML Advanced', icon: '🧠' },
+  { href: '/advanced', label: 'Model Card', icon: '🧠' },
   { href: '/engineer', label: 'AI Engineer', icon: '💬' },
   { href: '/season', label: 'Season', icon: '🏆' },
   { href: '/fantasy', label: 'Fantasy F1', icon: '🎮' },
   { href: '/h2h', label: 'Head to Head', icon: '⚔️' },
+  { href: '/strategy', label: 'Strategy', icon: '🛞' },
+  { href: '/radar', label: 'Radar', icon: '🕸️' },
   { href: '/laptimes', label: 'Lap Times', icon: '⏱️' },
   { href: '/calendar', label: 'Calendar', icon: '📅' },
   { href: '/replay', label: 'Race Replay', icon: '🏁' },

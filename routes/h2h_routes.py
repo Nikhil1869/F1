@@ -1,23 +1,48 @@
+"""
+Head-to-head comparison of two drivers across one season of Grand Prix
+results (sprint races are not included in these statistics).
+"""
+
+import logging
+import time
 import warnings
 
 import numpy as np
 import pandas as pd
 from flask import Blueprint, jsonify, request
 
+from extensions import expensive_limit, limiter
+from services.cache_service import MemoryCache, ttl_for_season
 from services.data_provider import provider
 from services.fastf1_service import load_sessions_concurrent
+from services.validation import ValidationError, parse_driver_code, parse_year
+from services.provenance import DataStatus, provenance, unavailable_body
 
 warnings.filterwarnings("ignore")
+log = logging.getLogger(__name__)
 
 h2h_bp = Blueprint("h2h", __name__, url_prefix="/api/h2h")
 
-_h2h_cache = {}
+_h2h_cache = MemoryCache(max_entries=8)
+_INCOMPLETE_TTL = 5 * 60
+
+METRIC_NOTES = {
+    "wins": "Grand Prix wins (P1 finishes).",
+    "podiums": "Top-three Grand Prix finishes.",
+    "avgFinish": "Mean classified finishing position (lower is better).",
+    "avgGrid": "Mean starting grid slot, excluding pit-lane starts (lower is better).",
+    "points": "Points from Grand Prix results only — sprint points are not included here.",
+    "dnfs": "Races not finished, from the official status text (lapped finishers count as finished).",
+    "bestFinish": "Best finishing position of the season.",
+    "headToHead": "Races where both drivers were classified and one finished ahead of the other.",
+}
 
 
 def _get_season_results(year):
     cache_key = f"h2h_season_{year}"
-    if cache_key in _h2h_cache:
-        return _h2h_cache[cache_key]
+    cached = _h2h_cache.get(cache_key)
+    if cached is not None and (cached["expires"] is None or time.monotonic() < cached["expires"]):
+        return cached["df"]
 
     schedule = provider.get_event_schedule(year)
 
@@ -35,7 +60,7 @@ def _get_season_results(year):
 
     # Load all sessions concurrently
     round_nums = [int(e["RoundNumber"]) for e in completed_events]
-    sessions = load_sessions_concurrent(year, round_nums, max_workers=4)
+    sessions = load_sessions_concurrent(year, round_nums, max_workers=4, results_only=True)
 
     frames = []
     for event in completed_events:
@@ -57,14 +82,20 @@ def _get_season_results(year):
             continue
 
     if not frames:
-        return pd.DataFrame()
+        # Races have happened but none could be loaded: the provider is down,
+        # which is different from "no data" (404). Callers turn this into 503.
+        raise RuntimeError(f"No race results could be loaded for {year}")
 
     df = pd.concat(frames, ignore_index=True)
     for col in ("Position", "Points", "GridPosition"):
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    _h2h_cache[cache_key] = df
+    complete = len(sessions) == len(round_nums)
+    df.attrs["complete"] = complete
+    # An incomplete season (some rounds failed to load) is only kept briefly.
+    ttl = ttl_for_season(year) if complete else _INCOMPLETE_TTL
+    _h2h_cache.set(cache_key, {"df": df, "expires": None if ttl is None else time.monotonic() + ttl})
     return df
 
 
@@ -75,6 +106,7 @@ def _compute_radar(driver_df, all_df):
 
     positions = driver_df["Position"].dropna()
     grids = driver_df["GridPosition"].dropna()
+    grids = grids[grids > 0]  # 0 = pit-lane start
 
     # Speed: Based on average finish (lower = better)
     avg_finish = positions.mean() if len(positions) > 0 else 20
@@ -97,9 +129,11 @@ def _compute_radar(driver_df, all_df):
     pts_per_race = total_points / max(races, 1)
     race_pace = max(0, min(100, pts_per_race / 25 * 100))
 
-    # Overtaking: Based on positions gained (grid → finish)
-    gains = grids.values - positions.values[:len(grids)]
-    avg_gain = np.mean(gains) if len(gains) > 0 else 0
+    # Overtaking: positions gained per race (grid and finish from the same row)
+    paired = driver_df.dropna(subset=["GridPosition", "Position"])
+    paired = paired[paired["GridPosition"] > 0]
+    gains = (paired["GridPosition"] - paired["Position"]).to_numpy()
+    avg_gain = float(np.mean(gains)) if len(gains) > 0 else 0.0
     overtaking = max(0, min(100, 50 + avg_gain * 5))
 
     return {
@@ -115,23 +149,25 @@ def _compute_stats(driver_df):
     """Compute aggregate stats for a driver."""
     positions = driver_df["Position"].dropna()
     grids = driver_df["GridPosition"].dropna()
+    grids = grids[grids > 0]
 
     wins = int((positions == 1).sum())
     podiums = int((positions <= 3).sum())
-    avg_finish = round(float(positions.mean()), 1) if len(positions) > 0 else 0
-    avg_grid = round(float(grids.mean()), 1) if len(grids) > 0 else 0
+    # None (not 0) when there is no data, so the UI never shows a fake "P0".
+    avg_finish = round(float(positions.mean()), 1) if len(positions) > 0 else None
+    avg_grid = round(float(grids.mean()), 1) if len(grids) > 0 else None
     total_points = float(driver_df["Points"].sum())
     races = len(driver_df)
 
     dnfs = 0
     if "Status" in driver_df.columns:
-        finished_statuses = ["Finished"]
-        for s in driver_df["Status"].dropna():
-            s_str = str(s)
-            if s_str not in finished_statuses and "Lap" not in s_str:
+        for status in driver_df["Status"].dropna():
+            s_str = str(status)
+            # "Finished", "+1 Lap", "+2 Laps" and "Lapped" are all classified finishes.
+            if s_str != "Finished" and "Lap" not in s_str:
                 dnfs += 1
 
-    best_finish = int(positions.min()) if len(positions) > 0 else 0
+    best_finish = int(positions.min()) if len(positions) > 0 else None
 
     return {
         "wins": wins,
@@ -148,29 +184,8 @@ def _compute_stats(driver_df):
 @h2h_bp.route("/drivers")
 def list_drivers():
     """List all drivers for a given season."""
-    year = request.args.get("year", 2024, type=int)
+    year = parse_year(request.args, default=2024)
     try:
-        # Try OpenF1 first: get drivers from the first race session (instant)
-        from services import openf1_service
-        schedule = openf1_service.get_event_schedule(year)
-        if schedule:
-            # Find the first event with a session_key
-            for ev in schedule:
-                sk = ev.get("session_key")
-                if sk:
-                    drivers_data = openf1_service.get_drivers(sk)
-                    if drivers_data:
-                        drivers = []
-                        for d in drivers_data:
-                            drivers.append({
-                                "driver": d.get("name_acronym", "???"),
-                                "team": d.get("team_name", "Unknown"),
-                            })
-                        drivers.sort(key=lambda d: d["driver"])
-                        return jsonify({"drivers": drivers, "year": year})
-                    break
-
-        # Fallback: load full season from FastF1
         df = _get_season_results(year)
         if df.empty:
             return jsonify({"drivers": []})
@@ -182,17 +197,21 @@ def list_drivers():
             drivers.append({"driver": drv, "team": team})
 
         drivers.sort(key=lambda d: d["driver"])
-        return jsonify({"drivers": drivers, "year": year})
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+        return jsonify({"drivers": drivers, "year": year, "dataSource": "FastF1"})
+    except Exception:
+        log.exception("H2H driver list failed for %s", year)
+        return jsonify({"error": "Could not load the driver list right now."}), 503
 
 
 @h2h_bp.route("/compare")
+@limiter.limit(expensive_limit)
 def compare():
     """Compare two drivers head-to-head for a season."""
-    year = request.args.get("year", 2024, type=int)
-    d1 = request.args.get("d1", "VER")
-    d2 = request.args.get("d2", "NOR")
+    year = parse_year(request.args, default=2024)
+    d1 = parse_driver_code(request.args, "d1", "VER")
+    d2 = parse_driver_code(request.args, "d2", "NOR")
+    if d1 == d2:
+        raise ValidationError("Choose two different drivers.", "d2")
 
     try:
         df = _get_season_results(year)
@@ -254,7 +273,13 @@ def compare():
             "d2": {"code": d2, "team": team2, "stats": stats2, "radar": radar2},
             "raceByRace": race_by_race,
             "headToHead": {"d1Wins": h2h_d1_wins, "d2Wins": h2h_d2_wins},
+            "teammates": bool(team1 == team2),
+            "seasonComplete": bool(df.attrs.get("complete", True)),
+            "metricNotes": METRIC_NOTES,
+            "dataSource": "FastF1 race classifications",
+            "provenance": provenance(DataStatus.HISTORICAL, "FastF1 race classifications"),
         })
 
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    except Exception:
+        log.exception("H2H compare failed for %s %s vs %s", year, d1, d2)
+        return jsonify(unavailable_body("Could not compare these drivers right now.", "FastF1")), 503

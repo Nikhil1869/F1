@@ -24,7 +24,7 @@ export default function PredictionsList({ predictions = [], showForm = false }) 
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-bold text-sm uppercase truncate">{p.driver}</div>
-              <div className="text-[0.7rem] text-[#5e5e75] uppercase tracking-wide truncate">
+              <div className="text-[0.7rem] text-[#8c8ca3] uppercase tracking-wide truncate">
                 {p.team}{formText}
               </div>
             </div>

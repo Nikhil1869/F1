@@ -19,6 +19,7 @@ env/
 # ── Node / Frontend (global — catches any nesting depth) ─────────────────
 node_modules/
 .next/
+.next-e2e/
 .swc/
 
 # ── FastF1 / data caches (large binary files — keep folders via .gitkeep)
@@ -56,3 +57,22 @@ desktop.ini
 # ── AI assistant config (not project code) ───────────────────────────────
 CLAUDE.md
 AGENTS.md
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+.f1db/
+
+.venv-*/
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.db-*
+.vercel/
+*.pem
+*.key
+*.zip
+*.dump
+.local/
+.ruff_cache/

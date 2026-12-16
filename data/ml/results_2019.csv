@@ -1,0 +1,421 @@
+year,round,date,event,driver,team,grid,position,points,status
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,BOT,Mercedes,2,1.0,26.0,1
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,HAM,Mercedes,1,2.0,18.0,2
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,VER,Red Bull,4,3.0,15.0,3
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,VET,Ferrari,3,4.0,12.0,4
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,LEC,Ferrari,5,5.0,10.0,5
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,MAG,Haas,7,6.0,8.0,6
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,HUL,Renault,11,7.0,6.0,7
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,RAI,Alfa Romeo,9,8.0,4.0,8
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,STR,Racing Point,16,9.0,2.0,9
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,KVY,Toro Rosso,15,10.0,1.0,10
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,GAS,Red Bull,17,11.0,0.0,11
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,NOR,McLaren,8,12.0,0.0,12
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,PER,Racing Point,10,13.0,0.0,13
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,ALB,Toro Rosso,13,14.0,0.0,14
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,GIO,Alfa Romeo,14,15.0,0.0,15
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,RUS,Williams,19,16.0,0.0,16
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,KUB,Williams,20,17.0,0.0,17
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,GRO,Haas,6,,0.0,Wheel
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,RIC,Renault,12,,0.0,Accident damage
+2019,1,2019-03-17T12:00:00Z,Australian Grand Prix,SAI,McLaren,18,,0.0,Power unit
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,HAM,Mercedes,3,1.0,25.0,1
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,BOT,Mercedes,4,2.0,18.0,2
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,LEC,Ferrari,1,3.0,16.0,3
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,VER,Red Bull,5,4.0,12.0,4
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,VET,Ferrari,2,5.0,10.0,5
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,NOR,McLaren,9,6.0,8.0,6
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,RAI,Alfa Romeo,8,7.0,6.0,7
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,GAS,Red Bull,13,8.0,4.0,8
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,ALB,Toro Rosso,12,9.0,2.0,9
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,PER,Racing Point,14,10.0,1.0,10
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,GIO,Alfa Romeo,16,11.0,0.0,11
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,KVY,Toro Rosso,15,12.0,0.0,12
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,MAG,Haas,6,13.0,0.0,13
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,STR,Racing Point,18,14.0,0.0,14
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,RUS,Williams,19,15.0,0.0,15
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,KUB,Williams,20,16.0,0.0,16
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,HUL,Renault,17,17.0,0.0,Power unit
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,RIC,Renault,10,18.0,0.0,Power loss
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,SAI,McLaren,7,19.0,0.0,Gearbox
+2019,2,2019-03-31T12:00:00Z,Bahrain Grand Prix,GRO,Haas,11,,0.0,Collision damage
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,HAM,Mercedes,2,1.0,25.0,1
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,BOT,Mercedes,1,2.0,18.0,2
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,VET,Ferrari,3,3.0,15.0,3
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,VER,Red Bull,5,4.0,12.0,4
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,LEC,Ferrari,4,5.0,10.0,5
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,GAS,Red Bull,6,6.0,9.0,6
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,RIC,Renault,7,7.0,6.0,7
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,PER,Racing Point,12,8.0,4.0,8
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,RAI,Alfa Romeo,13,9.0,2.0,9
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,ALB,Toro Rosso,0,10.0,1.0,10
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,GRO,Haas,10,11.0,0.0,11
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,STR,Racing Point,16,12.0,0.0,12
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,MAG,Haas,9,13.0,0.0,13
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,SAI,McLaren,14,14.0,0.0,14
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,GIO,Alfa Romeo,19,15.0,0.0,15
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,RUS,Williams,17,16.0,0.0,16
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,KUB,Williams,18,17.0,0.0,17
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,NOR,McLaren,15,18.0,0.0,Collision damage
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,KVY,Toro Rosso,11,,0.0,Collision damage
+2019,3,2019-04-14T12:00:00Z,Chinese Grand Prix,HUL,Renault,8,,0.0,Power unit
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,BOT,Mercedes,1,1.0,25.0,1
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,HAM,Mercedes,2,2.0,18.0,2
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,VET,Ferrari,3,3.0,15.0,3
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,VER,Red Bull,4,4.0,12.0,4
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,LEC,Ferrari,8,5.0,11.0,5
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,PER,Racing Point,5,6.0,8.0,6
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,SAI,McLaren,9,7.0,6.0,7
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,NOR,McLaren,7,8.0,4.0,8
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,STR,Racing Point,13,9.0,2.0,9
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,RAI,Alfa Romeo,0,10.0,1.0,10
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,ALB,Toro Rosso,11,11.0,0.0,11
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,GIO,Alfa Romeo,17,12.0,0.0,12
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,MAG,Haas,12,13.0,0.0,13
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,HUL,Renault,15,14.0,0.0,14
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,RUS,Williams,16,15.0,0.0,15
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,KUB,Williams,0,16.0,0.0,16
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,GAS,Red Bull,0,,0.0,Driveshaft
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,GRO,Haas,14,,0.0,Brakes
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,KVY,Toro Rosso,6,,0.0,Collision damage
+2019,4,2019-04-28T12:00:00Z,Azerbaijan Grand Prix,RIC,Renault,10,,0.0,Collision damage
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,HAM,Mercedes,2,1.0,26.0,1
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,BOT,Mercedes,1,2.0,18.0,2
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,VER,Red Bull,4,3.0,15.0,3
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,VET,Ferrari,3,4.0,12.0,4
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,LEC,Ferrari,5,5.0,10.0,5
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,GAS,Red Bull,6,6.0,8.0,6
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,MAG,Haas,8,7.0,6.0,7
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,SAI,McLaren,12,8.0,4.0,8
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,KVY,Toro Rosso,9,9.0,2.0,9
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,GRO,Haas,7,10.0,1.0,10
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,ALB,Toro Rosso,11,11.0,0.0,11
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,RIC,Renault,13,12.0,0.0,12
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,HUL,Renault,0,13.0,0.0,13
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,RAI,Alfa Romeo,14,14.0,0.0,14
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,PER,Racing Point,15,15.0,0.0,15
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,GIO,Alfa Romeo,18,16.0,0.0,16
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,RUS,Williams,19,17.0,0.0,17
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,KUB,Williams,17,18.0,0.0,18
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,STR,Racing Point,16,,0.0,Collision
+2019,5,2019-05-12T12:00:00Z,Spanish Grand Prix,NOR,McLaren,10,,0.0,Collision
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,VET,Ferrari,4,2.0,18.0,2
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,BOT,Mercedes,2,3.0,15.0,3
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,VER,Red Bull,3,4.0,12.0,4
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,GAS,Red Bull,8,5.0,11.0,5
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,SAI,McLaren,9,6.0,8.0,6
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,KVY,Toro Rosso,7,7.0,6.0,7
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,ALB,Toro Rosso,10,8.0,4.0,8
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,RIC,Renault,6,9.0,2.0,9
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,GRO,Haas,13,10.0,1.0,10
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,NOR,McLaren,12,11.0,0.0,11
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,PER,Racing Point,16,12.0,0.0,12
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,HUL,Renault,11,13.0,0.0,13
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,MAG,Haas,5,14.0,0.0,14
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,RUS,Williams,19,15.0,0.0,15
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,STR,Racing Point,17,16.0,0.0,16
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,RAI,Alfa Romeo,14,17.0,0.0,17
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,KUB,Williams,20,18.0,0.0,18
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,GIO,Alfa Romeo,18,19.0,0.0,19
+2019,6,2019-05-26T12:00:00Z,Monaco Grand Prix,LEC,Ferrari,15,,0.0,Puncture
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,HAM,Mercedes,2,1.0,25.0,1
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,VET,Ferrari,1,2.0,18.0,2
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,LEC,Ferrari,3,3.0,15.0,3
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,BOT,Mercedes,6,4.0,13.0,4
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,VER,Red Bull,9,5.0,10.0,5
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,RIC,Renault,4,6.0,8.0,6
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,HUL,Renault,7,7.0,6.0,7
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,GAS,Red Bull,5,8.0,4.0,8
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,STR,Racing Point,17,9.0,2.0,9
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,KVY,Toro Rosso,10,10.0,1.0,10
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,SAI,McLaren,11,11.0,0.0,11
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,PER,Racing Point,15,12.0,0.0,12
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,GIO,Alfa Romeo,12,13.0,0.0,13
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,GRO,Haas,14,14.0,0.0,14
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,RAI,Alfa Romeo,16,15.0,0.0,15
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,RUS,Williams,18,16.0,0.0,16
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,MAG,Haas,0,17.0,0.0,17
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,KUB,Williams,19,18.0,0.0,18
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,ALB,Toro Rosso,13,,0.0,Collision damage
+2019,7,2019-06-09T12:00:00Z,Canadian Grand Prix,NOR,McLaren,8,,0.0,Suspension
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,BOT,Mercedes,2,2.0,18.0,2
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,LEC,Ferrari,3,3.0,15.0,3
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,VER,Red Bull,4,4.0,12.0,4
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,VET,Ferrari,7,5.0,11.0,5
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,SAI,McLaren,6,6.0,8.0,6
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,RAI,Alfa Romeo,12,7.0,6.0,7
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,HUL,Renault,13,8.0,4.0,8
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,NOR,McLaren,5,9.0,2.0,9
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,GAS,Red Bull,9,10.0,1.0,10
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,RIC,Renault,8,11.0,0.0,11
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,PER,Racing Point,14,12.0,0.0,12
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,STR,Racing Point,17,13.0,0.0,13
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,KVY,Toro Rosso,19,14.0,0.0,14
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,ALB,Toro Rosso,11,15.0,0.0,15
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,GIO,Alfa Romeo,10,16.0,0.0,16
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,MAG,Haas,15,17.0,0.0,17
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,KUB,Williams,18,18.0,0.0,18
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,RUS,Williams,20,19.0,0.0,19
+2019,8,2019-06-23T12:00:00Z,French Grand Prix,GRO,Haas,16,,0.0,Retirement
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,VER,Red Bull,2,1.0,26.0,1
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,LEC,Ferrari,1,2.0,18.0,2
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,BOT,Mercedes,3,3.0,15.0,3
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,VET,Ferrari,9,4.0,12.0,4
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,HAM,Mercedes,4,5.0,10.0,5
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,NOR,McLaren,5,6.0,8.0,6
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,GAS,Red Bull,8,7.0,6.0,7
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,SAI,McLaren,19,8.0,4.0,8
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,RAI,Alfa Romeo,6,9.0,2.0,9
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,GIO,Alfa Romeo,7,10.0,1.0,10
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,PER,Racing Point,13,11.0,0.0,11
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,RIC,Renault,12,12.0,0.0,12
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,HUL,Renault,15,13.0,0.0,13
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,STR,Racing Point,14,14.0,0.0,14
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,ALB,Toro Rosso,18,15.0,0.0,15
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,GRO,Haas,11,16.0,0.0,16
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,KVY,Toro Rosso,16,17.0,0.0,17
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,RUS,Williams,0,18.0,0.0,18
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,MAG,Haas,10,19.0,0.0,19
+2019,9,2019-06-30T12:00:00Z,Austrian Grand Prix,KUB,Williams,17,20.0,0.0,20
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,HAM,Mercedes,2,1.0,26.0,1
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,BOT,Mercedes,1,2.0,18.0,2
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,LEC,Ferrari,3,3.0,15.0,3
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,GAS,Red Bull,5,4.0,12.0,4
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,VER,Red Bull,4,5.0,10.0,5
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,SAI,McLaren,13,6.0,8.0,6
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,RIC,Renault,7,7.0,6.0,7
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,RAI,Alfa Romeo,12,8.0,4.0,8
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,KVY,Toro Rosso,17,9.0,2.0,9
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,HUL,Renault,10,10.0,1.0,10
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,NOR,McLaren,8,11.0,0.0,11
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,ALB,Toro Rosso,9,12.0,0.0,12
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,STR,Racing Point,18,13.0,0.0,13
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,RUS,Williams,19,14.0,0.0,14
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,KUB,Williams,20,15.0,0.0,15
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,VET,Ferrari,6,16.0,0.0,16
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,PER,Racing Point,15,17.0,0.0,17
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,GIO,Alfa Romeo,11,,0.0,Spun off
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,GRO,Haas,14,,0.0,Collision damage
+2019,10,2019-07-14T12:00:00Z,British Grand Prix,MAG,Haas,16,,0.0,Collision damage
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,VER,Red Bull,2,1.0,26.0,1
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,VET,Ferrari,20,2.0,18.0,2
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,KVY,Toro Rosso,14,3.0,15.0,3
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,STR,Racing Point,15,4.0,12.0,4
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,SAI,McLaren,7,5.0,10.0,5
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,ALB,Toro Rosso,16,6.0,8.0,6
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,GRO,Haas,6,7.0,6.0,7
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,MAG,Haas,12,8.0,4.0,8
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,HAM,Mercedes,1,9.0,2.0,9
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,KUB,Williams,18,10.0,1.0,10
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,RUS,Williams,17,11.0,0.0,11
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,RAI,Alfa Romeo,5,12.0,0.0,12
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,GIO,Alfa Romeo,11,13.0,0.0,13
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,GAS,Red Bull,4,14.0,0.0,Collision
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,BOT,Mercedes,3,,0.0,Accident
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,HUL,Renault,9,,0.0,Accident
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,LEC,Ferrari,10,,0.0,Accident
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,NOR,McLaren,19,,0.0,Power loss
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,RIC,Renault,13,,0.0,Exhaust
+2019,11,2019-07-28T12:00:00Z,German Grand Prix,PER,Racing Point,8,,0.0,Accident
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,HAM,Mercedes,3,1.0,25.0,1
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,VER,Red Bull,1,2.0,19.0,2
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,VET,Ferrari,5,3.0,15.0,3
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,LEC,Ferrari,4,4.0,12.0,4
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,SAI,McLaren,8,5.0,10.0,5
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,GAS,Red Bull,6,6.0,8.0,6
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,RAI,Alfa Romeo,10,7.0,6.0,7
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,BOT,Mercedes,2,8.0,4.0,8
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,NOR,McLaren,7,9.0,2.0,9
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,ALB,Toro Rosso,12,10.0,1.0,10
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,PER,Racing Point,16,11.0,0.0,11
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,HUL,Renault,11,12.0,0.0,12
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,MAG,Haas,14,13.0,0.0,13
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,RIC,Renault,20,14.0,0.0,14
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,KVY,Toro Rosso,13,15.0,0.0,15
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,RUS,Williams,15,16.0,0.0,16
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,STR,Racing Point,18,17.0,0.0,17
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,GIO,Alfa Romeo,17,18.0,0.0,18
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,KUB,Williams,19,19.0,0.0,19
+2019,12,2019-08-04T12:00:00Z,Hungarian Grand Prix,GRO,Haas,9,,0.0,Water pressure
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,LEC,Ferrari,1,1.0,25.0,1
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,HAM,Mercedes,3,2.0,18.0,2
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,BOT,Mercedes,4,3.0,15.0,3
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,VET,Ferrari,2,4.0,13.0,4
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,ALB,Red Bull,17,5.0,10.0,5
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,PER,Racing Point,7,6.0,8.0,6
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,KVY,Toro Rosso,19,7.0,6.0,7
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,HUL,Renault,12,8.0,4.0,8
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,GAS,Toro Rosso,13,9.0,2.0,9
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,STR,Racing Point,16,10.0,1.0,10
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,NOR,McLaren,11,11.0,0.0,Power loss
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,MAG,Haas,8,12.0,0.0,12
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,GRO,Haas,9,13.0,0.0,13
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,RIC,Renault,10,14.0,0.0,14
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,RUS,Williams,14,15.0,0.0,15
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,RAI,Alfa Romeo,6,16.0,0.0,16
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,KUB,Williams,0,17.0,0.0,17
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,GIO,Alfa Romeo,18,18.0,0.0,Accident
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,SAI,McLaren,15,,0.0,Power loss
+2019,13,2019-09-01T12:00:00Z,Belgian Grand Prix,VER,Red Bull,5,,0.0,Accident
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,LEC,Ferrari,1,1.0,25.0,1
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,BOT,Mercedes,3,2.0,18.0,2
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,HAM,Mercedes,2,3.0,16.0,3
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,RIC,Renault,5,4.0,12.0,4
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,HUL,Renault,6,5.0,10.0,5
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,ALB,Red Bull,8,6.0,8.0,6
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,PER,Racing Point,18,7.0,6.0,7
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,VER,Red Bull,19,8.0,4.0,8
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,GIO,Alfa Romeo,10,9.0,2.0,9
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,NOR,McLaren,16,10.0,1.0,10
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,GAS,Toro Rosso,17,11.0,0.0,11
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,STR,Racing Point,9,12.0,0.0,12
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,VET,Ferrari,4,13.0,0.0,13
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,RUS,Williams,14,14.0,0.0,14
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,RAI,Alfa Romeo,0,15.0,0.0,15
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,GRO,Haas,13,16.0,0.0,16
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,KUB,Williams,15,17.0,0.0,17
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,MAG,Haas,11,,0.0,Hydraulics
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,KVY,Toro Rosso,12,,0.0,Oil leak
+2019,14,2019-09-08T12:00:00Z,Italian Grand Prix,SAI,McLaren,7,,0.0,Wheel
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,VET,Ferrari,3,1.0,25.0,1
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,LEC,Ferrari,1,2.0,18.0,2
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,VER,Red Bull,4,3.0,15.0,3
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,HAM,Mercedes,2,4.0,12.0,4
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,BOT,Mercedes,5,5.0,10.0,5
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,ALB,Red Bull,6,6.0,8.0,6
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,NOR,McLaren,9,7.0,6.0,7
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,GAS,Toro Rosso,11,8.0,4.0,8
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,HUL,Renault,8,9.0,2.0,9
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,GIO,Alfa Romeo,10,10.0,1.0,10
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,GRO,Haas,17,11.0,0.0,11
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,SAI,McLaren,7,12.0,0.0,12
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,STR,Racing Point,16,13.0,0.0,13
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,RIC,Renault,20,14.0,0.0,14
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,KVY,Toro Rosso,14,15.0,0.0,15
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,KUB,Williams,19,16.0,0.0,16
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,MAG,Haas,13,17.0,0.0,17
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,RAI,Alfa Romeo,12,,0.0,Collision
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,PER,Racing Point,15,,0.0,Oil leak
+2019,15,2019-09-22T12:00:00Z,Singapore Grand Prix,RUS,Williams,18,,0.0,Collision
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,HAM,Mercedes,2,1.0,26.0,1
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,BOT,Mercedes,4,2.0,18.0,2
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,LEC,Ferrari,1,3.0,15.0,3
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,VER,Red Bull,9,4.0,12.0,4
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,ALB,Red Bull,0,5.0,10.0,5
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,SAI,McLaren,5,6.0,8.0,6
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,PER,Racing Point,11,7.0,6.0,7
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,NOR,McLaren,7,8.0,4.0,8
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,MAG,Haas,13,9.0,2.0,9
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,HUL,Renault,6,10.0,1.0,10
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,STR,Racing Point,14,11.0,0.0,11
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,KVY,Toro Rosso,19,12.0,0.0,12
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,RAI,Alfa Romeo,15,13.0,0.0,13
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,GAS,Toro Rosso,16,14.0,0.0,14
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,GIO,Alfa Romeo,12,15.0,0.0,15
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,KUB,Williams,18,,0.0,Withdrew
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,RUS,Williams,17,,0.0,Wheel nut
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,VET,Ferrari,3,,0.0,Power loss
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,RIC,Renault,10,,0.0,Collision damage
+2019,16,2019-09-29T12:00:00Z,Russian Grand Prix,GRO,Haas,8,,0.0,Collision
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,BOT,Mercedes,3,1.0,25.0,1
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,VET,Ferrari,1,2.0,18.0,2
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,HAM,Mercedes,4,3.0,16.0,3
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,ALB,Red Bull,6,4.0,12.0,4
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,SAI,McLaren,7,5.0,10.0,5
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,LEC,Ferrari,2,6.0,8.0,6
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,GAS,Toro Rosso,9,7.0,6.0,7
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,PER,Racing Point,17,8.0,4.0,8
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,STR,Racing Point,12,9.0,2.0,9
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,KVY,Toro Rosso,14,10.0,1.0,10
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,NOR,McLaren,8,11.0,0.0,11
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,RAI,Alfa Romeo,13,12.0,0.0,12
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,GRO,Haas,10,13.0,0.0,13
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,GIO,Alfa Romeo,11,14.0,0.0,14
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,MAG,Haas,19,15.0,0.0,15
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,RUS,Williams,18,16.0,0.0,16
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,KUB,Williams,0,17.0,0.0,17
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,VER,Red Bull,5,,0.0,Collision damage
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,RIC,Renault,16,,0.0,Brake bias
+2019,17,2019-10-13T12:00:00Z,Japanese Grand Prix,HUL,Renault,15,,0.0,Brake bias
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,HAM,Mercedes,3,1.0,25.0,1
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,VET,Ferrari,2,2.0,18.0,2
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,BOT,Mercedes,6,3.0,15.0,3
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,LEC,Ferrari,1,4.0,13.0,4
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,ALB,Red Bull,5,5.0,10.0,5
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,VER,Red Bull,4,6.0,8.0,6
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,PER,Racing Point,11,7.0,6.0,7
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,RIC,Renault,13,8.0,4.0,8
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,GAS,Toro Rosso,10,9.0,2.0,9
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,HUL,Renault,12,10.0,1.0,10
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,KVY,Toro Rosso,9,11.0,0.0,11
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,STR,Racing Point,16,12.0,0.0,12
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,SAI,McLaren,7,13.0,0.0,13
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,GIO,Alfa Romeo,15,14.0,0.0,14
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,MAG,Haas,17,15.0,0.0,15
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,RUS,Williams,19,16.0,0.0,16
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,GRO,Haas,18,17.0,0.0,17
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,KUB,Williams,20,18.0,0.0,18
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,RAI,Alfa Romeo,14,,0.0,Overheating
+2019,18,2019-10-27T12:00:00Z,Mexican Grand Prix,NOR,McLaren,8,,0.0,Withdrew
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,BOT,Mercedes,1,1.0,25.0,1
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,HAM,Mercedes,5,2.0,18.0,2
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,VER,Red Bull,3,3.0,15.0,3
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,LEC,Ferrari,4,4.0,13.0,4
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,ALB,Red Bull,6,5.0,10.0,5
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,RIC,Renault,9,6.0,8.0,6
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,NOR,McLaren,8,7.0,6.0,7
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,SAI,McLaren,7,8.0,4.0,8
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,HUL,Renault,11,9.0,2.0,9
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,PER,Racing Point,0,10.0,1.0,10
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,RAI,Alfa Romeo,17,11.0,0.0,11
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,KVY,Toro Rosso,13,12.0,0.0,12
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,STR,Racing Point,14,13.0,0.0,13
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,GIO,Alfa Romeo,16,14.0,0.0,14
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,GRO,Haas,15,15.0,0.0,15
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,GAS,Toro Rosso,10,16.0,0.0,Suspension
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,RUS,Williams,18,17.0,0.0,17
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,MAG,Haas,12,18.0,0.0,Brakes
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,KUB,Williams,19,,0.0,Oil leak
+2019,19,2019-11-03T12:00:00Z,United States Grand Prix,VET,Ferrari,2,,0.0,Suspension
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,VER,Red Bull,1,1.0,25.0,1
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,GAS,Toro Rosso,6,2.0,18.0,2
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,SAI,McLaren,20,3.0,15.0,3
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,RAI,Alfa Romeo,8,4.0,12.0,4
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,GIO,Alfa Romeo,12,5.0,10.0,5
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,RIC,Renault,11,6.0,8.0,6
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,HAM,Mercedes,3,7.0,6.0,7
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,NOR,McLaren,10,8.0,4.0,8
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,PER,Racing Point,15,9.0,2.0,9
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,KVY,Toro Rosso,16,10.0,1.0,10
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,MAG,Haas,9,11.0,0.0,11
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,RUS,Williams,18,12.0,0.0,12
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,GRO,Haas,7,13.0,0.0,13
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,ALB,Red Bull,5,14.0,0.0,14
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,HUL,Renault,13,15.0,0.0,15
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,KUB,Williams,19,16.0,0.0,16
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,VET,Ferrari,2,17.0,0.0,Collision
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,LEC,Ferrari,14,18.0,0.0,Collision
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,STR,Racing Point,17,19.0,0.0,Suspension
+2019,20,2019-11-17T12:00:00Z,Brazilian Grand Prix,BOT,Mercedes,4,,0.0,Oil pressure
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,HAM,Mercedes,1,1.0,26.0,1
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,VER,Red Bull,2,2.0,18.0,2
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,LEC,Ferrari,3,3.0,15.0,3
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,BOT,Mercedes,20,4.0,12.0,4
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,VET,Ferrari,4,5.0,10.0,5
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,ALB,Red Bull,5,6.0,8.0,6
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,PER,Racing Point,10,7.0,6.0,7
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,NOR,McLaren,6,8.0,4.0,8
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,KVY,Toro Rosso,13,9.0,2.0,9
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,SAI,McLaren,8,10.0,1.0,10
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,RIC,Renault,7,11.0,0.0,11
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,HUL,Renault,9,12.0,0.0,12
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,RAI,Alfa Romeo,17,13.0,0.0,13
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,MAG,Haas,14,14.0,0.0,14
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,GRO,Haas,15,15.0,0.0,15
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,GIO,Alfa Romeo,16,16.0,0.0,16
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,RUS,Williams,18,17.0,0.0,17
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,GAS,Toro Rosso,11,18.0,0.0,18
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,KUB,Williams,19,19.0,0.0,19
+2019,21,2019-12-01T12:00:00Z,Abu Dhabi Grand Prix,STR,Racing Point,12,,0.0,Brakes

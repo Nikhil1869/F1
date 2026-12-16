@@ -1,0 +1,485 @@
+year,round,date,event,driver,team,grid,position,points,status
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,RUS,Mercedes,1,1.0,25.0,1
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,ANT,Mercedes,2,2.0,18.0,2
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,LEC,Ferrari,4,3.0,15.0,3
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,HAM,Ferrari,7,4.0,12.0,4
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,NOR,McLaren,6,5.0,10.0,5
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,VER,Red Bull,20,6.0,8.0,6
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,BEA,Haas,12,7.0,6.0,7
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,LIN,Racing Bulls,9,8.0,4.0,8
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,BOR,Audi,10,9.0,2.0,9
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,GAS,Alpine,14,10.0,1.0,10
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,OCO,Haas,13,11.0,0.0,11
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,ALB,Williams,15,12.0,0.0,12
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,LAW,Racing Bulls,8,13.0,0.0,13
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,COL,Alpine,16,14.0,0.0,14
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,SAI,Williams,21,15.0,0.0,15
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,PER,Cadillac,18,16.0,0.0,16
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,STR,Aston Martin,22,,0.0,NC
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,ALO,Aston Martin,17,,0.0,Mechanical
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,BOT,Cadillac,19,,0.0,Fuel system
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,HAD,Red Bull,3,,0.0,Engine
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,PIA,McLaren,5,,0.0,Accident
+2026,1,2026-03-08T04:00:00Z,Australian Grand Prix,HUL,Audi,11,,0.0,Hydraulics
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,RUS,Mercedes,2,2.0,18.0,2
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,HAM,Ferrari,3,3.0,15.0,3
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,LEC,Ferrari,4,4.0,12.0,4
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,BEA,Haas,10,5.0,10.0,5
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,GAS,Alpine,7,6.0,8.0,6
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,LAW,Racing Bulls,14,7.0,6.0,7
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,HAD,Red Bull,9,8.0,4.0,8
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,SAI,Williams,17,9.0,2.0,9
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,COL,Alpine,12,10.0,1.0,10
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,HUL,Audi,11,11.0,0.0,11
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,LIN,Racing Bulls,15,12.0,0.0,12
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,BOT,Cadillac,19,13.0,0.0,13
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,OCO,Haas,13,14.0,0.0,14
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,PER,Cadillac,21,15.0,0.0,15
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,VER,Red Bull,8,,0.0,Coolant leak
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,ALO,Aston Martin,18,,0.0,Vibrations
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,STR,Aston Martin,20,,0.0,Battery
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,PIA,McLaren,5,,0.0,Electrical
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,NOR,McLaren,6,,0.0,Electrical
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,BOR,Audi,16,,0.0,Hydraulics
+2026,2,2026-03-15T07:00:00Z,Chinese Grand Prix,ALB,Williams,0,,0.0,Hydraulics
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,PIA,McLaren,3,2.0,18.0,2
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,LEC,Ferrari,4,3.0,15.0,3
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,RUS,Mercedes,2,4.0,12.0,4
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,NOR,McLaren,5,5.0,10.0,5
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,HAM,Ferrari,6,6.0,8.0,6
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,GAS,Alpine,7,7.0,6.0,7
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,VER,Red Bull,11,8.0,4.0,8
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,LAW,Racing Bulls,14,9.0,2.0,9
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,OCO,Haas,12,10.0,1.0,10
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,HUL,Audi,13,11.0,0.0,11
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,HAD,Red Bull,8,12.0,0.0,12
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,BOR,Audi,9,13.0,0.0,13
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,LIN,Racing Bulls,10,14.0,0.0,14
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,SAI,Williams,16,15.0,0.0,15
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,COL,Alpine,15,16.0,0.0,16
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,PER,Cadillac,19,17.0,0.0,17
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,ALO,Aston Martin,21,18.0,0.0,18
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,BOT,Cadillac,20,19.0,0.0,19
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,ALB,Williams,17,20.0,0.0,20
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,STR,Aston Martin,22,,0.0,Mechanical
+2026,3,2026-03-29T05:00:00Z,Japanese Grand Prix,BEA,Haas,18,,0.0,Accident
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,NOR,McLaren,4,2.0,18.0,2
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,PIA,McLaren,7,3.0,15.0,3
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,RUS,Mercedes,5,4.0,12.0,4
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,VER,Red Bull,2,5.0,10.0,5
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,HAM,Ferrari,6,6.0,8.0,6
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,COL,Alpine,8,7.0,6.0,7
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,LEC,Ferrari,3,8.0,4.0,8
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,SAI,Williams,13,9.0,2.0,9
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,ALB,Williams,15,10.0,1.0,10
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,BEA,Haas,12,11.0,0.0,11
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,BOR,Audi,21,12.0,0.0,12
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,OCO,Haas,14,13.0,0.0,13
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,LIN,Racing Bulls,16,14.0,0.0,14
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,ALO,Aston Martin,17,15.0,0.0,15
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,PER,Cadillac,20,16.0,0.0,16
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,STR,Aston Martin,18,17.0,0.0,17
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,BOT,Cadillac,19,18.0,0.0,18
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,HUL,Audi,10,,0.0,Overheating
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,LAW,Racing Bulls,11,,0.0,Gearbox
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,GAS,Alpine,9,,0.0,Collision
+2026,4,2026-05-03T17:00:00Z,Miami Grand Prix,HAD,Red Bull,0,,0.0,Accident
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,ANT,Mercedes,2,1.0,25.0,1
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,HAM,Ferrari,5,2.0,18.0,2
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,VER,Red Bull,6,3.0,15.0,3
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,LEC,Ferrari,8,4.0,12.0,4
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,HAD,Red Bull,7,5.0,10.0,5
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,COL,Alpine,10,6.0,8.0,6
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,LAW,Racing Bulls,12,7.0,6.0,7
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,GAS,Alpine,14,8.0,4.0,8
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,SAI,Williams,15,9.0,2.0,9
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,BEA,Haas,16,10.0,1.0,10
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,PIA,McLaren,4,11.0,0.0,11
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,HUL,Audi,11,12.0,0.0,12
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,BOR,Audi,13,13.0,0.0,13
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,OCO,Haas,17,14.0,0.0,14
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,STR,Aston Martin,0,15.0,0.0,15
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,BOT,Cadillac,21,16.0,0.0,16
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,PER,Cadillac,20,,0.0,Suspension
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,NOR,McLaren,3,,0.0,Gearbox
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,RUS,Mercedes,1,,0.0,Engine
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,ALO,Aston Martin,19,,0.0,Broken seat
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,ALB,Williams,18,,0.0,Collision
+2026,5,2026-05-24T20:00:00Z,Canadian Grand Prix,LIN,Racing Bulls,9,,0.0,Gearbox
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,HAM,Ferrari,3,2.0,18.0,2
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,HAD,Red Bull,5,3.0,15.0,3
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,PIA,McLaren,7,4.0,12.0,4
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,LAW,Racing Bulls,10,5.0,10.0,5
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,LIN,Racing Bulls,15,6.0,8.0,6
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,GAS,Alpine,9,7.0,6.0,7
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,ALB,Williams,11,8.0,4.0,8
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,OCO,Haas,17,9.0,2.0,9
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,ALO,Aston Martin,21,10.0,1.0,10
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,BOR,Audi,0,11.0,0.0,11
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,RUS,Mercedes,6,12.0,0.0,12
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,HUL,Audi,13,13.0,0.0,13
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,COL,Alpine,14,14.0,0.0,14
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,PER,Cadillac,18,15.0,0.0,15
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,SAI,Williams,12,16.0,0.0,Collision damage
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,LEC,Ferrari,4,,0.0,Accident
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,STR,Aston Martin,22,,0.0,Accident
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,NOR,McLaren,8,,0.0,Battery
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,BEA,Haas,19,,0.0,Brakes
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,BOT,Cadillac,20,,0.0,Brakes
+2026,6,2026-06-07T13:00:00Z,Monaco Grand Prix,VER,Red Bull,2,,0.0,Engine
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,HAM,Ferrari,2,1.0,25.0,1
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,RUS,Mercedes,1,2.0,18.0,2
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,NOR,McLaren,4,3.0,15.0,3
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,VER,Red Bull,5,4.0,12.0,4
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,PIA,McLaren,7,5.0,10.0,5
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,HAD,Red Bull,6,6.0,8.0,6
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,GAS,Alpine,14,7.0,6.0,7
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,LAW,Racing Bulls,8,8.0,4.0,8
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,LIN,Racing Bulls,11,9.0,2.0,9
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,COL,Alpine,13,10.0,1.0,10
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,BOR,Audi,12,11.0,0.0,11
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,SAI,Williams,16,12.0,0.0,12
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,OCO,Haas,17,13.0,0.0,13
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,PER,Cadillac,19,14.0,0.0,14
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,LEC,Ferrari,10,15.0,0.0,Hydraulics
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,ANT,Mercedes,3,16.0,0.0,Electrical
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,BEA,Haas,15,17.0,0.0,Engine
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,ALB,Williams,18,,0.0,NC
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,ALO,Aston Martin,0,,0.0,Battery
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,HUL,Audi,9,,0.0,Safety switch
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,BOT,Cadillac,20,,0.0,Overheating
+2026,7,2026-06-14T13:00:00Z,Barcelona-Catalunya Grand Prix,STR,Aston Martin,21,,0.0,Gearbox
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,RUS,Mercedes,1,1.0,25.0,1
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,VER,Red Bull,5,2.0,18.0,2
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,ANT,Mercedes,4,3.0,15.0,3
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,PIA,McLaren,7,4.0,12.0,4
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,HAM,Ferrari,3,5.0,10.0,5
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,HAD,Red Bull,8,6.0,8.0,6
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,NOR,McLaren,6,7.0,6.0,7
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,LEC,Ferrari,2,8.0,4.0,8
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,LAW,Racing Bulls,9,9.0,2.0,9
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,LIN,Racing Bulls,10,10.0,1.0,10
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,BOR,Audi,12,11.0,0.0,11
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,HUL,Audi,14,12.0,0.0,12
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,GAS,Alpine,11,13.0,0.0,13
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,BEA,Haas,13,14.0,0.0,14
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,COL,Alpine,16,15.0,0.0,15
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,OCO,Haas,15,16.0,0.0,16
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,ALB,Williams,18,17.0,0.0,17
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,ALO,Aston Martin,21,18.0,0.0,18
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,STR,Aston Martin,22,,0.0,Electrical
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,SAI,Williams,17,,0.0,Electrical
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,PER,Cadillac,19,,0.0,Brakes
+2026,8,2026-06-28T13:00:00Z,Austrian Grand Prix,BOT,Cadillac,20,,0.0,Brakes
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,LEC,Ferrari,2,1.0,25.0,1
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,RUS,Mercedes,4,2.0,18.0,2
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,HAM,Ferrari,3,3.0,15.0,3
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,NOR,McLaren,6,4.0,12.0,4
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,HAD,Red Bull,5,5.0,10.0,5
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,LAW,Racing Bulls,10,6.0,8.0,6
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,LIN,Racing Bulls,9,7.0,6.0,7
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,BOR,Audi,11,8.0,4.0,8
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,COL,Alpine,19,9.0,2.0,9
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,GAS,Alpine,15,10.0,1.0,10
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,PIA,McLaren,8,11.0,0.0,11
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,BEA,Haas,13,12.0,0.0,12
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,OCO,Haas,17,13.0,0.0,13
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,PER,Cadillac,20,14.0,0.0,14
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,ANT,Mercedes,1,15.0,0.0,15
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,BOT,Cadillac,18,16.0,0.0,16
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,SAI,Williams,14,17.0,0.0,17
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,ALO,Aston Martin,0,18.0,0.0,18
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,STR,Aston Martin,22,19.0,0.0,19
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,VER,Red Bull,7,20.0,0.0,Spun off
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,ALB,Williams,16,,0.0,Collision damage
+2026,9,2026-07-05T14:00:00Z,British Grand Prix,HUL,Audi,12,,0.0,Gearbox
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,LEC,Ferrari,4,2.0,18.0,2
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,VER,Red Bull,2,3.0,15.0,3
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,HAM,Ferrari,5,4.0,12.0,4
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,PIA,McLaren,6,5.0,10.0,5
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,HAD,Red Bull,21,6.0,8.0,6
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,NOR,McLaren,13,7.0,6.0,7
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,BOR,Audi,8,8.0,4.0,8
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,LIN,Racing Bulls,7,9.0,2.0,9
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,COL,Alpine,11,10.0,1.0,10
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,GAS,Alpine,10,11.0,0.0,11
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,LAW,Racing Bulls,9,12.0,0.0,12
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,HUL,Audi,12,13.0,0.0,13
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,BEA,Haas,14,14.0,0.0,14
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,ALB,Williams,15,15.0,0.0,15
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,SAI,Williams,19,16.0,0.0,16
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,OCO,Haas,16,17.0,0.0,17
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,BOT,Cadillac,17,18.0,0.0,18
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,ALO,Aston Martin,22,19.0,0.0,19
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,STR,Aston Martin,20,,0.0,Gearbox
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,PER,Cadillac,18,,0.0,Suspension
+2026,10,2026-07-19T13:00:00Z,Belgian Grand Prix,RUS,Mercedes,3,,0.0,Collision
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,NOR,McLaren,1,1.0,25.0,1
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,VER,Red Bull,4,2.0,18.0,2
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,ANT,Mercedes,7,3.0,15.0,3
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,LEC,Ferrari,2,4.0,12.0,4
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,HAM,Ferrari,5,5.0,10.0,5
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,HAD,Red Bull,8,6.0,8.0,6
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,RUS,Mercedes,6,7.0,6.0,7
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,LAW,Racing Bulls,11,8.0,4.0,8
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,HUL,Audi,10,9.0,2.0,9
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,LIN,Racing Bulls,9,10.0,1.0,10
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,BOR,Audi,14,11.0,0.0,11
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,GAS,Alpine,12,12.0,0.0,12
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,STR,Aston Martin,20,13.0,0.0,13
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,ALO,Aston Martin,16,14.0,0.0,14
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,COL,Alpine,13,15.0,0.0,15
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,OCO,Haas,15,16.0,0.0,16
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,ALB,Williams,19,17.0,0.0,17
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,SAI,Williams,18,18.0,0.0,18
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,BEA,Haas,17,19.0,0.0,19
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,PIA,McLaren,3,,0.0,Gearbox
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,PER,Cadillac,0,,0.0,Suspension
+2026,11,2026-07-26T13:00:00Z,Hungarian Grand Prix,BOT,Cadillac,21,,0.0,Brakes
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,NOR,McLaren,1,1.0,25.0,1
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,ANT,Mercedes,3,2.0,18.0,2
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,RUS,Mercedes,2,3.0,15.0,3
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,HAM,Ferrari,5,4.0,12.0,4
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,LEC,Ferrari,6,5.0,10.0,5
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,PIA,McLaren,4,6.0,8.0,6
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,LAW,Red Bull,8,7.0,6.0,7
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,HUL,Audi,13,8.0,4.0,8
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,ALO,Aston Martin,18,9.0,2.0,9
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,GAS,Alpine,11,10.0,1.0,10
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,TSU,Racing Bulls,12,11.0,0.0,11
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,LIN,Racing Bulls,10,12.0,0.0,12
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,BOR,Audi,9,13.0,0.0,13
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,COL,Alpine,14,14.0,0.0,14
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,PER,Cadillac,0,15.0,0.0,15
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,SAI,Williams,17,16.0,0.0,16
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,ALB,Williams,16,17.0,0.0,Collision damage
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,BOT,Cadillac,21,,0.0,Hydraulics
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,OCO,Haas,15,,0.0,Engine
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,STR,Aston Martin,19,,0.0,Handling
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,BEA,Haas,20,,0.0,Engine
+2026,12,2026-08-23T13:00:00Z,Dutch Grand Prix,VER,Red Bull,7,,0.0,Accident
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,ANT,Mercedes,19,1.0,25.0,1
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,RUS,Mercedes,2,2.0,18.0,2
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,VER,Red Bull,5,3.0,15.0,3
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,NOR,McLaren,8,4.0,12.0,4
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,PIA,McLaren,6,5.0,10.0,5
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,HAM,Ferrari,4,6.0,8.0,6
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,GAS,Alpine,1,7.0,6.0,7
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,LIN,Racing Bulls,9,8.0,4.0,8
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,COL,Alpine,7,9.0,2.0,9
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,TSU,Racing Bulls,15,10.0,1.0,10
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,BOR,Audi,10,11.0,0.0,11
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,HUL,Audi,12,12.0,0.0,12
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,SAI,Williams,13,13.0,0.0,13
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,LAW,Red Bull,0,14.0,0.0,14
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,BEA,Haas,11,15.0,0.0,15
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,OCO,Haas,14,16.0,0.0,16
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,ALB,Williams,20,17.0,0.0,17
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,PER,Cadillac,17,18.0,0.0,18
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,BOT,Cadillac,16,19.0,0.0,19
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,STR,Aston Martin,18,,0.0,Hydraulics
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,ALO,Aston Martin,0,,0.0,Mechanical
+2026,13,2026-09-06T13:00:00Z,Italian Grand Prix,LEC,Ferrari,3,,0.0,Accident
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,ANT,Mercedes,2,1.0,25.0,1
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,VER,Red Bull,3,2.0,18.0,2
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,NOR,McLaren,1,3.0,15.0,3
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,LEC,Ferrari,5,4.0,12.0,4
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,RUS,Mercedes,6,5.0,10.0,5
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,LAW,Red Bull,8,6.0,8.0,6
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,COL,Alpine,9,7.0,6.0,7
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,PIA,McLaren,7,8.0,4.0,8
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,LIN,Racing Bulls,10,9.0,2.0,9
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,HUL,Audi,11,10.0,1.0,10
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,OCO,Haas,13,11.0,0.0,11
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,GAS,Alpine,14,12.0,0.0,12
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,BOR,Audi,12,13.0,0.0,13
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,TSU,Racing Bulls,15,14.0,0.0,14
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,ALB,Williams,16,15.0,0.0,15
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,BEA,Haas,0,16.0,0.0,16
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,ALO,Aston Martin,17,17.0,0.0,17
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,BOT,Cadillac,19,18.0,0.0,18
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,SAI,Williams,20,,0.0,Collision damage
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,PER,Cadillac,18,,0.0,Water pressure
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,STR,Aston Martin,21,,0.0,Brakes
+2026,14,2026-09-13T13:00:00Z,Spanish Grand Prix,HAM,Ferrari,4,,0.0,Brakes
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,RUS,Mercedes,1,1.0,25.0,1
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,VER,Red Bull,8,2.0,18.0,2
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,HAD,Red Bull,4,3.0,15.0,3
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,LEC,Ferrari,2,4.0,12.0,4
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,ANT,Mercedes,16,5.0,10.0,5
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,HAM,Ferrari,6,6.0,8.0,6
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,LIN,Racing Bulls,15,7.0,6.0,7
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,OCO,Haas,13,8.0,4.0,8
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,BEA,Haas,10,9.0,2.0,9
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,SAI,Williams,14,10.0,1.0,10
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,HUL,Audi,18,11.0,0.0,11
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,LAW,Racing Bulls,11,12.0,0.0,12
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,PIA,McLaren,3,13.0,0.0,13
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,PER,Cadillac,20,14.0,0.0,14
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,BOR,Audi,17,15.0,0.0,15
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,BOT,Cadillac,19,16.0,0.0,Accident
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,COL,Alpine,9,,0.0,Collision damage
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,GAS,Alpine,7,,0.0,Collision
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,NOR,McLaren,5,,0.0,Collision
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,ALB,Williams,12,,0.0,Accident
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,ALO,Aston Martin,21,,0.0,Water pressure
+2026,15,2026-09-26T11:00:00Z,Azerbaijan Grand Prix,STR,Aston Martin,22,,0.0,Water pressure
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,VER,Red Bull,1,1.0,25.0,1
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,ANT,Mercedes,3,2.0,18.0,2
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,HAM,Ferrari,2,3.0,15.0,3
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,LEC,Ferrari,4,4.0,12.0,4
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,HAD,Red Bull,8,5.0,10.0,5
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,PIA,McLaren,6,6.0,8.0,6
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,LAW,Racing Bulls,11,7.0,6.0,7
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,ALO,Aston Martin,12,8.0,4.0,8
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,NOR,McLaren,5,9.0,2.0,9
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,LIN,Racing Bulls,22,10.0,1.0,10
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,HUL,Audi,15,11.0,0.0,11
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,STR,Aston Martin,14,12.0,0.0,12
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,COL,Alpine,21,13.0,0.0,13
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,BEA,Haas,16,14.0,0.0,14
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,OCO,Haas,17,15.0,0.0,15
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,GAS,Alpine,9,16.0,0.0,16
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,SAI,Williams,13,17.0,0.0,17
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,BOR,Audi,10,18.0,0.0,18
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,PER,Cadillac,20,19.0,0.0,19
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,RUS,Mercedes,7,20.0,0.0,Power loss
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,ALB,Williams,18,,0.0,Gearbox
+2026,16,2026-10-04T07:00:00Z,Bahrain Grand Prix,BOT,Cadillac,19,,0.0,Spun off
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,VER,Red Bull,1,1.0,25.0,1
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,LEC,Ferrari,2,2.0,18.0,2
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,ANT,Mercedes,4,3.0,15.0,3
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,NOR,McLaren,5,4.0,12.0,4
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,PIA,McLaren,6,5.0,10.0,5
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,HAM,Ferrari,3,6.0,8.0,6
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,LAW,Racing Bulls,8,7.0,6.0,7
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,HUL,Audi,10,8.0,4.0,8
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,RUS,Mercedes,19,9.0,2.0,9
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,HAD,Red Bull,0,10.0,1.0,10
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,GAS,Alpine,7,11.0,0.0,11
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,BEA,Haas,11,12.0,0.0,12
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,OCO,Haas,12,13.0,0.0,13
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,SAI,Williams,13,14.0,0.0,14
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,LIN,Racing Bulls,9,15.0,0.0,15
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,ALO,Aston Martin,0,16.0,0.0,16
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,PER,Cadillac,17,17.0,0.0,17
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,ALB,Williams,16,18.0,0.0,Overheating
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,BOT,Cadillac,18,19.0,0.0,19
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,STR,Aston Martin,0,,0.0,Clutch
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,COL,Alpine,15,,0.0,Transmission
+2026,17,2026-10-11T12:00:00Z,Singapore Grand Prix,BOR,Audi,14,,0.0,Gearbox
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,ANT,Mercedes,1,1.0,25.0,1
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,LEC,Ferrari,4,2.0,18.0,2
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,VER,Red Bull,2,3.0,15.0,3
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,HAM,Ferrari,5,4.0,12.0,4
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,NOR,McLaren,8,5.0,10.0,5
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,HAD,Red Bull,3,6.0,8.0,6
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,PIA,McLaren,7,7.0,6.0,7
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,RUS,Mercedes,6,8.0,4.0,8
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,LAW,Racing Bulls,9,9.0,2.0,9
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,GAS,Alpine,10,10.0,1.0,10
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,HUL,Audi,11,11.0,0.0,11
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,LIN,Racing Bulls,14,12.0,0.0,12
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,BOR,Audi,21,13.0,0.0,13
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,OCO,Haas,15,14.0,0.0,14
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,STR,Aston Martin,0,15.0,0.0,15
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,ALO,Aston Martin,12,16.0,0.0,16
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,ALB,Williams,17,17.0,0.0,17
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,SAI,Williams,16,18.0,0.0,18
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,PER,Cadillac,18,19.0,0.0,19
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,BOT,Cadillac,19,,0.0,Engine
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,COL,Alpine,20,,0.0,Engine
+2026,18,2026-10-25T20:00:00Z,United States Grand Prix,BEA,Haas,13,,0.0,Collision damage
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,VER,Red Bull,5,1.0,25.0,1
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,HAM,Ferrari,1,2.0,18.0,2
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,ANT,Mercedes,4,3.0,15.0,3
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,LEC,Ferrari,3,4.0,12.0,4
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,NOR,McLaren,6,5.0,10.0,5
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,RUS,Mercedes,2,6.0,8.0,6
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,LAW,Racing Bulls,0,7.0,6.0,7
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,BOR,Audi,13,8.0,4.0,8
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,HAD,Red Bull,7,9.0,2.0,9
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,HIR,Haas,18,10.0,1.0,10
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,ALB,Williams,16,11.0,0.0,11
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,SAI,Williams,15,12.0,0.0,12
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,PIA,McLaren,12,13.0,0.0,13
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,HUL,Audi,10,14.0,0.0,14
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,COL,Alpine,11,15.0,0.0,15
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,PER,Cadillac,20,16.0,0.0,16
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,GAS,Alpine,9,17.0,0.0,17
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,LIN,Racing Bulls,8,,0.0,Collision
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,BEA,Haas,14,,0.0,Collision damage
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,BOT,Cadillac,21,,0.0,Suspension
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,STR,Aston Martin,19,,0.0,Engine
+2026,19,2026-11-01T20:00:00Z,Mexican Grand Prix,ALO,Aston Martin,17,,0.0,Engine
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,NOR,McLaren,1,1.0,25.0,1
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,VER,Red Bull,21,2.0,18.0,2
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,HAD,Red Bull,5,3.0,15.0,3
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,RUS,Mercedes,7,4.0,12.0,4
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,ANT,Mercedes,2,5.0,10.0,5
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,PIA,McLaren,10,6.0,8.0,6
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,LAW,Racing Bulls,3,7.0,6.0,7
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,LEC,Ferrari,14,8.0,4.0,8
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,HAM,Ferrari,20,9.0,2.0,9
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,HUL,Audi,4,10.0,1.0,10
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,LIN,Racing Bulls,18,11.0,0.0,11
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,ALO,Aston Martin,8,12.0,0.0,12
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,COL,Alpine,13,13.0,0.0,13
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,GAS,Alpine,15,14.0,0.0,14
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,ALB,Williams,9,15.0,0.0,15
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,BOR,Audi,19,16.0,0.0,16
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,BEA,Haas,6,17.0,0.0,17
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,PER,Cadillac,22,18.0,0.0,18
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,SAI,Williams,12,19.0,0.0,19
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,CAM,Haas,11,20.0,0.0,20
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,STR,Aston Martin,16,,0.0,Battery
+2026,20,2026-11-08T17:00:00Z,São Paulo Grand Prix,BOT,Cadillac,17,,0.0,Wheel nut
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,VER,Red Bull,1,1.0,25.0,1
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,NOR,McLaren,3,2.0,18.0,2
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,PIA,McLaren,17,3.0,15.0,3
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,ANT,Mercedes,6,4.0,12.0,4
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,GAS,Alpine,8,5.0,10.0,5
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,COL,Alpine,9,6.0,8.0,6
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,HAM,Ferrari,11,7.0,6.0,7
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,SAI,Williams,20,8.0,4.0,8
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,RUS,Mercedes,2,9.0,2.0,9
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,LEC,Ferrari,10,10.0,1.0,10
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,HUL,Audi,12,11.0,0.0,11
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,BOR,Audi,13,12.0,0.0,12
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,BEA,Haas,22,13.0,0.0,13
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,LAW,Racing Bulls,0,14.0,0.0,14
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,HAD,Red Bull,4,15.0,0.0,15
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,CAM,Haas,15,16.0,0.0,16
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,STR,Aston Martin,21,17.0,0.0,17
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,BOT,Cadillac,19,18.0,0.0,18
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,ALO,Aston Martin,18,19.0,0.0,Engine
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,LIN,Racing Bulls,5,,0.0,Spun off
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,PER,Cadillac,16,,0.0,Collision
+2026,21,2026-11-22T04:00:00Z,Las Vegas Grand Prix,ALB,Williams,14,,0.0,Brakes
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,ANT,Mercedes,2,1.0,25.0,1
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,RUS,Mercedes,1,2.0,18.0,2
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,PIA,McLaren,4,3.0,15.0,3
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,VER,Red Bull,6,4.0,12.0,4
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,NOR,McLaren,3,5.0,10.0,5
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,HAM,Ferrari,9,6.0,8.0,6
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,LEC,Ferrari,7,7.0,6.0,7
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,HAD,Red Bull,5,8.0,4.0,8
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,LAW,Racing Bulls,10,9.0,2.0,9
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,BOR,Audi,13,10.0,1.0,10
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,BEA,Haas,11,11.0,0.0,11
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,HUL,Audi,15,12.0,0.0,12
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,COL,Alpine,14,13.0,0.0,13
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,GAS,Alpine,12,14.0,0.0,14
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,SAI,Williams,16,15.0,0.0,15
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,CAM,Haas,18,16.0,0.0,16
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,ALB,Williams,17,17.0,0.0,17
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,PER,Cadillac,22,18.0,0.0,18
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,BOT,Cadillac,21,19.0,0.0,19
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,ALO,Aston Martin,19,,0.0,Battery
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,STR,Aston Martin,20,,0.0,Injury
+2026,22,2026-11-29T16:00:00Z,Qatar Grand Prix,LIN,Racing Bulls,8,,0.0,Collision damage

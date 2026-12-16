@@ -1,0 +1,481 @@
+year,round,date,event,driver,team,grid,position,points,status
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,NOR,McLaren,1.0,1.0,25.0,1
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,VER,Red Bull,3.0,2.0,18.0,2
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,RUS,Mercedes,4.0,3.0,15.0,3
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,ANT,Mercedes,16.0,4.0,12.0,4
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,ALB,Williams,6.0,5.0,10.0,5
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,STR,Aston Martin,13.0,6.0,8.0,6
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,HUL,Kick Sauber,17.0,7.0,6.0,7
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,LEC,Ferrari,7.0,8.0,4.0,8
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,PIA,McLaren,2.0,9.0,2.0,9
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,HAM,Ferrari,8.0,10.0,1.0,10
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,GAS,Alpine,9.0,11.0,0.0,11
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,TSU,Racing Bulls,5.0,12.0,0.0,12
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,OCO,Haas,19.0,13.0,0.0,13
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,BEA,Haas,0.0,14.0,0.0,14
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,LAW,Red Bull,0.0,,0.0,Accident
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,BOR,Kick Sauber,15.0,,0.0,Accident
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,ALO,Aston Martin,12.0,,0.0,Accident
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,SAI,Williams,10.0,,0.0,Accident
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,DOO,Alpine,14.0,,0.0,Accident
+2025,1,2025-03-16T04:00:00Z,Australian Grand Prix,HAD,Racing Bulls,11.0,,0.0,Accident on formation lap
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,PIA,McLaren,1.0,1.0,25.0,1
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,NOR,McLaren,3.0,2.0,18.0,2
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,RUS,Mercedes,2.0,3.0,15.0,3
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,VER,Red Bull,4.0,4.0,12.0,4
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,OCO,Haas,11.0,5.0,10.0,5
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,ANT,Mercedes,8.0,6.0,8.0,6
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,ALB,Williams,10.0,7.0,6.0,7
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,BEA,Haas,17.0,8.0,4.0,8
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,STR,Aston Martin,14.0,9.0,2.0,9
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,SAI,Williams,15.0,10.0,1.0,10
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,HAD,Racing Bulls,7.0,11.0,0.0,11
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,LAW,Red Bull,0.0,12.0,0.0,12
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,DOO,Alpine,18.0,13.0,0.0,13
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,BOR,Kick Sauber,19.0,14.0,0.0,14
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,HUL,Kick Sauber,12.0,15.0,0.0,15
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,TSU,Racing Bulls,9.0,16.0,0.0,16
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,ALO,Aston Martin,13.0,,0.0,Brakes
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,LEC,Ferrari,6.0,,0.0,Car underweight
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,HAM,Ferrari,5.0,,0.0,Illegal skid block wear
+2025,2,2025-03-23T07:00:00Z,Chinese Grand Prix,GAS,Alpine,16.0,,0.0,Car underweight
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,PIA,McLaren,3.0,3.0,15.0,3
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,LEC,Ferrari,4.0,4.0,12.0,4
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,RUS,Mercedes,5.0,5.0,10.0,5
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,ANT,Mercedes,6.0,6.0,8.0,6
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,HAM,Ferrari,8.0,7.0,6.0,7
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,HAD,Racing Bulls,7.0,8.0,4.0,8
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,ALB,Williams,9.0,9.0,2.0,9
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,BEA,Haas,10.0,10.0,1.0,10
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,ALO,Aston Martin,12.0,11.0,0.0,11
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,TSU,Red Bull,14.0,12.0,0.0,12
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,GAS,Alpine,11.0,13.0,0.0,13
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,SAI,Williams,15.0,14.0,0.0,14
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,DOO,Alpine,19.0,15.0,0.0,15
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,HUL,Kick Sauber,16.0,16.0,0.0,16
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,LAW,Racing Bulls,13.0,17.0,0.0,17
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,OCO,Haas,18.0,18.0,0.0,18
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,BOR,Kick Sauber,17.0,19.0,0.0,19
+2025,3,2025-04-06T05:00:00Z,Japanese Grand Prix,STR,Aston Martin,20.0,20.0,0.0,20
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,PIA,McLaren,1.0,1.0,25.0,1
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,RUS,Mercedes,3.0,2.0,18.0,2
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,NOR,McLaren,6.0,3.0,15.0,3
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,LEC,Ferrari,2.0,4.0,12.0,4
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,HAM,Ferrari,9.0,5.0,10.0,5
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,VER,Red Bull,7.0,6.0,8.0,6
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,GAS,Alpine,4.0,7.0,6.0,7
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,OCO,Haas,14.0,8.0,4.0,8
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,TSU,Red Bull,10.0,9.0,2.0,9
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,BEA,Haas,20.0,10.0,1.0,10
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,ANT,Mercedes,5.0,11.0,0.0,11
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,ALB,Williams,15.0,12.0,0.0,12
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,HAD,Racing Bulls,12.0,13.0,0.0,13
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,DOO,Alpine,11.0,14.0,0.0,14
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,ALO,Aston Martin,13.0,15.0,0.0,15
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,LAW,Racing Bulls,17.0,16.0,0.0,16
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,STR,Aston Martin,19.0,17.0,0.0,17
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,BOR,Kick Sauber,18.0,18.0,0.0,18
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,SAI,Williams,8.0,,0.0,Collision damage
+2025,4,2025-04-13T15:00:00Z,Bahrain Grand Prix,HUL,Kick Sauber,16.0,,0.0,Illegal skid block wear
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,PIA,McLaren,2.0,1.0,25.0,1
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,VER,Red Bull,1.0,2.0,18.0,2
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,LEC,Ferrari,4.0,3.0,15.0,3
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,NOR,McLaren,10.0,4.0,12.0,4
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,RUS,Mercedes,3.0,5.0,10.0,5
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,ANT,Mercedes,5.0,6.0,8.0,6
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,HAM,Ferrari,7.0,7.0,6.0,7
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,SAI,Williams,6.0,8.0,4.0,8
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,ALB,Williams,11.0,9.0,2.0,9
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,HAD,Racing Bulls,14.0,10.0,1.0,10
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,ALO,Aston Martin,13.0,11.0,0.0,11
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,LAW,Racing Bulls,12.0,12.0,0.0,12
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,BEA,Haas,15.0,13.0,0.0,13
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,OCO,Haas,19.0,14.0,0.0,14
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,HUL,Kick Sauber,18.0,15.0,0.0,15
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,STR,Aston Martin,16.0,16.0,0.0,16
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,DOO,Alpine,17.0,17.0,0.0,17
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,BOR,Kick Sauber,20.0,18.0,0.0,18
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,TSU,Red Bull,8.0,,0.0,Collision damage
+2025,5,2025-04-20T17:00:00Z,Saudi Arabian Grand Prix,GAS,Alpine,9.0,,0.0,Collision
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,PIA,McLaren,4.0,1.0,25.0,1
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,RUS,Mercedes,5.0,3.0,15.0,3
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,VER,Red Bull,1.0,4.0,12.0,4
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,ALB,Williams,7.0,5.0,10.0,5
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,ANT,Mercedes,3.0,6.0,8.0,6
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,LEC,Ferrari,8.0,7.0,6.0,7
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,HAM,Ferrari,12.0,8.0,4.0,8
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,SAI,Williams,6.0,9.0,2.0,9
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,TSU,Red Bull,10.0,10.0,1.0,10
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,HAD,Racing Bulls,11.0,11.0,0.0,11
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,OCO,Haas,9.0,12.0,0.0,12
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,GAS,Alpine,0.0,13.0,0.0,13
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,HUL,Kick Sauber,16.0,14.0,0.0,14
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,ALO,Aston Martin,17.0,15.0,0.0,15
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,STR,Aston Martin,18.0,16.0,0.0,16
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,LAW,Racing Bulls,15.0,,0.0,Collision damage
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,BOR,Kick Sauber,13.0,,0.0,Engine
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,BEA,Haas,19.0,,0.0,Fuel system
+2025,6,2025-05-04T20:00:00Z,Miami Grand Prix,DOO,Alpine,14.0,,0.0,Collision
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,VER,Red Bull,2.0,1.0,25.0,1
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,NOR,McLaren,4.0,2.0,18.0,2
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,PIA,McLaren,1.0,3.0,15.0,3
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,HAM,Ferrari,12.0,4.0,12.0,4
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,ALB,Williams,7.0,5.0,10.0,5
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,LEC,Ferrari,11.0,6.0,8.0,6
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,RUS,Mercedes,3.0,7.0,6.0,7
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,SAI,Williams,6.0,8.0,4.0,8
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,HAD,Racing Bulls,9.0,9.0,2.0,9
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,TSU,Red Bull,0.0,10.0,1.0,10
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,ALO,Aston Martin,5.0,11.0,0.0,11
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,HUL,Kick Sauber,17.0,12.0,0.0,12
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,GAS,Alpine,10.0,13.0,0.0,13
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,LAW,Racing Bulls,15.0,14.0,0.0,14
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,STR,Aston Martin,8.0,15.0,0.0,15
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,COL,Alpine,16.0,16.0,0.0,16
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,BEA,Haas,19.0,17.0,0.0,17
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,BOR,Kick Sauber,14.0,18.0,0.0,18
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,ANT,Mercedes,13.0,,0.0,Throttle
+2025,7,2025-05-18T13:00:00Z,Emilia Romagna Grand Prix,OCO,Haas,18.0,,0.0,Engine
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,NOR,McLaren,1.0,1.0,25.0,1
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,LEC,Ferrari,2.0,2.0,18.0,2
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,PIA,McLaren,3.0,3.0,15.0,3
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,VER,Red Bull,4.0,4.0,12.0,4
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,HAM,Ferrari,7.0,5.0,10.0,5
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,HAD,Racing Bulls,5.0,6.0,8.0,6
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,OCO,Haas,8.0,7.0,6.0,7
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,LAW,Racing Bulls,9.0,8.0,4.0,8
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,ALB,Williams,10.0,9.0,2.0,9
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,SAI,Williams,11.0,10.0,1.0,10
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,RUS,Mercedes,14.0,11.0,0.0,11
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,BEA,Haas,20.0,12.0,0.0,12
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,COL,Alpine,18.0,13.0,0.0,13
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,BOR,Kick Sauber,16.0,14.0,0.0,14
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,STR,Aston Martin,19.0,15.0,0.0,15
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,HUL,Kick Sauber,13.0,16.0,0.0,16
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,TSU,Red Bull,12.0,17.0,0.0,17
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,ANT,Mercedes,15.0,18.0,0.0,18
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,ALO,Aston Martin,6.0,,0.0,Engine
+2025,8,2025-05-25T13:00:00Z,Monaco Grand Prix,GAS,Alpine,17.0,,0.0,Collision damage
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,PIA,McLaren,1.0,1.0,25.0,1
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,LEC,Ferrari,7.0,3.0,15.0,3
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,RUS,Mercedes,4.0,4.0,12.0,4
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,HUL,Kick Sauber,15.0,5.0,10.0,5
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,HAM,Ferrari,5.0,6.0,8.0,6
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,HAD,Racing Bulls,9.0,7.0,6.0,7
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,GAS,Alpine,8.0,8.0,4.0,8
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,ALO,Aston Martin,10.0,9.0,2.0,9
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,VER,Red Bull,3.0,10.0,1.0,10
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,LAW,Racing Bulls,13.0,11.0,0.0,11
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,BOR,Kick Sauber,12.0,12.0,0.0,12
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,TSU,Red Bull,0.0,13.0,0.0,13
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,SAI,Williams,17.0,14.0,0.0,14
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,COL,Alpine,18.0,15.0,0.0,15
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,OCO,Haas,16.0,16.0,0.0,16
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,BEA,Haas,14.0,17.0,0.0,17
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,ANT,Mercedes,6.0,,0.0,Oil pressure
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,ALB,Williams,11.0,,0.0,Collision damage
+2025,9,2025-06-01T13:00:00Z,Spanish Grand Prix,STR,Aston Martin,,,0.0,Injury
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,RUS,Mercedes,1.0,1.0,25.0,1
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,VER,Red Bull,2.0,2.0,18.0,2
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,ANT,Mercedes,4.0,3.0,15.0,3
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,PIA,McLaren,3.0,4.0,12.0,4
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,LEC,Ferrari,8.0,5.0,10.0,5
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,HAM,Ferrari,5.0,6.0,8.0,6
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,ALO,Aston Martin,6.0,7.0,6.0,7
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,HUL,Kick Sauber,11.0,8.0,4.0,8
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,OCO,Haas,14.0,9.0,2.0,9
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,SAI,Williams,16.0,10.0,1.0,10
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,BEA,Haas,13.0,11.0,0.0,11
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,TSU,Red Bull,18.0,12.0,0.0,12
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,COL,Alpine,10.0,13.0,0.0,13
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,BOR,Kick Sauber,15.0,14.0,0.0,14
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,GAS,Alpine,0.0,15.0,0.0,15
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,HAD,Racing Bulls,12.0,16.0,0.0,16
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,STR,Aston Martin,17.0,17.0,0.0,17
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,NOR,McLaren,7.0,18.0,0.0,Collision
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,LAW,Racing Bulls,0.0,,0.0,Overheating
+2025,10,2025-06-15T18:00:00Z,Canadian Grand Prix,ALB,Williams,9.0,,0.0,Engine
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,NOR,McLaren,1.0,1.0,25.0,1
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,PIA,McLaren,3.0,2.0,18.0,2
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,LEC,Ferrari,2.0,3.0,15.0,3
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,HAM,Ferrari,4.0,4.0,12.0,4
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,RUS,Mercedes,5.0,5.0,10.0,5
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,LAW,Racing Bulls,6.0,6.0,8.0,6
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,ALO,Aston Martin,11.0,7.0,6.0,7
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,BOR,Kick Sauber,8.0,8.0,4.0,8
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,HUL,Kick Sauber,20.0,9.0,2.0,9
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,OCO,Haas,17.0,10.0,1.0,10
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,BEA,Haas,15.0,11.0,0.0,11
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,HAD,Racing Bulls,13.0,12.0,0.0,12
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,GAS,Alpine,10.0,13.0,0.0,13
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,STR,Aston Martin,16.0,14.0,0.0,14
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,COL,Alpine,14.0,15.0,0.0,15
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,TSU,Red Bull,18.0,16.0,0.0,16
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,ALB,Williams,12.0,,0.0,Engine
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,VER,Red Bull,7.0,,0.0,Collision
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,ANT,Mercedes,9.0,,0.0,Collision
+2025,11,2025-06-29T13:00:00Z,Austrian Grand Prix,SAI,Williams,,,0.0,Brakes
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,NOR,McLaren,3.0,1.0,25.0,1
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,PIA,McLaren,2.0,2.0,18.0,2
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,HUL,Kick Sauber,19.0,3.0,15.0,3
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,HAM,Ferrari,5.0,4.0,12.0,4
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,VER,Red Bull,1.0,5.0,10.0,5
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,GAS,Alpine,8.0,6.0,8.0,6
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,STR,Aston Martin,17.0,7.0,6.0,7
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,ALB,Williams,13.0,8.0,4.0,8
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,ALO,Aston Martin,7.0,9.0,2.0,9
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,RUS,Mercedes,4.0,10.0,1.0,10
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,BEA,Haas,18.0,11.0,0.0,11
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,SAI,Williams,9.0,12.0,0.0,12
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,OCO,Haas,14.0,13.0,0.0,13
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,LEC,Ferrari,6.0,14.0,0.0,14
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,TSU,Red Bull,11.0,15.0,0.0,15
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,ANT,Mercedes,10.0,,0.0,Collision damage
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,HAD,Racing Bulls,12.0,,0.0,Accident
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,BOR,Kick Sauber,16.0,,0.0,Accident
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,LAW,Racing Bulls,15.0,,0.0,Collision
+2025,12,2025-07-06T14:00:00Z,British Grand Prix,COL,Alpine,0.0,,0.0,Transmission
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,PIA,McLaren,2.0,1.0,25.0,1
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,NOR,McLaren,1.0,2.0,18.0,2
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,LEC,Ferrari,3.0,3.0,15.0,3
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,VER,Red Bull,4.0,4.0,12.0,4
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,RUS,Mercedes,6.0,5.0,10.0,5
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,ALB,Williams,5.0,6.0,8.0,6
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,HAM,Ferrari,0.0,7.0,6.0,7
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,LAW,Racing Bulls,9.0,8.0,4.0,8
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,BOR,Kick Sauber,10.0,9.0,2.0,9
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,GAS,Alpine,13.0,10.0,1.0,10
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,BEA,Haas,12.0,11.0,0.0,11
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,HUL,Kick Sauber,14.0,12.0,0.0,12
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,TSU,Red Bull,7.0,13.0,0.0,13
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,STR,Aston Martin,16.0,14.0,0.0,14
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,OCO,Haas,11.0,15.0,0.0,15
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,ANT,Mercedes,0.0,16.0,0.0,16
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,ALO,Aston Martin,0.0,17.0,0.0,17
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,SAI,Williams,0.0,18.0,0.0,18
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,COL,Alpine,15.0,19.0,0.0,19
+2025,13,2025-07-27T13:00:00Z,Belgian Grand Prix,HAD,Racing Bulls,8.0,20.0,0.0,20
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,NOR,McLaren,3.0,1.0,25.0,1
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,PIA,McLaren,2.0,2.0,18.0,2
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,RUS,Mercedes,4.0,3.0,15.0,3
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,LEC,Ferrari,1.0,4.0,12.0,4
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,ALO,Aston Martin,5.0,5.0,10.0,5
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,BOR,Kick Sauber,7.0,6.0,8.0,6
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,STR,Aston Martin,6.0,7.0,6.0,7
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,LAW,Racing Bulls,9.0,8.0,4.0,8
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,VER,Red Bull,8.0,9.0,2.0,9
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,ANT,Mercedes,15.0,10.0,1.0,10
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,HAD,Racing Bulls,10.0,11.0,0.0,11
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,HAM,Ferrari,12.0,12.0,0.0,12
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,HUL,Kick Sauber,18.0,13.0,0.0,13
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,SAI,Williams,13.0,14.0,0.0,14
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,ALB,Williams,19.0,15.0,0.0,15
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,OCO,Haas,17.0,16.0,0.0,16
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,TSU,Red Bull,0.0,17.0,0.0,17
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,COL,Alpine,14.0,18.0,0.0,18
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,GAS,Alpine,16.0,19.0,0.0,19
+2025,14,2025-08-03T13:00:00Z,Hungarian Grand Prix,BEA,Haas,11.0,,0.0,Undertray
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,PIA,McLaren,1.0,1.0,25.0,1
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,VER,Red Bull,3.0,2.0,18.0,2
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,HAD,Racing Bulls,4.0,3.0,15.0,3
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,RUS,Mercedes,5.0,4.0,12.0,4
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,ALB,Williams,15.0,5.0,10.0,5
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,BEA,Haas,0.0,6.0,8.0,6
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,STR,Aston Martin,19.0,7.0,6.0,7
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,ALO,Aston Martin,10.0,8.0,4.0,8
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,TSU,Red Bull,12.0,9.0,2.0,9
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,OCO,Haas,18.0,10.0,1.0,10
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,COL,Alpine,16.0,11.0,0.0,11
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,LAW,Racing Bulls,8.0,12.0,0.0,12
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,SAI,Williams,9.0,13.0,0.0,13
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,HUL,Kick Sauber,17.0,14.0,0.0,14
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,BOR,Kick Sauber,13.0,15.0,0.0,15
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,ANT,Mercedes,11.0,16.0,0.0,16
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,GAS,Alpine,14.0,17.0,0.0,17
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,NOR,McLaren,2.0,18.0,0.0,Chassis
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,LEC,Ferrari,6.0,,0.0,Collision
+2025,15,2025-08-31T13:00:00Z,Dutch Grand Prix,HAM,Ferrari,7.0,,0.0,Accident
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,PIA,McLaren,3.0,3.0,15.0,3
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,LEC,Ferrari,4.0,4.0,12.0,4
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,RUS,Mercedes,5.0,5.0,10.0,5
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,HAM,Ferrari,10.0,6.0,8.0,6
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,ALB,Williams,14.0,7.0,6.0,7
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,BOR,Kick Sauber,7.0,8.0,4.0,8
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,ANT,Mercedes,6.0,9.0,2.0,9
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,HAD,Racing Bulls,0.0,10.0,1.0,10
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,SAI,Williams,13.0,11.0,0.0,11
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,BEA,Haas,11.0,12.0,0.0,12
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,TSU,Red Bull,9.0,13.0,0.0,13
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,LAW,Racing Bulls,18.0,14.0,0.0,14
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,OCO,Haas,15.0,15.0,0.0,15
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,GAS,Alpine,0.0,16.0,0.0,16
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,COL,Alpine,17.0,17.0,0.0,17
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,STR,Aston Martin,16.0,18.0,0.0,18
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,ALO,Aston Martin,8.0,,0.0,Suspension
+2025,16,2025-09-07T13:00:00Z,Italian Grand Prix,HUL,Kick Sauber,,,0.0,Hydraulics
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,RUS,Mercedes,5.0,2.0,18.0,2
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,SAI,Williams,2.0,3.0,15.0,3
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,ANT,Mercedes,4.0,4.0,12.0,4
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,LAW,Racing Bulls,3.0,5.0,10.0,5
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,TSU,Red Bull,6.0,6.0,8.0,6
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,NOR,McLaren,7.0,7.0,6.0,7
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,HAM,Ferrari,12.0,8.0,4.0,8
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,LEC,Ferrari,10.0,9.0,2.0,9
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,HAD,Racing Bulls,8.0,10.0,1.0,10
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,BOR,Kick Sauber,13.0,11.0,0.0,11
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,BEA,Haas,15.0,12.0,0.0,12
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,ALB,Williams,19.0,13.0,0.0,13
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,OCO,Haas,20.0,14.0,0.0,14
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,ALO,Aston Martin,11.0,15.0,0.0,15
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,HUL,Kick Sauber,17.0,16.0,0.0,16
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,STR,Aston Martin,14.0,17.0,0.0,17
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,GAS,Alpine,18.0,18.0,0.0,18
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,COL,Alpine,16.0,19.0,0.0,19
+2025,17,2025-09-21T11:00:00Z,Azerbaijan Grand Prix,PIA,McLaren,9.0,,0.0,Accident
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,RUS,Mercedes,1.0,1.0,25.0,1
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,VER,Red Bull,2.0,2.0,18.0,2
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,NOR,McLaren,5.0,3.0,15.0,3
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,PIA,McLaren,3.0,4.0,12.0,4
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,ANT,Mercedes,4.0,5.0,10.0,5
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,LEC,Ferrari,7.0,6.0,8.0,6
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,ALO,Aston Martin,10.0,7.0,6.0,7
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,HAM,Ferrari,6.0,8.0,4.0,8
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,BEA,Haas,9.0,9.0,2.0,9
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,SAI,Williams,18.0,10.0,1.0,10
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,HAD,Racing Bulls,8.0,11.0,0.0,11
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,TSU,Red Bull,13.0,12.0,0.0,12
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,STR,Aston Martin,15.0,13.0,0.0,13
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,ALB,Williams,0.0,14.0,0.0,14
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,LAW,Racing Bulls,12.0,15.0,0.0,15
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,COL,Alpine,16.0,16.0,0.0,16
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,BOR,Kick Sauber,14.0,17.0,0.0,17
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,OCO,Haas,17.0,18.0,0.0,18
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,GAS,Alpine,0.0,19.0,0.0,19
+2025,18,2025-10-05T12:00:00Z,Singapore Grand Prix,HUL,Kick Sauber,11.0,20.0,0.0,20
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,LEC,Ferrari,3.0,3.0,15.0,3
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,HAM,Ferrari,5.0,4.0,12.0,4
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,PIA,McLaren,6.0,5.0,10.0,5
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,RUS,Mercedes,4.0,6.0,8.0,6
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,TSU,Red Bull,13.0,7.0,6.0,7
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,HUL,Kick Sauber,11.0,8.0,4.0,8
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,BEA,Haas,8.0,9.0,2.0,9
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,ALO,Aston Martin,10.0,10.0,1.0,10
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,LAW,Racing Bulls,12.0,11.0,0.0,11
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,STR,Aston Martin,19.0,12.0,0.0,12
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,ANT,Mercedes,7.0,13.0,0.0,13
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,ALB,Williams,18.0,14.0,0.0,14
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,OCO,Haas,17.0,15.0,0.0,15
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,HAD,Racing Bulls,20.0,16.0,0.0,16
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,COL,Alpine,15.0,17.0,0.0,17
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,BOR,Kick Sauber,16.0,18.0,0.0,18
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,GAS,Alpine,14.0,19.0,0.0,19
+2025,19,2025-10-19T19:00:00Z,United States Grand Prix,SAI,Williams,9.0,,0.0,Collision damage
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,NOR,McLaren,1.0,1.0,25.0,1
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,LEC,Ferrari,2.0,2.0,18.0,2
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,VER,Red Bull,5.0,3.0,15.0,3
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,BEA,Haas,9.0,4.0,12.0,4
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,PIA,McLaren,7.0,5.0,10.0,5
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,ANT,Mercedes,6.0,6.0,8.0,6
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,RUS,Mercedes,4.0,7.0,6.0,7
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,HAM,Ferrari,3.0,8.0,4.0,8
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,OCO,Haas,11.0,9.0,2.0,9
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,BOR,Kick Sauber,16.0,10.0,1.0,10
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,TSU,Red Bull,10.0,11.0,0.0,11
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,ALB,Williams,17.0,12.0,0.0,12
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,HAD,Racing Bulls,8.0,13.0,0.0,13
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,STR,Aston Martin,19.0,14.0,0.0,14
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,GAS,Alpine,18.0,15.0,0.0,15
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,COL,Alpine,20.0,16.0,0.0,16
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,SAI,Williams,12.0,17.0,0.0,Accident
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,ALO,Aston Martin,14.0,,0.0,Brakes
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,HUL,Kick Sauber,13.0,,0.0,Handling
+2025,20,2025-10-26T20:00:00Z,Mexican Grand Prix,LAW,Racing Bulls,15.0,,0.0,Collision damage
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,NOR,McLaren,1.0,1.0,25.0,1
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,ANT,Mercedes,2.0,2.0,18.0,2
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,VER,Red Bull,0.0,3.0,15.0,3
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,RUS,Mercedes,6.0,4.0,12.0,4
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,PIA,McLaren,4.0,5.0,10.0,5
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,BEA,Haas,8.0,6.0,8.0,6
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,LAW,Racing Bulls,7.0,7.0,6.0,7
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,HAD,Racing Bulls,5.0,8.0,4.0,8
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,HUL,Kick Sauber,10.0,9.0,2.0,9
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,GAS,Alpine,9.0,10.0,1.0,10
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,ALB,Williams,12.0,11.0,0.0,11
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,OCO,Haas,0.0,12.0,0.0,12
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,SAI,Williams,15.0,13.0,0.0,13
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,ALO,Aston Martin,11.0,14.0,0.0,14
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,COL,Alpine,16.0,15.0,0.0,15
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,STR,Aston Martin,14.0,16.0,0.0,16
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,TSU,Red Bull,17.0,17.0,0.0,17
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,HAM,Ferrari,13.0,,0.0,Collision damage
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,LEC,Ferrari,3.0,,0.0,Collision
+2025,21,2025-11-09T17:00:00Z,São Paulo Grand Prix,BOR,Kick Sauber,18.0,,0.0,Accident
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,VER,Red Bull,2.0,1.0,25.0,1
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,RUS,Mercedes,4.0,2.0,18.0,2
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,ANT,Mercedes,17.0,3.0,15.0,3
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,LEC,Ferrari,9.0,4.0,12.0,4
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,SAI,Williams,3.0,5.0,10.0,5
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,HAD,Racing Bulls,8.0,6.0,8.0,6
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,HUL,Kick Sauber,11.0,7.0,6.0,7
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,HAM,Ferrari,19.0,8.0,4.0,8
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,OCO,Haas,13.0,9.0,2.0,9
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,BEA,Haas,14.0,10.0,1.0,10
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,ALO,Aston Martin,7.0,11.0,0.0,11
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,TSU,Red Bull,0.0,12.0,0.0,12
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,GAS,Alpine,10.0,13.0,0.0,13
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,LAW,Racing Bulls,6.0,14.0,0.0,14
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,COL,Alpine,15.0,15.0,0.0,15
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,ALB,Williams,16.0,,0.0,Collision damage
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,BOR,Kick Sauber,18.0,,0.0,Collision
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,STR,Aston Martin,12.0,,0.0,Collision
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,NOR,McLaren,1.0,,0.0,Illegal skid block wear
+2025,22,2025-11-23T04:00:00Z,Las Vegas Grand Prix,PIA,McLaren,5.0,,0.0,Illegal skid block wear
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,VER,Red Bull,3.0,1.0,25.0,1
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,PIA,McLaren,1.0,2.0,18.0,2
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,SAI,Williams,7.0,3.0,15.0,3
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,NOR,McLaren,2.0,4.0,12.0,4
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,ANT,Mercedes,5.0,5.0,10.0,5
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,RUS,Mercedes,4.0,6.0,8.0,6
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,ALO,Aston Martin,8.0,7.0,6.0,7
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,LEC,Ferrari,10.0,8.0,4.0,8
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,LAW,Racing Bulls,12.0,9.0,2.0,9
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,TSU,Red Bull,15.0,10.0,1.0,10
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,ALB,Williams,14.0,11.0,0.0,11
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,HAM,Ferrari,17.0,12.0,0.0,12
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,BOR,Kick Sauber,19.0,13.0,0.0,13
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,COL,Alpine,0.0,14.0,0.0,14
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,OCO,Haas,16.0,15.0,0.0,15
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,GAS,Alpine,9.0,16.0,0.0,16
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,STR,Aston Martin,18.0,17.0,0.0,Collision damage
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,HAD,Racing Bulls,6.0,18.0,0.0,Puncture
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,BEA,Haas,13.0,,0.0,Pit stop issue
+2025,23,2025-11-30T16:00:00Z,Qatar Grand Prix,HUL,Kick Sauber,11.0,,0.0,Collision
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,PIA,McLaren,3.0,2.0,18.0,2
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,NOR,McLaren,2.0,3.0,15.0,3
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,LEC,Ferrari,5.0,4.0,12.0,4
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,RUS,Mercedes,4.0,5.0,10.0,5
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,ALO,Aston Martin,6.0,6.0,8.0,6
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,OCO,Haas,8.0,7.0,6.0,7
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,HAM,Ferrari,16.0,8.0,4.0,8
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,HUL,Kick Sauber,18.0,9.0,2.0,9
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,STR,Aston Martin,15.0,10.0,1.0,10
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,BOR,Kick Sauber,7.0,11.0,0.0,11
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,BEA,Haas,11.0,12.0,0.0,12
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,SAI,Williams,12.0,13.0,0.0,13
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,TSU,Red Bull,10.0,14.0,0.0,14
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,ANT,Mercedes,14.0,15.0,0.0,15
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,ALB,Williams,17.0,16.0,0.0,16
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,HAD,Racing Bulls,9.0,17.0,0.0,17
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,LAW,Racing Bulls,13.0,18.0,0.0,18
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,GAS,Alpine,19.0,19.0,0.0,19
+2025,24,2025-12-07T13:00:00Z,Abu Dhabi Grand Prix,COL,Alpine,20.0,20.0,0.0,20

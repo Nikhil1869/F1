@@ -1,19 +1,33 @@
 """
-Unified data provider — route    data requests to FastF1 or OpenF1.
+Unified data provider — routes data requests to FastF1 or OpenF1.
 
 Strategy:
-    - Schedule / Calendar  → OpenF1 first (fast HTTP), FastF1 fallback
-    - Session listing      → OpenF1 first (fast HTTP), FastF1 fallback
-    - Basic Results        → OpenF1 first (drivers + positions), FastF1 fallback
-    - Telemetry / Replay   → FastF1 only (OpenF1 lacks XY position data)
-    - ML Data Preparation  → FastF1 only (needs full session.results)
+    - Schedule / Calendar  → OpenF1 first (2 HTTP requests), FastF1 fallback
+    - Session listing      → OpenF1 first, FastF1 fallback
+    - Basic results        → OpenF1 ``session_result`` first, FastF1 fallback
+    - Telemetry / Replay   → FastF1 only (OpenF1 lacks the XY position data used)
+    - ML data preparation  → FastF1 only (needs full session.results)
+
+Time handling: every schedule entry carries ``raceStartUtc`` (ISO-8601, UTC)
+and ``gmtOffset`` (circuit local offset). Status ("completed", "next",
+"upcoming") and countdowns are computed per request from those values, never
+cached, so they cannot freeze at the moment the cache was first filled.
 """
+
+import logging
+import time
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
 from services import fastf1_service, openf1_service
-from services.cache_service import get_cached_result, save_cached_result
+from services.provenance import DataStatus, provenance
 
+log = logging.getLogger(__name__)
+
+# A race is treated as finished this long after its scheduled start.
+RACE_DURATION_ALLOWANCE = timedelta(hours=3)
+DEFAULT_RESULTS_BUDGET_SECONDS = 15
 
 # ── Country flag mapping (shared with calendar_routes) ───────────────────
 COUNTRY_FLAGS = {
@@ -35,7 +49,7 @@ def _get_flag(event_name, country):
     """Get flag emoji from event name or country."""
     if country in COUNTRY_FLAGS:
         return COUNTRY_FLAGS[country]
-    name_lower = event_name.lower()
+    name_lower = (event_name or "").lower()
     for key, flag in COUNTRY_FLAGS.items():
         if key.lower() in name_lower:
             return flag
@@ -43,211 +57,234 @@ def _get_flag(event_name, country):
 
 
 def _sort_events(events):
-    return sorted(events, key=lambda event: event.get("date") or "")
+    return sorted(events, key=lambda event: event.get("raceStartUtc") or event.get("date") or "")
+
+
+def _to_utc(value):
+    """Parse an ISO string / Timestamp into an aware UTC datetime, or None."""
+    if value is None or value == "" or (isinstance(value, float) and pd.isna(value)):
+        return None
+    try:
+        ts = pd.Timestamp(value)
+    except (TypeError, ValueError):
+        return None
+    if pd.isna(ts):
+        return None
+    ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+    return ts.to_pydatetime()
+
+
+def _iso_utc(dt):
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None
+
+
+def _format_offset(offset):
+    """timedelta → '+03:00'; OpenF1 strings like '03:00:00' → '+03:00'."""
+    if offset is None:
+        return None
+    if isinstance(offset, str):
+        text = offset.strip()
+        sign = "-" if text.startswith("-") else "+"
+        parts = text.lstrip("+-").split(":")
+        try:
+            return f"{sign}{int(parts[0]):02d}:{int(parts[1]) if len(parts) > 1 else 0:02d}"
+        except ValueError:
+            return None
+    if isinstance(offset, timedelta):
+        minutes = int(offset.total_seconds() // 60)
+        sign = "-" if minutes < 0 else "+"
+        minutes = abs(minutes)
+        return f"{sign}{minutes // 60:02d}:{minutes % 60:02d}"
+    return None
 
 
 class DataProvider:
-    """Intelligently routes data requests to FastF1 or OpenF1."""
+    """Routes data requests to FastF1 or OpenF1."""
 
-    # ── Schedule (OpenF1 first, FastF1 fallback) ─────────────────────
+    # ── Schedule ─────────────────────────────────────────────────────
 
     def get_event_schedule(self, year: int):
-        """
-        Get the event schedule for a year.
-        Returns a FastF1 EventSchedule DataFrame (routes depend on
-        .iterrows() and specific column names).
-        """
-        # Always return FastF1 schedule — routes depend on its schema
+        """Raw FastF1 EventSchedule DataFrame (routes depend on its schema)."""
         return fastf1_service.get_event_schedule(year)
 
-    def get_event_schedule_fast(self, year: int):
+    def get_schedule_entries(self, year: int):
         """
-        Get a lightweight event schedule from OpenF1.
-        Returns list of dicts with keys: round, name, country, date,
-        meeting_key, session_key.
-
-        Falls back to FastF1 if OpenF1 fails.
+        Normalised schedule: list of dicts with round, name, country, date,
+        raceStartUtc, gmtOffset, meeting_key, session_key, source.
         """
         try:
             events = openf1_service.get_event_schedule(year)
             if events:
-                return _sort_events(events)
-        except Exception as exc:
-            print(f"[DataProvider] OpenF1 schedule failed: {exc}")
-
-        # Fallback: convert FastF1 schedule to same shape
-        print("[DataProvider] Falling back to FastF1 for schedule")
+                return [dict(e, source="OpenF1") for e in _sort_events(events)]
+        except Exception:
+            log.exception("OpenF1 schedule failed for %s", year)
         return self._fastf1_schedule_to_list(year)
 
+    # Backwards-compatible name used by older routes.
+    get_event_schedule_fast = get_schedule_entries
+
     def _fastf1_schedule_to_list(self, year):
-        """Convert a FastF1 schedule DataFrame to a list of dicts."""
         try:
             schedule = fastf1_service.get_event_schedule(year)
-            events = []
-            for _, event in schedule.iterrows():
-                if event["EventFormat"] == "testing":
-                    continue
-                events.append({
-                    "round": int(event["RoundNumber"]),
-                    "name": event["EventName"],
-                    "country": event.get("Country", ""),
-                    "date": str(event.get("EventDate", ""))[:10],
-                    "meeting_key": None,
-                    "session_key": None,
-                })
-            return events
-        except Exception as exc:
-            print(f"[DataProvider] FastF1 schedule fallback failed: {exc}")
+        except Exception:
+            log.exception("FastF1 schedule failed for %s", year)
             return []
+        events = []
+        for _, event in schedule.iterrows():
+            if event["EventFormat"] == "testing":
+                continue
+            race_utc = _to_utc(event.get("Session5DateUtc"))
+            local = event.get("Session5Date")
+            offset = None
+            try:
+                offset = local.utcoffset() if local is not None and not pd.isna(local) else None
+            except Exception:
+                offset = None
+            events.append({
+                "round": int(event["RoundNumber"]),
+                "name": event["EventName"],
+                "country": event.get("Country", ""),
+                "date": str(event.get("EventDate", ""))[:10],
+                "raceStartUtc": _iso_utc(race_utc),
+                "gmtOffset": _format_offset(offset),
+                "meeting_key": None,
+                "session_key": None,
+                "source": "FastF1",
+            })
+        return events
 
     # ── Session listing (for replay / laptimes dropdowns) ────────────
 
-    def get_session_list(self, year: int, completed_only=True):
+    def get_session_list(self, year: int, completed_only=True, now=None):
+        events = self.get_schedule_entries(year)
+        if not completed_only:
+            return events
+        now = now or datetime.now(timezone.utc)
+        return [e for e in events if self._status(e, now) == "completed"]
+
+    # ── Calendar ─────────────────────────────────────────────────────
+
+    @staticmethod
+    def _race_start(entry):
+        start = _to_utc(entry.get("raceStartUtc"))
+        if start is None and entry.get("date"):
+            # Date-only fallback: assume 12:00 UTC so the race day is not
+            # marked completed at midnight.
+            start = _to_utc(f"{entry['date']}T12:00:00Z")
+        return start
+
+    def _status(self, entry, now):
+        start = self._race_start(entry)
+        if start is None:
+            return "upcoming"
+        return "completed" if now >= start + RACE_DURATION_ALLOWANCE else "upcoming"
+
+    def _podium_for(self, year, entry):
+        session_key = entry.get("session_key")
+        if session_key:
+            results = openf1_service.get_race_results(session_key, year=year)
+            if results:
+                return [{"driver": r["driver"], "team": r["team"]} for r in results[:3]], "OpenF1"
+        session = fastf1_service.get_session_results(year, entry["round"], "R")
+        res = session.results.copy()
+        res["Position"] = pd.to_numeric(res["Position"], errors="coerce")
+        res = res.dropna(subset=["Position"]).sort_values("Position").head(3)
+        podium = [{"driver": row.get("Abbreviation", "???"), "team": row.get("TeamName", "Unknown")}
+                  for _, row in res.iterrows()]
+        return podium, "FastF1"
+
+    def get_calendar_data(self, year: int, now=None, results_budget_s=DEFAULT_RESULTS_BUDGET_SECONDS):
         """
-        Get a list of sessions for dropdown population.
-        Returns list of dicts: [{round, name, country, date}, ...]
+        Calendar with podiums for completed races.
 
-        Uses OpenF1 first (instant), FastF1 fallback.
+        Podium lookups share a time budget so a cold cache cannot hold the
+        request open for minutes; races whose results were not fetched in
+        time are flagged ``resultsPending`` and fill in on a later request
+        (each race's result is cached individually).
         """
-        try:
-            events = openf1_service.get_event_schedule(year)
-            if events:
-                events = _sort_events(events)
-                if completed_only:
-                    now = pd.Timestamp.now()
-                    events = [
-                        e for e in events
-                        if e.get("date") and pd.Timestamp(e["date"]) < now
-                    ]
-                return events
-        except Exception as exc:
-            print(f"[DataProvider] OpenF1 session list failed: {exc}")
+        now = now or datetime.now(timezone.utc)
+        entries = self.get_schedule_entries(year)
+        if not entries:
+            return None
 
-        # Fallback to FastF1
-        print("[DataProvider] Falling back to FastF1 for session list")
-        return self._fastf1_schedule_to_list(year)
+        deadline = time.monotonic() + max(0, results_budget_s)
+        races, next_race, pending = [], None, 0
+        sources = {entries[0].get("source", "unknown")}
 
-    # ── Calendar with results (OpenF1 for structure + results) ───────
-
-    def get_calendar_data(self, year: int):
-        """
-        Get full calendar with results for completed races.
-        Uses OpenF1 for schedule structure AND race results.
-        Falls back to FastF1 for everything if OpenF1 fails.
-
-        Returns a dict matching the calendar route's response format:
-        {year, races[], nextRace, completedRaces, totalRaces}
-        """
-        cache_key = f"dp_calendar_{year}"
-        cached = get_cached_result(cache_key)
-        if cached:
-            return cached
-
-        try:
-            events = openf1_service.get_event_schedule(year)
-            if events:
-                events = _sort_events(events)
-                result = self._build_calendar_from_openf1(year, events)
-                if result:
-                    save_cached_result(cache_key, result)
-                    return result
-        except Exception as exc:
-            print(f"[DataProvider] OpenF1 calendar failed: {exc}")
-
-        # Fallback — return None so the route uses its FastF1 path
-        return None
-
-    def _build_calendar_from_openf1(self, year, events):
-        """Build calendar response from OpenF1 data."""
-        now = pd.Timestamp.now()
-        races = []
-        next_race = None
-
-        for ev in events:
-            date_str = ev.get("date", "")
-            country = ev.get("country", "")
-            name = ev.get("name", "")
-            flag = _get_flag(name, country)
-
-            race_entry = {
-                "round": ev["round"],
-                "name": name,
-                "country": country,
-                "date": date_str,
-                "flag": flag,
-                "status": "upcoming",
+        for entry in entries:
+            start = self._race_start(entry)
+            status = self._status(entry, now)
+            race = {
+                "round": entry["round"],
+                "name": entry["name"],
+                "country": entry.get("country", ""),
+                "date": entry.get("date", ""),
+                "raceStartUtc": _iso_utc(start) if entry.get("raceStartUtc") else None,
+                "gmtOffset": entry.get("gmtOffset"),
+                "flag": _get_flag(entry["name"], entry.get("country", "")),
+                "status": status,
                 "winner": None,
                 "podium": [],
+                "resultsPending": False,
             }
 
-            is_past = date_str and pd.Timestamp(date_str) < now
-            if is_past:
-                race_entry["status"] = "completed"
-                # Get results from OpenF1
-                session_key = ev.get("session_key")
-                if session_key:
-                    results = openf1_service.get_race_results(session_key)
-                    if results:
-                        podium = results[:3]
-                        race_entry["podium"] = [
-                            {"driver": r["driver"], "team": r["team"]}
-                            for r in podium
-                        ]
-                        race_entry["winner"] = podium[0]["driver"] if podium else "N/A"
-                    else:
-                        race_entry["winner"] = "N/A"
-                else:
-                    race_entry["winner"] = "N/A"
-            else:
-                if next_race is None:
-                    race_entry["status"] = "next"
+            if status == "completed":
+                if time.monotonic() < deadline:
                     try:
-                        event_dt = pd.Timestamp(date_str)
-                        delta = (event_dt - now).total_seconds()
-                        next_race = {
-                            "round": ev["round"],
-                            "name": name,
-                            "country": country,
-                            "flag": flag,
-                            "date": date_str,
-                            "countdownSeconds": max(0, int(delta)),
-                        }
+                        podium, src = self._podium_for(year, entry)
+                        sources.add(src)
+                        race["podium"] = podium
+                        race["winner"] = podium[0]["driver"] if podium else None
+                        race["resultsPending"] = not podium
                     except Exception:
-                        next_race = {
-                            "round": ev["round"],
-                            "name": name,
-                            "country": country,
-                            "flag": flag,
-                            "date": date_str,
-                            "countdownSeconds": 0,
-                        }
-
-            races.append(race_entry)
-
-        completed_count = sum(1 for r in races if r["status"] == "completed")
+                        log.warning("No results yet for %s round %s", year, entry["round"], exc_info=True)
+                        race["resultsPending"] = True
+                else:
+                    race["resultsPending"] = True
+                pending += int(race["resultsPending"])
+            elif next_race is None:
+                race["status"] = "next"
+                next_race = {
+                    "round": race["round"],
+                    "name": race["name"],
+                    "country": race["country"],
+                    "flag": race["flag"],
+                    "date": race["date"],
+                    "raceStartUtc": race["raceStartUtc"],
+                    "gmtOffset": race["gmtOffset"],
+                    "countdownSeconds": max(0, int((start - now).total_seconds())) if start else None,
+                }
+            races.append(race)
 
         return {
-            "year": year,
+            "year": int(year),
             "races": races,
             "nextRace": next_race,
-            "completedRaces": completed_count,
+            "completedRaces": sum(1 for r in races if r["status"] == "completed"),
             "totalRaces": len(races),
+            "resultsPending": pending,
+            "generatedAt": _iso_utc(now),
+            "sources": sorted(sources),
+            "provenance": provenance(
+                DataStatus.HISTORICAL, " + ".join(sorted(sources)), retrieved_at=now,
+                notes=["Status and countdown are derived from the published schedule, not live timing."]
+                + ([f"{pending} race result(s) still loading."] if pending else []),
+            ),
+            "timeNote": "Race start times are stored in UTC. Status is derived from the published schedule, "
+                        "not from live timing.",
         }
 
     # ── Sessions (always FastF1 for telemetry) ───────────────────────
 
     def get_session(self, year: int, round_num: int, session_type: str = "R"):
-        """Always FastF1 — needed for telemetry-heavy features."""
         return fastf1_service.get_session(year, round_num, session_type)
 
     def get_session_full(self, year: int, round_num: int, session_type: str = "R"):
-        """Always FastF1 — needed for replay."""
         return fastf1_service.get_session_full(year, round_num, session_type)
 
-    def load_sessions_concurrent(self, year, round_nums, session_type="R", max_workers=4):
-        """Always FastF1 — needed for heavy data processing."""
+    def load_sessions_concurrent(self, year, round_nums, session_type="R", max_workers=4, results_only=False):
         return fastf1_service.load_sessions_concurrent(
-            year, round_nums, session_type, max_workers
+            year, round_nums, session_type, max_workers, results_only=results_only
         )
 
 

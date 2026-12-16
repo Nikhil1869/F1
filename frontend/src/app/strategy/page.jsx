@@ -10,9 +10,11 @@
  *   3. Render StrategyGanttChart
  */
 
-import { useState, useEffect, useCallback } from "react";
+import PageHeader from "@/components/ui/PageHeader";
+import { useState, useEffect } from "react";
 import { useSessionLoader } from "@/hooks/useSessionLoader";
 import StrategyGanttChart from "@/components/StrategyGanttChart";
+import { getStrategy } from "@/lib/api";
 
 
 
@@ -32,23 +34,12 @@ function GlassCard({ children, style = {} }) {
   );
 }
 
-function ProgressBar({ value = 0, message = "" }) {
+function ProgressBar({ message = "" }) {
+  // Indeterminate: FastF1 downloads do not report real progress.
   return (
     <GlassCard style={{ marginBottom: "1rem" }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: "8px",
-        }}
-      >
-        <span style={{ fontSize: "12px", fontWeight: 500 }}>
-          {message || "Loading session..."}
-        </span>
-        <span style={{ fontSize: "11px", color: "var(--color-text-tertiary)" }}>
-          {value}%
-        </span>
+      <div role="status" aria-live="polite" style={{ fontSize: "12px", fontWeight: 500, marginBottom: "8px" }}>
+        {message || "Loading session..."}
       </div>
       <div
         style={{
@@ -59,14 +50,7 @@ function ProgressBar({ value = 0, message = "" }) {
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            height: "100%",
-            width: `${value}%`,
-            background: "linear-gradient(90deg, #E10600 0%, #0067AD 100%)",
-            transition: "width 0.3s ease-out",
-          }}
-        />
+        <div className="indeterminate-bar" />
       </div>
     </GlassCard>
   );
@@ -77,52 +61,46 @@ export default function StrategyPage() {
   const [round, setRound] = useState(5);
   const sessionType = "R"; // strategy only makes sense for race sessions
 
+  // Inputs are validated before any request is made.
+  const maxYear = new Date().getUTCFullYear();
+  const validYear = Number.isInteger(year) && year >= 2018 && year <= maxYear;
+  const validRound = Number.isInteger(round) && round >= 1 && round <= 30;
+  const requestKey = validYear && validRound ? `${year}-${round}` : null;
+
+  // Laps are enough for stints — no need for the heavy telemetry load.
   const {
     loading: sessionLoading,
-    progress: sessionProgress,
     error: sessionError,
     ready: sessionReady,
-  } = useSessionLoader(year, round, sessionType, true);
+  } = useSessionLoader(validYear ? year : null, validRound ? round : null, sessionType, false);
 
-  const [data, setData] = useState(null);
-  const [dataLoading, setDataLoading] = useState(false);
-  const [dataError, setDataError] = useState(null);
-
-  // Selected stint (for click-to-inspect)
+  const [result, setResult] = useState({ key: null, data: null, error: null });
   const [selected, setSelected] = useState(null);
 
-  const fetchStrategy = useCallback(async () => {
-    if (!sessionReady) return;
-
-    setDataLoading(true);
-    setDataError(null);
-
-    try {
-      const params = new URLSearchParams({ year, round, session: sessionType });
-      const res = await fetch(`/api/strategy?${params}`);
-      if (!res.ok) throw new Error(`API error ${res.status}`);
-      const json = await res.json();
-      if (json.error) throw new Error(json.error);
-      setData(json);
-    } catch (err) {
-      setDataError(err.message);
-    } finally {
-      setDataLoading(false);
-    }
-  }, [year, round, sessionReady]);
-
   useEffect(() => {
-    if (sessionReady) {
-      setData(null);
-      fetchStrategy();
-    }
-  }, [sessionReady, fetchStrategy]);
+    if (!sessionReady || !requestKey) return undefined;
+    let cancelled = false;
+    getStrategy(year, round, sessionType)
+      .then((json) => !cancelled && setResult({ key: requestKey, data: json, error: null }))
+      .catch((err) => !cancelled && setResult({ key: requestKey, data: null, error: err.message }));
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionReady, requestKey, year, round]);
+
+  const current = result.key === requestKey;
+  const data = current ? result.data : null;
+  const dataError = current ? result.error : null;
+  const dataLoading = sessionReady && !current;
+  const inputError = !validYear
+    ? `Year must be between 2018 and ${maxYear}.`
+    : !validRound
+      ? "Round must be between 1 and 30."
+      : null;
 
   return (
     <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "1.5rem 1.25rem 3rem" }}>
-      <h1 style={{ fontSize: "20px", fontWeight: 500, marginBottom: "1.25rem" }}>
-        Tyre strategy
-      </h1>
+      <PageHeader title="Tyre strategy" subtitle="Select a stint to inspect its compound, lap range and tyre age." />
 
       {/* ── Controls ──────────────────────────────────────────────────── */}
       <GlassCard style={{ marginBottom: "1rem" }}>
@@ -143,7 +121,8 @@ export default function StrategyPage() {
               type="number"
               value={year}
               min={2018}
-              max={2025}
+              max={maxYear}
+              aria-label="Season year"
               onChange={(e) => setYear(Number(e.target.value))}
               style={{ width: "90px", fontFamily: "var(--font-mono)", fontSize: "13px" }}
             />
@@ -164,7 +143,8 @@ export default function StrategyPage() {
               type="number"
               value={round}
               min={1}
-              max={24}
+              max={30}
+              aria-label="Round number"
               onChange={(e) => setRound(Number(e.target.value))}
               style={{ width: "90px", fontFamily: "var(--font-mono)", fontSize: "13px" }}
             />
@@ -174,11 +154,11 @@ export default function StrategyPage() {
 
       {/* ── Session loading ───────────────────────────────────────────── */}
       {sessionLoading && (
-        <ProgressBar value={sessionProgress} message="Pre-loading session..." />
+        <ProgressBar message="Loading race laps — the first download can take a minute…" />
       )}
 
       {/* ── Errors ────────────────────────────────────────────────────── */}
-      {(sessionError || dataError) && (
+      {(inputError || sessionError || dataError) && (
         <div
           style={{
             padding: "12px 16px",
@@ -190,7 +170,7 @@ export default function StrategyPage() {
             marginBottom: "1rem",
           }}
         >
-          {sessionError || dataError}
+          {inputError || sessionError || dataError}
         </div>
       )}
 

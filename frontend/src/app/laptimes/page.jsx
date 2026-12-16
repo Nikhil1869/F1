@@ -1,10 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
+import { useApi } from '@/hooks/useApi';
+
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar, Cell } from 'recharts';
 import { getLaptimeRaces, analyzeLaptimes } from '@/lib/api';
-import { CHART_COLORS } from '@/lib/constants';
+import { CHART_COLORS, seasonOptions } from '@/lib/constants';
 import GlassCard from '@/components/ui/GlassCard';
 import PageHeader from '@/components/ui/PageHeader';
 import { Button, Select } from '@/components/ui/Button';
@@ -12,40 +15,34 @@ import { CardGridSkeleton } from '@/components/ui/Skeleton';
 
 export default function LaptimesPage() {
   const [year, setYear] = useState('2024');
-  const [events, setEvents] = useState([]);
-  const [round, setRound] = useState('');
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [selectedDrivers, setSelectedDrivers] = useState(new Set());
+  const [chosenRound, setChosenRound] = useState('');
+  const [requested, setRequested] = useState(false);
+  const [driverSelection, setDriverSelection] = useState(null);
+  const schedule = useApi(year, () => getLaptimeRaces(year));
+  const events = schedule.data?.events || [];
+  const round = chosenRound || events.at(-1)?.round || '';
+  const { data, loading, error, retry } = useApi(
+    requested && round ? `${year}/${round}` : null,
+    (signal) => analyzeLaptimes(year, round, signal),
+  );
+  const selectedDrivers = driverSelection ?? new Set(data?.drivers?.slice(0, 5).map(d => d.driver));
 
-  useEffect(() => {
-    getLaptimeRaces(year).then(res => {
-      setEvents(res.events || []);
-      if (res.events?.length > 0) setRound(res.events[0].round);
-    }).catch(console.error);
-  }, [year]);
-
-  const load = async () => {
-    setLoading(true);
-    try {
-      const res = await analyzeLaptimes(year, round);
-      setData(res);
-      // Preselect top 5 drivers
-      const initial = new Set();
-      res.drivers?.slice(0, 5).forEach(d => initial.add(d.driver));
-      setSelectedDrivers(initial);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
+  const chooseRound = (value) => {
+    setChosenRound(value);
+    setRequested(false);
+    setDriverSelection(null);
+  };
+  const load = () => {
+    setRequested(true);
+    setDriverSelection(null);
+    retry();
   };
 
   const toggleDriver = (drv) => {
     const next = new Set(selectedDrivers);
     if (next.has(drv)) next.delete(drv);
     else next.add(drv);
-    setSelectedDrivers(next);
+    setDriverSelection(next);
   };
 
   const getCompoundColors = () => data?.compoundColors || {
@@ -84,14 +81,16 @@ export default function LaptimesPage() {
         <div className="flex items-center gap-4 flex-wrap">
           <label className="text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold flex items-center gap-2">
             Year:
-            <Select value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
+            <Select value={year} onChange={(e) => {
+              setYear(e.target.value);
+              chooseRound('');
+            }}>
+              {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
             </Select>
           </label>
           <label className="text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold flex items-center gap-2">
             Race:
-            <Select value={round} onChange={(e) => setRound(e.target.value)}>
+            <Select value={round} onChange={(e) => chooseRound(e.target.value)} disabled={!events.length}>
               {events.map(ev => <option key={ev.round} value={ev.round}>R{ev.round} — {ev.name}</option>)}
             </Select>
           </label>
@@ -100,6 +99,15 @@ export default function LaptimesPage() {
           </Button>
         </div>
       </GlassCard>
+
+      {schedule.loading && <LoadingState label="Loading races…" />}
+      {schedule.error && <ErrorState error={schedule.error} onRetry={schedule.retry} />}
+      {error && (
+        <ErrorState error={error} onRetry={load} />
+      )}
+      {schedule.data && events.length === 0 && (
+        <p className="mb-6 text-sm text-[#9a9ab0]">No completed races found for {year} yet.</p>
+      )}
 
       {loading && <CardGridSkeleton count={2} />}
 
@@ -111,7 +119,7 @@ export default function LaptimesPage() {
               {data.drivers?.map(d => {
                 const active = selectedDrivers.has(d.driver);
                 return (
-                  <button key={d.driver} onClick={() => toggleDriver(d.driver)}
+                  <button key={d.driver} type="button" aria-pressed={active} onClick={() => toggleDriver(d.driver)}
                     className={`px-3 py-1.5 rounded text-sm font-semibold transition-all border ${
                       active ? 'bg-[#e10600]/20 border-[#e10600] text-white' : 'bg-white/[0.02] border-white/[0.05] text-[#9a9ab0] hover:bg-white/[0.06]'
                     }`}>
@@ -123,7 +131,8 @@ export default function LaptimesPage() {
           </GlassCard>
 
           <GlassCard accent className="mb-6">
-            <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-4">Lap Times by Driver & Compound</h3>
+            <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-2">Lap Times by Driver & Compound</h3>
+            <p className="text-[11px] text-[#8c8ca3] mb-4">{(data.lapFilter || []).join(' ')} Source: {data.dataSource}.</p>
             <div className="w-full min-w-[200px] min-h-[100px] h-[400px]">
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <ScatterChart margin={{ bottom: 20, left: 10 }}>
@@ -132,7 +141,7 @@ export default function LaptimesPage() {
                   <YAxis type="number" dataKey="time" name="Time (s)" tick={{ fill: '#9a9ab0', fontSize: 11 }} domain={['auto', 'auto']} />
                   <Tooltip cursor={{ strokeDasharray: '3 3' }} 
                            contentStyle={{ background: 'rgba(20,20,35,0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
-                           formatter={(val, name, props) => [`${val.toFixed(3)}s (${props.payload.compound})`, props.payload.drv]} />
+                           formatter={(val, name, props) => [typeof val === 'number' ? `${val.toFixed(3)}s (${props.payload.compound})` : '—', props.payload.drv]} />
                   <Legend />
                   {lapScatterData.map((s) => (
                     <Scatter key={s.drv} name={s.drv} data={s.data} fill={s.color} shape="circle" line={{ strokeWidth: 1.5 }} />

@@ -1,14 +1,27 @@
+import logging
 import math
 import time
 import warnings
 
+import numpy as np
 import pandas as pd
 from flask import Blueprint, jsonify, request
 
 from config import DEFAULT_YEAR
+from extensions import expensive_limit, limiter
 from services import fastf1_service, openf1_service
+from services.validation import parse_driver_list, parse_round, parse_session_type, parse_year
+from services.provenance import DataStatus, provenance
 
 warnings.filterwarnings("ignore")
+log = logging.getLogger(__name__)
+
+def _text_or_none(value):
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    text = str(value).strip()
+    return text or None
+
 
 race_bp = Blueprint("race", __name__, url_prefix="/api/race")
 
@@ -35,8 +48,8 @@ def _race_session_key(year, round_num):
 
 @race_bp.route("/overview")
 def overview():
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
+    year = parse_year(request.args, default=DEFAULT_YEAR)
+    round_num = parse_round(request.args)
 
     event = _race_session_key(year, round_num)
     event_name = event.get("name") if event else f"Round {round_num}"
@@ -57,7 +70,7 @@ def overview():
 
     try:
         if event and event.get("session_key"):
-            results = openf1_service.get_race_results(event["session_key"])
+            results = openf1_service.get_race_results(event["session_key"], year=year)
             if results:
                 podium = results[:3]
                 summary["winner"] = podium[0]["driver"] if podium else "N/A"
@@ -67,13 +80,16 @@ def overview():
         session = fastf1_service.get_session(year, round_num, "R")
         results = session.results
         if not results.empty:
-            ordered = results.sort_values("Position")
+            ordered = results.assign(_p=pd.to_numeric(results["Position"], errors="coerce")).sort_values("_p")
             winner = ordered.iloc[0]
             summary["winner"] = winner.get("Abbreviation", "N/A")
             summary["gap"] = str(ordered.iloc[1].get("Time", "N/A")) if len(ordered) > 1 else "N/A"
             summary["drivers"] = [
                 {
-                    "position": int(row["Position"]) if pd.notna(row.get("Position")) else 99,
+                    "position": int(row["Position"]) if pd.notna(row.get("Position")) else None,
+                    # "1".."20" when classified, else R/D/E/W/F/N (retired, disqualified, ...)
+                    "classifiedPosition": _text_or_none(row.get("ClassifiedPosition")),
+                    "status": _text_or_none(row.get("Status")),
                     "driver": row.get("Abbreviation", "N/A"),
                     "team": row.get("TeamName", "Unknown"),
                 }
@@ -82,23 +98,21 @@ def overview():
         fastest = session.laps.pick_fastest()
         if fastest is not None:
             summary["fastestLap"] = fastest.get("Driver", "N/A")
-        summary["source"] = "FastF1"
+        summary["source"] = getattr(session, "data_source", "FastF1")
         return jsonify(summary)
-    except Exception as exc:
-        return jsonify({"error": str(exc), **summary}), 500
+    except Exception:
+        log.exception("Race overview failed for %s round %s", year, round_num)
+        return jsonify({"error": "Race results are unavailable right now.", **summary}), 503
 
 
 @race_bp.route("/comparison")
+@limiter.limit(expensive_limit)
 def comparison():
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
-    session_type = request.args.get("session", "R")
-    drivers = [d.strip().upper() for d in request.args.get("drivers", "VER,LEC").split(",") if d.strip()]
-    drivers = drivers[:3]
-    sample_rate = max(1, request.args.get("sample_rate", 8, type=int))
-
-    if len(drivers) < 2:
-        return jsonify({"error": "Select at least two drivers."}), 400
+    year = parse_year(request.args, default=DEFAULT_YEAR)
+    round_num = parse_round(request.args)
+    session_type = parse_session_type(request.args)
+    drivers = parse_driver_list(request.args, "drivers", "VER,LEC")
+    sample_rate = 8
 
     try:
         session = fastf1_service.get_session_full(year, round_num, session_type)
@@ -110,6 +124,8 @@ def comparison():
             if laps.empty:
                 continue
             lap = laps.pick_fastest()
+            if lap is None:
+                continue
             tel = lap.get_telemetry().add_distance()
             if tel.empty:
                 continue
@@ -141,11 +157,11 @@ def comparison():
             if drv == reference_driver:
                 delta[drv] = [0 for _ in ref_dist]
                 continue
-            paired = []
-            for dist, ref_t in zip(ref_dist, ref_time):
-                idx = min(range(len(trace["distance"])), key=lambda i: abs(trace["distance"][i] - dist))
-                paired.append(round(trace["time"][idx] - ref_t, 3))
-            delta[drv] = paired
+            # Time of this driver at each reference distance (linear
+            # interpolation), minus the reference driver's time there.
+            # Previously an O(n²) nearest-point search.
+            other_t = np.interp(ref_dist, trace["distance"], trace["time"])
+            delta[drv] = [round(float(o - r), 3) for o, r in zip(other_t, ref_time)]
 
         return jsonify({
             "year": year,
@@ -156,15 +172,18 @@ def comparison():
             "traces": traces,
             "delta": delta,
             "sampleRate": sample_rate,
+            "deltaNote": "Gap to the reference driver at the same lap distance, interpolated between samples.",
         })
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    except Exception:
+        log.exception("Race comparison failed for %s round %s", year, round_num)
+        return jsonify({"error": "Comparison telemetry is unavailable right now."}), 503
 
 
 @race_bp.route("/analysis")
+@limiter.limit(expensive_limit)
 def analysis():
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
+    year = parse_year(request.args, default=DEFAULT_YEAR)
+    round_num = parse_round(request.args)
 
     try:
         session = fastf1_service.get_session(year, round_num, "R")
@@ -175,9 +194,9 @@ def analysis():
         for drv in clean["Driver"].dropna().unique()[:8]:
             d_laps = clean[clean["Driver"] == drv]
             sectors[drv] = {
-                "sector1": round(float(d_laps["Sector1Time"].dt.total_seconds().median()), 3) if "Sector1Time" in d_laps else 0,
-                "sector2": round(float(d_laps["Sector2Time"].dt.total_seconds().median()), 3) if "Sector2Time" in d_laps else 0,
-                "sector3": round(float(d_laps["Sector3Time"].dt.total_seconds().median()), 3) if "Sector3Time" in d_laps else 0,
+                "sector1": _median_seconds(d_laps, "Sector1Time"),
+                "sector2": _median_seconds(d_laps, "Sector2Time"),
+                "sector3": _median_seconds(d_laps, "Sector3Time"),
                 "avgLap": round(float(d_laps["LapTimeSeconds"].median()), 3),
             }
 
@@ -189,20 +208,29 @@ def analysis():
             "sectorBreakdown": sectors,
             "compoundUsage": compounds,
             "totalLaps": int(clean["LapNumber"].max()) if not clean.empty else 0,
-            "sampleNote": "FastF1 race lap data with cached fallback.",
+            "sampleNote": f"Median sector and lap times per driver from {getattr(session, 'data_source', 'FastF1')} race laps.",
         })
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    except Exception:
+        log.exception("Race analysis failed for %s round %s", year, round_num)
+        return jsonify({"error": "Race analysis is unavailable right now."}), 503
+
+
+def _median_seconds(laps, column):
+    if column not in laps:
+        return None
+    value = laps[column].dt.total_seconds().median()
+    return None if pd.isna(value) else round(float(value), 3)
 
 
 @race_bp.route("/live/status")
 def live_status():
-    now = time.gmtime()
-    is_weekend = now.tm_wday in {4, 5, 6}
+    # This app has no live-timing feed (OpenF1 real-time data needs a paid
+    # account). It used to report "live": true every Friday-Sunday, which
+    # was a fake live indicator; it now always tells the truth.
     return jsonify({
-        "live": is_weekend,
+        "live": False,
         "mode": "simulated",
-        "message": "Simulated live mode is ready." if is_weekend else "No live F1 session detected; showing simulation.",
+        "message": "Live timing is not connected. The snapshot endpoint returns a labelled simulation.",
     })
 
 
@@ -221,4 +249,11 @@ def live_snapshot():
             "y": round(math.sin(angle), 3),
             "speed": 285 + ((tick + idx * 9) % 35),
         })
-    return jsonify({"mode": "simulated", "updatedAt": int(time.time()), "leaderboard": rows})
+    return jsonify({
+        "mode": "simulated",
+        "isSimulation": True,
+        "disclaimer": "Demo data generated by the server. Not real race positions.",
+        "provenance": provenance(DataStatus.SIMULATED, "F1 Data Lab demo generator"),
+        "updatedAt": int(time.time()),
+        "leaderboard": rows,
+    })

@@ -1,0 +1,626 @@
+{
+  "modelVersion": "podium-20261202162913",
+  "schemaVersion": 1,
+  "task": "Probability that a driver finishes on the podium (P1-P3), predicted after qualifying.",
+  "chosenModel": "gradient_boosting",
+  "selection": "Lowest validation log loss after Platt calibration on the validation season.",
+  "trainedAt": "2026-12-02T16:29:13Z",
+  "data": {
+    "files": [
+      "results_2014.csv",
+      "results_2015.csv",
+      "results_2016.csv",
+      "results_2017.csv",
+      "results_2018.csv",
+      "results_2019.csv",
+      "results_2020.csv",
+      "results_2021.csv",
+      "results_2022.csv",
+      "results_2023.csv",
+      "results_2024.csv",
+      "results_2025.csv",
+      "results_2026.csv"
+    ],
+    "sha256": "88ba21635eaa007ba7b1dd0166f05a204eb61a01a6a75fe443ef8a06a0bf7f1c",
+    "trainSeasons": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "validationSeason": 2024,
+    "testSeasons": [
+      2025,
+      2026
+    ],
+    "rows": {
+      "train": 4149,
+      "validation": 479,
+      "test": 964
+    },
+    "lastRaceInData": {
+      "year": 2026,
+      "round": 22
+    }
+  },
+  "features": [
+    {
+      "name": "grid",
+      "description": "Starting grid slot (pit-lane start or unknown = 21)"
+    },
+    {
+      "name": "pit_lane_start",
+      "description": "1 if starting from the pit lane or slot unknown"
+    },
+    {
+      "name": "driver_form_5",
+      "description": "Mean finish over the driver's previous 5 races (DNF counted as 21)"
+    },
+    {
+      "name": "driver_points_5",
+      "description": "Mean points over the driver's previous 5 races"
+    },
+    {
+      "name": "driver_podium_10",
+      "description": "Podium share over the driver's previous 10 races"
+    },
+    {
+      "name": "team_form_5",
+      "description": "Team's mean finish over its previous 5 races"
+    },
+    {
+      "name": "track_history",
+      "description": "Driver's mean finish at this Grand Prix in earlier seasons"
+    },
+    {
+      "name": "experience",
+      "description": "Number of earlier races for the driver in the dataset"
+    },
+    {
+      "name": "has_history",
+      "description": "0 for the driver's first race in the dataset"
+    }
+  ],
+  "metrics": {
+    "grid_baseline": {
+      "validation": {
+        "rows": 479,
+        "races": 24,
+        "positiveRate": 0.1503,
+        "accuracy": 0.8998,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "macroF1": 0.8038,
+        "logLoss": 0.2363,
+        "brier": 0.0695,
+        "rocAuc": 0.9128,
+        "top3HitRate": 0.6667,
+        "expectedCalibrationError": 0.0213,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 335,
+            "meanPredicted": 0.0233,
+            "observedRate": 0.0149
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 48,
+            "meanPredicted": 0.1572,
+            "observedRate": 0.1667
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 24,
+            "meanPredicted": 0.3258,
+            "observedRate": 0.4583
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 24,
+            "meanPredicted": 0.543,
+            "observedRate": 0.5
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 24,
+            "meanPredicted": 0.6894,
+            "observedRate": 0.75
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 24,
+            "meanPredicted": 0.8016,
+            "observedRate": 0.75
+          }
+        ],
+        "threshold": 0.5
+      },
+      "test": {
+        "rows": 964,
+        "races": 46,
+        "positiveRate": 0.1432,
+        "accuracy": 0.9087,
+        "precision": 0.6812,
+        "recall": 0.6812,
+        "f1": 0.6812,
+        "macroF1": 0.8139,
+        "logLoss": 0.2188,
+        "brier": 0.0631,
+        "rocAuc": 0.9228,
+        "top3HitRate": 0.6812,
+        "expectedCalibrationError": 0.0221,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 677,
+            "meanPredicted": 0.0233,
+            "observedRate": 0.0162
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 103,
+            "meanPredicted": 0.1564,
+            "observedRate": 0.1165
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 46,
+            "meanPredicted": 0.3258,
+            "observedRate": 0.4565
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 46,
+            "meanPredicted": 0.543,
+            "observedRate": 0.4783
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 46,
+            "meanPredicted": 0.6894,
+            "observedRate": 0.7174
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 46,
+            "meanPredicted": 0.8016,
+            "observedRate": 0.8478
+          }
+        ],
+        "threshold": 0.5,
+        "bySeason": {
+          "2025": {
+            "rows": 480,
+            "logLoss": 0.2078,
+            "brier": 0.0583,
+            "top3HitRate": 0.75
+          },
+          "2026": {
+            "rows": 484,
+            "logLoss": 0.2296,
+            "brier": 0.068,
+            "top3HitRate": 0.6061
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "validation": {
+        "rows": 479,
+        "races": 24,
+        "positiveRate": 0.1503,
+        "accuracy": 0.8935,
+        "precision": 0.6721,
+        "recall": 0.5694,
+        "f1": 0.6165,
+        "macroF1": 0.7774,
+        "logLoss": 0.2296,
+        "brier": 0.0705,
+        "rocAuc": 0.9294,
+        "top3HitRate": 0.6806,
+        "expectedCalibrationError": 0.0253,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 327,
+            "meanPredicted": 0.0164,
+            "observedRate": 0.0153
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 27,
+            "meanPredicted": 0.1485,
+            "observedRate": 0.0741
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 25,
+            "meanPredicted": 0.2492,
+            "observedRate": 0.16
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 21,
+            "meanPredicted": 0.3512,
+            "observedRate": 0.5238
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 18,
+            "meanPredicted": 0.4477,
+            "observedRate": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 24,
+            "meanPredicted": 0.5536,
+            "observedRate": 0.5833
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 16,
+            "meanPredicted": 0.6385,
+            "observedRate": 0.6875
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 8,
+            "meanPredicted": 0.7534,
+            "observedRate": 0.75
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 6,
+            "meanPredicted": 0.8249,
+            "observedRate": 0.6667
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 7,
+            "meanPredicted": 0.9242,
+            "observedRate": 0.8571
+          }
+        ],
+        "threshold": 0.5
+      },
+      "test": {
+        "rows": 964,
+        "races": 46,
+        "positiveRate": 0.1432,
+        "accuracy": 0.9118,
+        "precision": 0.7431,
+        "recall": 0.587,
+        "f1": 0.6559,
+        "macroF1": 0.8027,
+        "logLoss": 0.2108,
+        "brier": 0.0642,
+        "rocAuc": 0.936,
+        "top3HitRate": 0.6957,
+        "expectedCalibrationError": 0.0128,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 676,
+            "meanPredicted": 0.0145,
+            "observedRate": 0.0133
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 49,
+            "meanPredicted": 0.1441,
+            "observedRate": 0.102
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 51,
+            "meanPredicted": 0.2536,
+            "observedRate": 0.2549
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 34,
+            "meanPredicted": 0.3467,
+            "observedRate": 0.3235
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 45,
+            "meanPredicted": 0.4518,
+            "observedRate": 0.4222
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 33,
+            "meanPredicted": 0.5469,
+            "observedRate": 0.5758
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 31,
+            "meanPredicted": 0.6452,
+            "observedRate": 0.8387
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 25,
+            "meanPredicted": 0.7505,
+            "observedRate": 0.76
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 19,
+            "meanPredicted": 0.841,
+            "observedRate": 0.8421
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1,
+            "meanPredicted": 0.9167,
+            "observedRate": 1.0
+          }
+        ],
+        "threshold": 0.5,
+        "bySeason": {
+          "2025": {
+            "rows": 480,
+            "logLoss": 0.2053,
+            "brier": 0.0604,
+            "top3HitRate": 0.7222
+          },
+          "2026": {
+            "rows": 484,
+            "logLoss": 0.2162,
+            "brier": 0.0679,
+            "top3HitRate": 0.6667
+          }
+        }
+      }
+    },
+    "gradient_boosting": {
+      "validation": {
+        "rows": 479,
+        "races": 24,
+        "positiveRate": 0.1503,
+        "accuracy": 0.8977,
+        "precision": 0.6769,
+        "recall": 0.6111,
+        "f1": 0.6423,
+        "macroF1": 0.7913,
+        "logLoss": 0.2216,
+        "brier": 0.0698,
+        "rocAuc": 0.9356,
+        "top3HitRate": 0.6806,
+        "expectedCalibrationError": 0.0222,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 329,
+            "meanPredicted": 0.0151,
+            "observedRate": 0.0122
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 34,
+            "meanPredicted": 0.1592,
+            "observedRate": 0.1471
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 18,
+            "meanPredicted": 0.2482,
+            "observedRate": 0.2222
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 22,
+            "meanPredicted": 0.3524,
+            "observedRate": 0.5
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 11,
+            "meanPredicted": 0.4635,
+            "observedRate": 0.3636
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 21,
+            "meanPredicted": 0.5422,
+            "observedRate": 0.5714
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 17,
+            "meanPredicted": 0.6551,
+            "observedRate": 0.5882
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 14,
+            "meanPredicted": 0.752,
+            "observedRate": 0.8571
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 10,
+            "meanPredicted": 0.8406,
+            "observedRate": 0.8
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 3,
+            "meanPredicted": 0.9396,
+            "observedRate": 0.6667
+          }
+        ],
+        "threshold": 0.5
+      },
+      "test": {
+        "rows": 964,
+        "races": 46,
+        "positiveRate": 0.1432,
+        "accuracy": 0.9139,
+        "precision": 0.7236,
+        "recall": 0.6449,
+        "f1": 0.682,
+        "macroF1": 0.8161,
+        "logLoss": 0.2012,
+        "brier": 0.0638,
+        "rocAuc": 0.945,
+        "top3HitRate": 0.6812,
+        "expectedCalibrationError": 0.0136,
+        "calibration": [
+          {
+            "bin": "0.0-0.1",
+            "count": 684,
+            "meanPredicted": 0.0126,
+            "observedRate": 0.0132
+          },
+          {
+            "bin": "0.1-0.2",
+            "count": 43,
+            "meanPredicted": 0.1477,
+            "observedRate": 0.1163
+          },
+          {
+            "bin": "0.2-0.3",
+            "count": 46,
+            "meanPredicted": 0.2483,
+            "observedRate": 0.2391
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 38,
+            "meanPredicted": 0.3471,
+            "observedRate": 0.3421
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 30,
+            "meanPredicted": 0.4548,
+            "observedRate": 0.3667
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 36,
+            "meanPredicted": 0.5499,
+            "observedRate": 0.6389
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 35,
+            "meanPredicted": 0.6509,
+            "observedRate": 0.6857
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 38,
+            "meanPredicted": 0.7507,
+            "observedRate": 0.8158
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 12,
+            "meanPredicted": 0.8384,
+            "observedRate": 0.75
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 2,
+            "meanPredicted": 0.9092,
+            "observedRate": 1.0
+          }
+        ],
+        "threshold": 0.5,
+        "bySeason": {
+          "2025": {
+            "rows": 480,
+            "logLoss": 0.1915,
+            "brier": 0.058,
+            "top3HitRate": 0.7778
+          },
+          "2026": {
+            "rows": 484,
+            "logLoss": 0.2107,
+            "brier": 0.0695,
+            "top3HitRate": 0.5758
+          }
+        }
+      }
+    },
+    "constant_rate": {
+      "test": {
+        "rows": 964,
+        "races": 46,
+        "positiveRate": 0.1432,
+        "accuracy": 0.8568,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macroF1": 0.4615,
+        "logLoss": 0.4107,
+        "brier": 0.1227,
+        "rocAuc": 0.5,
+        "top3HitRate": 0.1449,
+        "expectedCalibrationError": 0.0044,
+        "calibration": [
+          {
+            "bin": "0.1-0.2",
+            "count": 964,
+            "meanPredicted": 0.1475,
+            "observedRate": 0.1432
+          }
+        ],
+        "threshold": 0.5
+      }
+    }
+  },
+  "comparisonToGridBaseline": {
+    "races": 46,
+    "resamples": 2000,
+    "logLoss": {
+      "modelMinusBaseline": -0.01759,
+      "ci95": [
+        -0.03827,
+        0.00299
+      ],
+      "modelBetter": false,
+      "baselineBetter": false
+    },
+    "brier": {
+      "modelMinusBaseline": 0.00066,
+      "ci95": [
+        -0.00449,
+        0.00633
+      ],
+      "modelBetter": false,
+      "baselineBetter": false
+    }
+  },
+  "calibration": {
+    "method": "Platt scaling on the validation season",
+    "evaluated": true,
+    "testExpectedCalibrationError": 0.0136
+  },
+  "dependencies": {
+    "python": "3.11.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6"
+  },
+  "limitations": [
+    "Uses the qualifying grid; grid penalties applied after qualifying are not reflected.",
+    "Does not know about weather, reliability, safety cars or strategy.",
+    "New drivers and teams have little history; their predictions lean on grid position.",
+    "Probabilities are calibrated on one season and can drift as the sport changes (e.g. 2026 rules)."
+  ],
+  "artifactSha256": "4b4f5a68559d39df183f89e2d327699201940d5cfaa5ffe8b8104aaa82a546ab"
+}

@@ -1,0 +1,63 @@
+{
+  "builder": "ml.dataset_f1db",
+  "f1db": {
+    "source": "https://github.com/f1db/f1db/releases/latest/download/f1db-csv.zip",
+    "sha256": "f859964cb068a204944d6643096a8f6317c8c58b79c6a1df843d0891dc19d4ff",
+    "downloadedAt": "2026-12-02T15:17:00+00:00"
+  },
+  "seasons": {
+    "2014": {
+      "races": 19,
+      "rows": 407
+    },
+    "2015": {
+      "races": 19,
+      "rows": 380
+    },
+    "2016": {
+      "races": 21,
+      "rows": 462
+    },
+    "2017": {
+      "races": 20,
+      "rows": 400
+    },
+    "2018": {
+      "races": 21,
+      "rows": 420
+    },
+    "2019": {
+      "races": 21,
+      "rows": 420
+    },
+    "2020": {
+      "races": 17,
+      "rows": 340
+    },
+    "2021": {
+      "races": 22,
+      "rows": 440
+    },
+    "2022": {
+      "races": 22,
+      "rows": 440
+    },
+    "2023": {
+      "races": 22,
+      "rows": 440
+    },
+    "2024": {
+      "races": 24,
+      "rows": 479
+    },
+    "2025": {
+      "races": 24,
+      "rows": 480
+    },
+    "2026": {
+      "races": 22,
+      "rows": 484
+    }
+  },
+  "attribution": "Reference data: F1DB (https://github.com/f1db/f1db), licensed CC BY 4.0. Used only to verify this app's calculations; not served to users."
+}

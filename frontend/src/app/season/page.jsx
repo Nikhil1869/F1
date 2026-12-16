@@ -1,34 +1,29 @@
 'use client';
 
 import { useState } from 'react';
+import { useApi } from '@/hooks/useApi';
+import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
+import DataStatusBadge from '@/components/ui/DataStatusBadge';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { getSeasonStandings } from '@/lib/api';
-import { CHART_COLORS } from '@/lib/constants';
+import { CHART_COLORS, seasonOptions } from '@/lib/constants';
 import GlassCard from '@/components/ui/GlassCard';
 import MetricCard from '@/components/ui/MetricCard';
 import PageHeader from '@/components/ui/PageHeader';
-import { Button, Select } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Button';
 import { CardGridSkeleton, MetricSkeleton } from '@/components/ui/Skeleton';
 
 export default function SeasonPage() {
-  const [year, setYear] = useState('2024');
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const load = async () => {
-    setLoading(true);
-    try { setData(await getSeasonStandings(year)); }
-    catch (e) { console.error(e); }
-    finally { setLoading(false); }
-  };
+  const [year, setYear] = useState(String(new Date().getUTCFullYear()));
+  const { data, error, loading, retry } = useApi(`standings|${year}`, () => getSeasonStandings(year));
 
   const buildProgressionData = (progression, rounds) => {
     if (!progression || !rounds) return [];
     return rounds.map((round, i) => {
       const point = { round };
       for (const [driver, values] of Object.entries(progression)) {
-        point[driver] = values[i] ?? 0;
+        point[driver] = values[i] ?? null;
       }
       return point;
     });
@@ -48,15 +43,22 @@ export default function SeasonPage() {
           <label className="text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold flex items-center gap-2">
             Season:
             <Select value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
+              {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
             </Select>
           </label>
-          <Button onClick={load} disabled={loading}>
-            {loading ? '⏳ Loading...' : 'Load Season Data'}
-          </Button>
+          {data && <DataStatusBadge provenance={data.provenance} />}
         </div>
+        {data && (
+          <p className="mt-3 text-xs text-[#8c8ca3]">
+            {data.racesLoaded} of {data.racesCompleted} completed Grands Prix loaded
+            {data.sprintsIncluded ? ` · ${data.sprintsIncluded} sprint(s) included` : ''}.
+            {!data.complete && ' Some sessions could not be loaded, so totals may be low.'} {data.notes?.[0]}
+          </p>
+        )}
       </GlassCard>
+
+      {error && <ErrorState error={error} onRetry={retry} />}
+      {loading && <LoadingState label={`Loading the ${year} standings — a full season can take a minute on first load`} />}
 
       {loading && (<><div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4"><MetricSkeleton /><MetricSkeleton /><MetricSkeleton /></div><CardGridSkeleton /></>)}
 

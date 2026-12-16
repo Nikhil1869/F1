@@ -1,68 +1,51 @@
-from flask import Blueprint, request, jsonify
-from services.fastf1_service import load_session_async, get_job_status
+"""
+Asynchronous session loading.
+
+FastF1 downloads can take from a few seconds to several minutes on a cold
+cache — far longer than a proxied HTTP request should stay open. Clients
+start a background load, poll its status, then call the data endpoint.
+
+    POST /api/session/load        {year, round, session, full}  → 202 {job_id}
+    GET  /api/session/status/<id>                                → 200 {status, progress}
+"""
+
+import re
+
+from flask import Blueprint, jsonify, request
+
+from extensions import expensive_limit, limiter
+from services.fastf1_service import get_job_status, load_session_async
+from services.validation import parse_bool, parse_round, parse_session_type, parse_year
 
 async_bp = Blueprint("async", __name__, url_prefix="/api")
 
+_JOB_ID_RE = re.compile(r"^\d{4}-\d{1,2}-[A-Z0-9]{1,3}-(light|full)$")
+
+
 @async_bp.route("/session/load", methods=["POST", "GET"])
+@limiter.limit(expensive_limit)
 def session_load():
-    """
-    Triggers an asynchronous FastF1 load.
-    Parameters (query or JSON):
-    - year: int
-    - round: int
-    - session: str (e.g. 'R', 'Q')
-    - full: bool (whether to load full telemetry + weather + messages)
-    Returns: 202 Accepted with job_id
-    """
-    if request.method == "POST":
-        data = request.get_json() or {}
-    else:
-        data = request.args
-
-    try:
-        year = int(data.get("year"))
-        round_num = int(data.get("round"))
-    except (TypeError, ValueError):
-        return jsonify({"error": "year and round must be integers"}), 400
-
-    session_type = data.get("session", "R")
-    
-    raw_full = data.get("full", "false")
-    if isinstance(raw_full, str):
-        full = raw_full.lower() == "true"
-    else:
-        full = bool(raw_full)
+    data = (request.get_json(silent=True) or {}) if request.method == "POST" else request.args
+    year = parse_year(data)
+    round_num = parse_round(data)
+    session_type = parse_session_type(data)
+    full = parse_bool(data, "full", False)
 
     job_id = load_session_async(year, round_num, session_type, full)
-    
-    return jsonify({
-        "job_id": job_id,
-        "status": "pending",
-        "message": "Session loading started."
-    }), 202
+    status = get_job_status(job_id) or {"job_id": job_id, "status": "pending", "progress": 0}
+    return jsonify({**status, "message": "Session loading started."}), 202
 
 
-@async_bp.route("/session/status/<job_id>", methods=["GET"])
+@async_bp.get("/session/status/<job_id>")
 def session_status(job_id):
     """
-    Check the status of an asynchronous load.
-    Returns:
-    - 200 OK with status='ready', progress=100
-    - 200 OK with status='pending', progress=0..100
-    - 500 with status='error', error='message'
-    - 404 if job_id not found
+    200 with status pending|running|ready|error (the poll itself succeeded;
+    a failed load is reported in the body, not as an HTTP 500), or 404 for
+    an unknown job id.
     """
+    if not _JOB_ID_RE.match(job_id or ""):
+        return jsonify({"error": "Job not found."}), 404
     status_info = get_job_status(job_id)
     if not status_info:
-        return jsonify({"error": "Job not found"}), 404
-
-    if status_info.get("status") == "error":
-        return jsonify(status_info), 500
-
+        return jsonify({"error": "Job not found."}), 404
     return jsonify(status_info), 200
-
-
-@async_bp.route("/health", methods=["GET"])
-def health_check():
-    """Simple health check endpoint."""
-    return jsonify({"status": "ok"}), 200

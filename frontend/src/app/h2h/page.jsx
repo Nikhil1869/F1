@@ -1,62 +1,63 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useApi } from '@/hooks/useApi';
+import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
+
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { getH2HDrivers, compareH2H } from '@/lib/api';
-import { F1_RED, CYAN } from '@/lib/constants';
+import { F1_RED, CYAN, seasonOptions } from '@/lib/constants';
 import GlassCard from '@/components/ui/GlassCard';
 import PageHeader from '@/components/ui/PageHeader';
 import { Button, Select } from '@/components/ui/Button';
 import { CardGridSkeleton } from '@/components/ui/Skeleton';
 
-function StatRow({ label, v1, v2, lowerIsBetter }) {
-  const total = Math.abs(v1) + Math.abs(v2);
-  const pctLeft = total > 0 ? (Math.abs(v1) / total * 100) : 50;
-  
+function StatRow({ label, v1, v2, lowerIsBetter, note }) {
+  // For "lower is better" stats the bar favours the smaller value, and a
+  // missing value (null) is shown as a dash instead of a misleading 0.
+  const a = typeof v1 === 'number' ? v1 : null;
+  const b = typeof v2 === 'number' ? v2 : null;
+  let pctLeft = 50;
+  if (a !== null && b !== null && (a > 0 || b > 0)) {
+    pctLeft = lowerIsBetter ? (b / (a + b)) * 100 : (a / (a + b)) * 100;
+  }
+
   return (
     <div className="flex items-center gap-4 py-2 border-b border-white/[0.04] last:border-0">
-      <div className="w-12 text-right font-bold text-lg text-white">{v1}</div>
+      <div className="w-12 text-right font-bold text-lg text-white">{a ?? '—'}</div>
       <div className="flex-1 text-center">
-        <div className="text-[10px] uppercase tracking-widest text-[#9a9ab0] mb-1">{label}</div>
+        <div className="text-[10px] uppercase tracking-widest text-[#9a9ab0] mb-1" title={note}>{label}{lowerIsBetter ? ' (lower is better)' : ''}</div>
         <div className="h-1.5 w-full flex bg-white/[0.04] rounded-full overflow-hidden">
           <div style={{ width: `${pctLeft}%` }} className="h-full bg-[#e10600]" />
           <div style={{ width: `${100 - pctLeft}%` }} className="h-full bg-[#00d2ff]" />
         </div>
       </div>
-      <div className="w-12 text-left font-bold text-lg text-white">{v2}</div>
+      <div className="w-12 text-left font-bold text-lg text-white">{b ?? '—'}</div>
     </div>
   );
 }
 
 export default function HeadToHeadPage() {
   const [year, setYear] = useState('2024');
-  const [d1, setD1] = useState('VER');
-  const [d2, setD2] = useState('NOR');
-  const [drivers, setDrivers] = useState([]);
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    getH2HDrivers(year).then(res => {
-      setDrivers(res.drivers || []);
-      if (res.drivers?.length >= 2) {
-        setD1(res.drivers[0].driver);
-        setD2(res.drivers[1].driver);
-      }
-    }).catch(console.error);
-  }, [year]);
-
-  const load = async () => {
-    if (d1 === d2) return alert('Please select two different drivers.');
-    setLoading(true);
-    try { setData(await compareH2H(year, d1, d2)); }
-    catch (e) { console.error(e); }
-    finally { setLoading(false); }
+  const [chosen1, setD1] = useState('');
+  const [chosen2, setD2] = useState('');
+  const [submitted, setSubmitted] = useState(null);
+  const roster = useApi(`roster|${year}`, () => getH2HDrivers(year));
+  const drivers = roster.data?.drivers || [];
+  const codes = drivers.map((entry) => entry.driver);
+  const d1 = codes.includes(chosen1) ? chosen1 : codes[0] || '';
+  const d2 = codes.includes(chosen2) ? chosen2 : codes.find((code) => code !== d1) || '';
+  const key = d1 && d2 && d1 !== d2 ? `${year}|${d1}|${d2}` : null;
+  const comparison = useApi(key && key === submitted ? key : null, () => compareH2H(year, d1, d2));
+  const {data, loading} = comparison;
+  const load = () => {
+    if (key === submitted) comparison.retry();
+    else setSubmitted(key);
   };
 
   const radarData = data ? [
-    { subject: 'Speed', A: data.d1.radar.speed, B: data.d2.radar.speed },
+    { subject: 'Avg finish', A: data.d1.radar.speed, B: data.d2.radar.speed },
     { subject: 'Consistency', A: data.d1.radar.consistency, B: data.d2.radar.consistency },
     { subject: 'Qualifying', A: data.d1.radar.qualifying, B: data.d2.radar.qualifying },
     { subject: 'Race Pace', A: data.d1.radar.racePace, B: data.d2.radar.racePace },
@@ -71,9 +72,8 @@ export default function HeadToHeadPage() {
         <div className="flex items-center gap-4 flex-wrap">
           <label className="text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold flex items-center gap-2">
             Season:
-            <Select value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
+            <Select value={year} onChange={(e) => { setYear(e.target.value); setSubmitted(null); }}>
+              {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
             </Select>
           </label>
           <label className="text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold flex items-center gap-2">
@@ -89,11 +89,17 @@ export default function HeadToHeadPage() {
               {drivers.map(d => <option key={d.driver} value={d.driver}>{d.driver}</option>)}
             </Select>
           </label>
-          <Button onClick={load} disabled={loading || drivers.length === 0}>
+          <Button onClick={load} disabled={loading || !key}>
             {loading ? '⏳ Comparing...' : '⚔️ Compare'}
           </Button>
         </div>
       </GlassCard>
+
+      {roster.loading && <LoadingState label="Loading season drivers…" />}
+      {roster.error && <ErrorState error={roster.error} onRetry={roster.retry} />}
+      {roster.data && !drivers.length && <p role="status">No classified drivers for this season yet.</p>}
+      {d1 && d1 === d2 && <p role="status">Select two different drivers to compare.</p>}
+      {comparison.error && <ErrorState error={comparison.error} onRetry={comparison.retry} />}
 
       {loading && <CardGridSkeleton count={2} />}
 
@@ -110,7 +116,7 @@ export default function HeadToHeadPage() {
               <div className="text-5xl font-black text-white mt-2">{data.headToHead.d1Wins}</div>
             </div>
             <div className="text-center z-10 text-white/50 w-1/3 flex flex-col items-center">
-              <div className="text-xs font-bold tracking-[3px] uppercase mb-2">Wins against teammate</div>
+              <div className="text-xs font-bold tracking-[3px] uppercase mb-2">{data.teammates ? 'Finished ahead of teammate' : 'Finished ahead (both classified)'}</div>
               <div className="text-3xl">⚔️</div>
             </div>
             <div className="text-center z-10 w-1/3">
@@ -123,13 +129,13 @@ export default function HeadToHeadPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Stats */}
             <GlassCard accent className="flex flex-col justify-center">
-              <StatRow label="Wins" v1={data.d1.stats.wins} v2={data.d2.stats.wins} />
-              <StatRow label="Podiums" v1={data.d1.stats.podiums} v2={data.d2.stats.podiums} />
-              <StatRow label="Avg Finish" v1={data.d1.stats.avgFinish} v2={data.d2.stats.avgFinish} lowerIsBetter />
-              <StatRow label="Avg Grid" v1={data.d1.stats.avgGrid} v2={data.d2.stats.avgGrid} lowerIsBetter />
-              <StatRow label="Points" v1={data.d1.stats.points} v2={data.d2.stats.points} />
-              <StatRow label="Best Finish" v1={data.d1.stats.bestFinish} v2={data.d2.stats.bestFinish} lowerIsBetter />
-              <StatRow label="DNFs" v1={data.d1.stats.dnfs} v2={data.d2.stats.dnfs} lowerIsBetter />
+              <StatRow label="Wins" v1={data.d1.stats.wins} v2={data.d2.stats.wins} note={data.metricNotes?.wins} />
+              <StatRow label="Podiums" v1={data.d1.stats.podiums} v2={data.d2.stats.podiums} note={data.metricNotes?.podiums} />
+              <StatRow label="Avg Finish" v1={data.d1.stats.avgFinish} v2={data.d2.stats.avgFinish} note={data.metricNotes?.avgFinish} lowerIsBetter />
+              <StatRow label="Avg Grid" v1={data.d1.stats.avgGrid} v2={data.d2.stats.avgGrid} note={data.metricNotes?.avgGrid} lowerIsBetter />
+              <StatRow label="Points" v1={data.d1.stats.points} v2={data.d2.stats.points} note={data.metricNotes?.points} />
+              <StatRow label="Best Finish" v1={data.d1.stats.bestFinish} v2={data.d2.stats.bestFinish} note={data.metricNotes?.bestFinish} lowerIsBetter />
+              <StatRow label="DNFs" v1={data.d1.stats.dnfs} v2={data.d2.stats.dnfs} note={data.metricNotes?.dnfs} lowerIsBetter />
             </GlassCard>
 
             {/* Radar */}
@@ -150,6 +156,11 @@ export default function HeadToHeadPage() {
               </div>
             </GlassCard>
           </div>
+
+          <p className="mt-3 text-xs text-[#8c8ca3]">
+            Grand Prix results only (sprints excluded). Radar values are simple 0-100 indices from finishing and grid
+            positions, not official ratings. Source: {data.dataSource}.{!data.seasonComplete && ' Some rounds could not be loaded.'}
+          </p>
 
           <GlassCard accent className="mt-4">
             <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-4">Race-by-Race Finish Position</h3>

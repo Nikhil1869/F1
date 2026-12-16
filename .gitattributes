@@ -28,3 +28,6 @@ Procfile text eol=lf
 *.ico binary
 *.sqlite binary
 *.db binary
+
+*.joblib binary
+*.webp binary

@@ -1,0 +1,408 @@
+year,round,date,event,driver,team,grid,position,points,status
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,ROS,Mercedes,3,1.0,25.0,1
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,MAG,McLaren,4,2.0,18.0,2
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,BUT,McLaren,10,3.0,15.0,3
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,ALO,Ferrari,5,4.0,12.0,4
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,BOT,Williams,15,5.0,10.0,5
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,HUL,Force India,7,6.0,8.0,6
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,RAI,Ferrari,11,7.0,6.0,7
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,VER,Toro Rosso,6,8.0,4.0,8
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,KVY,Toro Rosso,8,9.0,2.0,9
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,PER,Force India,16,10.0,1.0,10
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,SUT,Sauber,13,11.0,0.0,11
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,GUT,Sauber,20,12.0,0.0,12
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,CHI,Marussia,0,13.0,0.0,13
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,BIA,Marussia,0,,0.0,NC
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,GRO,Lotus,0,,0.0,Power unit
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,MAL,Lotus,21,,0.0,Power unit
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,ERI,Caterham,19,,0.0,Oil pressure
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,VET,Red Bull,12,,0.0,Power unit
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,HAM,Mercedes,1,,0.0,Power unit
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,MAS,Williams,9,,0.0,Collision
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,KOB,Caterham,14,,0.0,Collision
+2014,1,2014-03-16T12:00:00Z,Australian Grand Prix,RIC,Red Bull,2,,0.0,Fuel
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,ROS,Mercedes,3,2.0,18.0,2
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,VET,Red Bull,2,3.0,15.0,3
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,ALO,Ferrari,4,4.0,12.0,4
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,HUL,Force India,7,5.0,10.0,5
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,BUT,McLaren,10,6.0,8.0,6
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,MAS,Williams,13,7.0,6.0,7
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,BOT,Williams,18,8.0,4.0,8
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,MAG,McLaren,8,9.0,2.0,9
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,KVY,Toro Rosso,11,10.0,1.0,10
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,GRO,Lotus,15,11.0,0.0,11
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,RAI,Ferrari,6,12.0,0.0,12
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,KOB,Caterham,20,13.0,0.0,13
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,ERI,Caterham,22,14.0,0.0,14
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,CHI,Marussia,21,15.0,0.0,15
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,RIC,Red Bull,5,,0.0,Front wing
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,GUT,Sauber,12,,0.0,Gearbox
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,SUT,Sauber,17,,0.0,Power unit
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,VER,Toro Rosso,9,,0.0,Turbo
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,BIA,Marussia,19,,0.0,Brakes
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,MAL,Lotus,16,,0.0,Power unit
+2014,2,2014-03-30T12:00:00Z,Malaysian Grand Prix,PER,Force India,14,,0.0,Gearbox
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,HAM,Mercedes,2,1.0,25.0,1
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,ROS,Mercedes,1,2.0,18.0,2
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,PER,Force India,4,3.0,15.0,3
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,RIC,Red Bull,13,4.0,12.0,4
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,HUL,Force India,11,5.0,10.0,5
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,VET,Red Bull,10,6.0,8.0,6
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,MAS,Williams,7,7.0,6.0,7
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,BOT,Williams,3,8.0,4.0,8
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,ALO,Ferrari,9,9.0,2.0,9
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,RAI,Ferrari,5,10.0,1.0,10
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,KVY,Toro Rosso,12,11.0,0.0,11
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,GRO,Lotus,16,12.0,0.0,12
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,CHI,Marussia,21,13.0,0.0,13
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,MAL,Lotus,17,14.0,0.0,14
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,KOB,Caterham,18,15.0,0.0,15
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,BIA,Marussia,19,16.0,0.0,16
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,BUT,McLaren,6,17.0,0.0,Clutch
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,MAG,McLaren,8,,0.0,Clutch
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,GUT,Sauber,15,,0.0,Collision
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,ERI,Caterham,20,,0.0,Oil leak
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,VER,Toro Rosso,14,,0.0,Collision damage
+2014,3,2014-04-06T12:00:00Z,Bahrain Grand Prix,SUT,Sauber,22,,0.0,Collision
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,ROS,Mercedes,4,2.0,18.0,2
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,ALO,Ferrari,5,3.0,15.0,3
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,RIC,Red Bull,2,4.0,12.0,4
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,VET,Red Bull,3,5.0,10.0,5
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,HUL,Force India,8,6.0,8.0,6
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,BOT,Williams,7,7.0,6.0,7
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,RAI,Ferrari,11,8.0,4.0,8
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,PER,Force India,16,9.0,2.0,9
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,KVY,Toro Rosso,13,10.0,1.0,10
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,BUT,McLaren,12,11.0,0.0,11
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,VER,Toro Rosso,9,12.0,0.0,12
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,MAG,McLaren,15,13.0,0.0,13
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,MAL,Lotus,22,14.0,0.0,14
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,MAS,Williams,6,15.0,0.0,15
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,GUT,Sauber,17,16.0,0.0,16
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,BIA,Marussia,19,17.0,0.0,17
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,KOB,Caterham,18,18.0,0.0,18
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,CHI,Marussia,21,19.0,0.0,19
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,ERI,Caterham,20,20.0,0.0,20
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,GRO,Lotus,10,,0.0,Gearbox
+2014,4,2014-04-20T12:00:00Z,Chinese Grand Prix,SUT,Sauber,14,,0.0,Engine
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,ROS,Mercedes,2,2.0,18.0,2
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,RIC,Red Bull,3,3.0,15.0,3
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,VET,Red Bull,15,4.0,12.0,4
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,BOT,Williams,4,5.0,10.0,5
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,ALO,Ferrari,7,6.0,8.0,6
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,RAI,Ferrari,6,7.0,6.0,7
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,GRO,Lotus,5,8.0,4.0,8
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,PER,Force India,11,9.0,2.0,9
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,HUL,Force India,10,10.0,1.0,10
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,BUT,McLaren,8,11.0,0.0,11
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,MAG,McLaren,14,12.0,0.0,12
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,MAS,Williams,9,13.0,0.0,13
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,KVY,Toro Rosso,12,14.0,0.0,14
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,MAL,Lotus,22,15.0,0.0,15
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,GUT,Sauber,13,16.0,0.0,16
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,SUT,Sauber,16,17.0,0.0,17
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,BIA,Marussia,18,18.0,0.0,18
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,CHI,Marussia,17,19.0,0.0,19
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,ERI,Caterham,19,20.0,0.0,20
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,KOB,Caterham,20,,0.0,Brakes
+2014,5,2014-05-11T12:00:00Z,Spanish Grand Prix,VER,Toro Rosso,21,,0.0,Exhaust
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,ROS,Mercedes,1,1.0,25.0,1
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,HAM,Mercedes,2,2.0,18.0,2
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,RIC,Red Bull,3,3.0,15.0,3
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,ALO,Ferrari,5,4.0,12.0,4
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,HUL,Force India,11,5.0,10.0,5
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,BUT,McLaren,12,6.0,8.0,6
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,MAS,Williams,16,7.0,6.0,7
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,GRO,Lotus,14,8.0,4.0,8
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,BIA,Marussia,21,9.0,2.0,9
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,MAG,McLaren,8,10.0,1.0,10
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,ERI,Caterham,0,11.0,0.0,11
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,RAI,Ferrari,6,12.0,0.0,12
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,KOB,Caterham,20,13.0,0.0,13
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,CHI,Marussia,19,14.0,0.0,14
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,GUT,Sauber,17,,0.0,Accident
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,BOT,Williams,13,,0.0,Engine
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,VER,Toro Rosso,7,,0.0,Exhaust
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,SUT,Sauber,18,,0.0,Accident
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,KVY,Toro Rosso,9,,0.0,Exhaust
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,VET,Red Bull,4,,0.0,Turbo
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,PER,Force India,10,,0.0,Collision
+2014,6,2014-05-25T12:00:00Z,Monaco Grand Prix,MAL,Lotus,15,,0.0,Fuel pump
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,RIC,Red Bull,6,1.0,25.0,1
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,ROS,Mercedes,1,2.0,18.0,2
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,VET,Red Bull,3,3.0,15.0,3
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,BUT,McLaren,9,4.0,12.0,4
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,HUL,Force India,11,5.0,10.0,5
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,ALO,Ferrari,7,6.0,8.0,6
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,BOT,Williams,4,7.0,6.0,7
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,VER,Toro Rosso,8,8.0,4.0,8
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,MAG,McLaren,12,9.0,2.0,9
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,RAI,Ferrari,10,10.0,1.0,10
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,PER,Force India,13,11.0,0.0,Collision
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,MAS,Williams,5,12.0,0.0,Collision
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,SUT,Sauber,16,13.0,0.0,13
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,GUT,Sauber,0,14.0,0.0,Energy storage system failure
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,GRO,Lotus,14,,0.0,Rear wing
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,KVY,Toro Rosso,15,,0.0,Drivetrain
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,HAM,Mercedes,2,,0.0,Brakes
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,KOB,Caterham,21,,0.0,Suspension
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,MAL,Lotus,17,,0.0,Power unit
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,ERI,Caterham,20,,0.0,Turbo
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,CHI,Marussia,18,,0.0,Accident
+2014,7,2014-06-08T12:00:00Z,Canadian Grand Prix,BIA,Marussia,19,,0.0,Accident
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,ROS,Mercedes,3,1.0,25.0,1
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,HAM,Mercedes,9,2.0,18.0,2
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,BOT,Williams,2,3.0,15.0,3
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,MAS,Williams,1,4.0,12.0,4
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,ALO,Ferrari,4,5.0,10.0,5
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,PER,Force India,15,6.0,8.0,6
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,MAG,McLaren,6,7.0,6.0,7
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,RIC,Red Bull,5,8.0,4.0,8
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,HUL,Force India,10,9.0,2.0,9
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,RAI,Ferrari,8,10.0,1.0,10
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,BUT,McLaren,11,11.0,0.0,11
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,MAL,Lotus,13,12.0,0.0,12
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,SUT,Sauber,16,13.0,0.0,13
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,GRO,Lotus,0,14.0,0.0,14
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,BIA,Marussia,18,15.0,0.0,15
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,KOB,Caterham,19,16.0,0.0,16
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,CHI,Marussia,21,17.0,0.0,17
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,ERI,Caterham,20,18.0,0.0,18
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,GUT,Sauber,17,19.0,0.0,19
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,VER,Toro Rosso,14,,0.0,Brakes
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,VET,Red Bull,12,,0.0,Electrical
+2014,8,2014-06-22T12:00:00Z,Austrian Grand Prix,KVY,Toro Rosso,7,,0.0,Suspension
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,HAM,Mercedes,6,1.0,25.0,1
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,BOT,Williams,14,2.0,18.0,2
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,RIC,Red Bull,8,3.0,15.0,3
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,BUT,McLaren,3,4.0,12.0,4
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,VET,Red Bull,2,5.0,10.0,5
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,ALO,Ferrari,16,6.0,8.0,6
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,MAG,McLaren,5,7.0,6.0,7
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,HUL,Force India,4,8.0,4.0,8
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,KVY,Toro Rosso,9,9.0,2.0,9
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,VER,Toro Rosso,10,10.0,1.0,10
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,PER,Force India,7,11.0,0.0,11
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,GRO,Lotus,11,12.0,0.0,12
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,SUT,Sauber,13,13.0,0.0,13
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,BIA,Marussia,12,14.0,0.0,14
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,KOB,Caterham,22,15.0,0.0,15
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,CHI,Marussia,17,16.0,0.0,16
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,MAL,Lotus,20,17.0,0.0,Exhaust
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,ROS,Mercedes,1,,0.0,Gearbox
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,ERI,Caterham,21,,0.0,Suspension
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,GUT,Sauber,19,,0.0,Collision damage
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,MAS,Williams,15,,0.0,Collision damage
+2014,9,2014-07-06T12:00:00Z,British Grand Prix,RAI,Ferrari,18,,0.0,Accident
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,ROS,Mercedes,1,1.0,25.0,1
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,BOT,Williams,2,2.0,18.0,2
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,HAM,Mercedes,20,3.0,15.0,3
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,VET,Red Bull,6,4.0,12.0,4
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,ALO,Ferrari,7,5.0,10.0,5
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,RIC,Red Bull,5,6.0,8.0,6
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,HUL,Force India,9,7.0,6.0,7
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,BUT,McLaren,11,8.0,4.0,8
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,MAG,McLaren,4,9.0,2.0,9
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,PER,Force India,10,10.0,1.0,10
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,RAI,Ferrari,12,11.0,0.0,11
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,MAL,Lotus,18,12.0,0.0,12
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,VER,Toro Rosso,13,13.0,0.0,13
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,GUT,Sauber,16,14.0,0.0,14
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,BIA,Marussia,17,15.0,0.0,15
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,KOB,Caterham,19,16.0,0.0,16
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,CHI,Marussia,21,17.0,0.0,17
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,ERI,Caterham,0,18.0,0.0,18
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,SUT,Sauber,15,,0.0,Spun off
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,KVY,Toro Rosso,8,,0.0,Oil leak
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,GRO,Lotus,14,,0.0,Water leak
+2014,10,2014-07-20T12:00:00Z,German Grand Prix,MAS,Williams,3,,0.0,Collision
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,RIC,Red Bull,4,1.0,25.0,1
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,ALO,Ferrari,5,2.0,18.0,2
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,HAM,Mercedes,0,3.0,15.0,3
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,ROS,Mercedes,1,4.0,12.0,4
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,MAS,Williams,6,5.0,10.0,5
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,RAI,Ferrari,16,6.0,8.0,6
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,VET,Red Bull,2,7.0,6.0,7
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,BOT,Williams,3,8.0,4.0,8
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,VER,Toro Rosso,8,9.0,2.0,9
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,BUT,McLaren,7,10.0,1.0,10
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,SUT,Sauber,11,11.0,0.0,11
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,MAG,McLaren,0,12.0,0.0,12
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,MAL,Lotus,20,13.0,0.0,13
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,KVY,Toro Rosso,10,14.0,0.0,14
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,BIA,Marussia,15,15.0,0.0,15
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,CHI,Marussia,18,16.0,0.0,16
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,GUT,Sauber,13,,0.0,Electrical
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,KOB,Caterham,17,,0.0,Fuel system
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,PER,Force India,12,,0.0,Accident
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,HUL,Force India,9,,0.0,Collision
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,GRO,Lotus,14,,0.0,Accident
+2014,11,2014-07-27T12:00:00Z,Hungarian Grand Prix,ERI,Caterham,19,,0.0,Accident
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,RIC,Red Bull,5,1.0,25.0,1
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,ROS,Mercedes,1,2.0,18.0,2
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,BOT,Williams,6,3.0,15.0,3
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,RAI,Ferrari,8,4.0,12.0,4
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,VET,Red Bull,3,5.0,10.0,5
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,BUT,McLaren,10,6.0,8.0,6
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,ALO,Ferrari,4,7.0,6.0,7
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,PER,Force India,13,8.0,4.0,8
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,KVY,Toro Rosso,11,9.0,2.0,9
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,HUL,Force India,18,10.0,1.0,10
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,VER,Toro Rosso,12,11.0,0.0,11
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,MAG,McLaren,7,12.0,0.0,12
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,MAS,Williams,9,13.0,0.0,13
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,SUT,Sauber,14,14.0,0.0,14
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,GUT,Sauber,20,15.0,0.0,15
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,CHI,Marussia,19,16.0,0.0,16
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,ERI,Caterham,22,17.0,0.0,17
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,BIA,Marussia,16,18.0,0.0,Gearbox
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,HAM,Mercedes,2,,0.0,Collision damage
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,GRO,Lotus,15,,0.0,Power unit
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,MAL,Lotus,17,,0.0,Exhaust
+2014,12,2014-08-24T12:00:00Z,Belgian Grand Prix,LOT,Caterham,21,,0.0,Electrical
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,ROS,Mercedes,2,2.0,18.0,2
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,MAS,Williams,4,3.0,15.0,3
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,BOT,Williams,3,4.0,12.0,4
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,RIC,Red Bull,9,5.0,10.0,5
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,VET,Red Bull,8,6.0,8.0,6
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,PER,Force India,10,7.0,6.0,7
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,BUT,McLaren,6,8.0,4.0,8
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,RAI,Ferrari,11,9.0,2.0,9
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,MAG,McLaren,5,10.0,1.0,10
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,KVY,Toro Rosso,21,11.0,0.0,11
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,HUL,Force India,13,12.0,0.0,12
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,VER,Toro Rosso,12,13.0,0.0,13
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,MAL,Lotus,16,14.0,0.0,14
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,SUT,Sauber,14,15.0,0.0,15
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,GRO,Lotus,17,16.0,0.0,16
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,KOB,Caterham,18,17.0,0.0,17
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,BIA,Marussia,19,18.0,0.0,18
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,ERI,Caterham,0,19.0,0.0,19
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,GUT,Sauber,15,20.0,0.0,20
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,ALO,Ferrari,7,,0.0,Engine
+2014,13,2014-09-07T12:00:00Z,Italian Grand Prix,CHI,Marussia,20,,0.0,Accident
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,VET,Red Bull,4,2.0,18.0,2
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,RIC,Red Bull,3,3.0,15.0,3
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,ALO,Ferrari,5,4.0,12.0,4
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,MAS,Williams,6,5.0,10.0,5
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,VER,Toro Rosso,12,6.0,8.0,6
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,PER,Force India,15,7.0,6.0,7
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,RAI,Ferrari,7,8.0,4.0,8
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,HUL,Force India,13,9.0,2.0,9
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,MAG,McLaren,9,10.0,1.0,10
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,BOT,Williams,8,11.0,0.0,11
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,MAL,Lotus,18,12.0,0.0,12
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,GRO,Lotus,16,13.0,0.0,13
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,KVY,Toro Rosso,10,14.0,0.0,14
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,ERI,Caterham,22,15.0,0.0,15
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,BIA,Marussia,19,16.0,0.0,16
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,CHI,Marussia,21,17.0,0.0,17
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,BUT,McLaren,11,,0.0,Electrical
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,SUT,Sauber,17,,0.0,Water leak
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,GUT,Sauber,14,,0.0,Electrical
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,ROS,Mercedes,0,,0.0,Steering
+2014,14,2014-09-21T12:00:00Z,Singapore Grand Prix,KOB,Caterham,20,,0.0,Oil pressure
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,HAM,Mercedes,2,1.0,25.0,1
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,ROS,Mercedes,1,2.0,18.0,2
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,VET,Red Bull,9,3.0,15.0,3
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,RIC,Red Bull,6,4.0,12.0,4
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,BUT,McLaren,8,5.0,10.0,5
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,BOT,Williams,3,6.0,8.0,6
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,MAS,Williams,4,7.0,6.0,7
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,HUL,Force India,13,8.0,4.0,8
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,VER,Toro Rosso,20,9.0,2.0,9
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,PER,Force India,11,10.0,1.0,10
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,KVY,Toro Rosso,12,11.0,0.0,11
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,RAI,Ferrari,10,12.0,0.0,12
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,GUT,Sauber,15,13.0,0.0,13
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,MAG,McLaren,7,14.0,0.0,14
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,GRO,Lotus,16,15.0,0.0,15
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,MAL,Lotus,22,16.0,0.0,16
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,ERI,Caterham,17,17.0,0.0,17
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,CHI,Marussia,21,18.0,0.0,18
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,KOB,Caterham,19,19.0,0.0,19
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,BIA,Marussia,18,20.0,0.0,Fatal accident
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,SUT,Sauber,14,21.0,0.0,Accident
+2014,15,2014-10-05T12:00:00Z,Japanese Grand Prix,ALO,Ferrari,5,,0.0,Electrical
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,HAM,Mercedes,1,1.0,25.0,1
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,ROS,Mercedes,2,2.0,18.0,2
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,BOT,Williams,3,3.0,15.0,3
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,BUT,McLaren,4,4.0,12.0,4
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,MAG,McLaren,11,5.0,10.0,5
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,ALO,Ferrari,7,6.0,8.0,6
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,RIC,Red Bull,6,7.0,6.0,7
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,VET,Red Bull,10,8.0,4.0,8
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,RAI,Ferrari,8,9.0,2.0,9
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,PER,Force India,12,10.0,1.0,10
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,MAS,Williams,18,11.0,0.0,11
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,HUL,Force India,17,12.0,0.0,12
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,VER,Toro Rosso,9,13.0,0.0,13
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,KVY,Toro Rosso,5,14.0,0.0,14
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,GUT,Sauber,13,15.0,0.0,15
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,SUT,Sauber,14,16.0,0.0,16
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,GRO,Lotus,15,17.0,0.0,17
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,MAL,Lotus,21,18.0,0.0,18
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,ERI,Caterham,16,19.0,0.0,19
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,KOB,Caterham,19,,0.0,Brakes
+2014,16,2014-10-12T12:00:00Z,Russian Grand Prix,CHI,Marussia,20,,0.0,Suspension
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,HAM,Mercedes,2,1.0,25.0,1
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,ROS,Mercedes,1,2.0,18.0,2
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,RIC,Red Bull,5,3.0,15.0,3
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,MAS,Williams,4,4.0,12.0,4
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,BOT,Williams,3,5.0,10.0,5
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,ALO,Ferrari,6,6.0,8.0,6
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,VET,Red Bull,0,7.0,6.0,7
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,MAG,McLaren,7,8.0,4.0,8
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,MAL,Lotus,10,9.0,2.0,9
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,VER,Toro Rosso,14,10.0,1.0,10
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,GRO,Lotus,16,11.0,0.0,11
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,BUT,McLaren,12,12.0,0.0,12
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,RAI,Ferrari,8,13.0,0.0,13
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,GUT,Sauber,15,14.0,0.0,14
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,KVY,Toro Rosso,17,15.0,0.0,15
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,HUL,Force India,13,,0.0,Engine
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,PER,Force India,11,,0.0,Collision damage
+2014,17,2014-11-02T12:00:00Z,United States Grand Prix,SUT,Sauber,9,,0.0,Collision
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,ROS,Mercedes,1,1.0,25.0,1
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,HAM,Mercedes,2,2.0,18.0,2
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,MAS,Williams,3,3.0,15.0,3
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,BUT,McLaren,5,4.0,12.0,4
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,VET,Red Bull,6,5.0,10.0,5
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,ALO,Ferrari,8,6.0,8.0,6
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,RAI,Ferrari,10,7.0,6.0,7
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,HUL,Force India,12,8.0,4.0,8
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,MAG,McLaren,7,9.0,2.0,9
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,BOT,Williams,4,10.0,1.0,10
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,KVY,Toro Rosso,17,11.0,0.0,11
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,MAL,Lotus,16,12.0,0.0,12
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,VER,Toro Rosso,15,13.0,0.0,13
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,GUT,Sauber,11,14.0,0.0,14
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,PER,Force India,18,15.0,0.0,15
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,SUT,Sauber,13,16.0,0.0,16
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,GRO,Lotus,14,17.0,0.0,Power unit
+2014,18,2014-11-09T12:00:00Z,Brazilian Grand Prix,RIC,Red Bull,9,,0.0,Suspension
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,HAM,Mercedes,2,1.0,50.0,1
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,MAS,Williams,4,2.0,36.0,2
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,BOT,Williams,3,3.0,30.0,3
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,RIC,Red Bull,0,4.0,24.0,4
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,BUT,McLaren,6,5.0,20.0,5
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,HUL,Force India,12,6.0,16.0,6
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,PER,Force India,11,7.0,12.0,7
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,VET,Red Bull,0,8.0,8.0,8
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,ALO,Ferrari,8,9.0,4.0,9
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,RAI,Ferrari,7,10.0,2.0,10
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,MAG,McLaren,9,11.0,0.0,11
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,VER,Toro Rosso,10,12.0,0.0,12
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,GRO,Lotus,18,13.0,0.0,13
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,ROS,Mercedes,1,14.0,0.0,14
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,GUT,Sauber,14,15.0,0.0,15
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,SUT,Sauber,13,16.0,0.0,16
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,STE,Caterham,17,17.0,0.0,17
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,KOB,Caterham,16,,0.0,Vibrations
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,MAL,Lotus,15,,0.0,Engine
+2014,19,2014-11-23T12:00:00Z,Abu Dhabi Grand Prix,KVY,Toro Rosso,5,,0.0,Driveshaft

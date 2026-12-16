@@ -1,123 +1,95 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { predictAdvanced, simulateSeason } from '@/lib/api';
-import { F1_RED, CYAN, PURPLE, ORANGE, GREEN } from '@/lib/constants';
+import { getModelCard } from '@/lib/api';
+import { useApi } from '@/hooks/useApi';
 import GlassCard from '@/components/ui/GlassCard';
-import MetricCard from '@/components/ui/MetricCard';
 import PageHeader from '@/components/ui/PageHeader';
-import PredictionsList from '@/components/ui/PredictionsList';
-import { Button } from '@/components/ui/Button';
-import { CardGridSkeleton, MetricSkeleton, ListSkeleton } from '@/components/ui/Skeleton';
+import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
 
-const PIE_COLORS = [F1_RED, CYAN, PURPLE, ORANGE, GREEN];
+const num = (v, d = 4) => (v == null ? '—' : Number(v).toFixed(d));
+const LABELS = {
+  grid_baseline: 'Grid-only baseline', logistic_regression: 'Logistic regression',
+  gradient_boosting: 'Gradient boosting', constant_rate: 'Constant podium rate',
+};
 
-export default function AdvancedPage() {
-  const [data, setData] = useState(null);
-  const [simData, setSimData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [simLoading, setSimLoading] = useState(false);
-
-  const runAdvanced = async () => {
-    setLoading(true);
-    try { setData(await predictAdvanced()); }
-    catch (e) { console.error(e); }
-    finally { setLoading(false); }
-  };
-
-  const runSim = async () => {
-    setSimLoading(true);
-    try { setSimData(await simulateSeason()); }
-    catch (e) { console.error(e); }
-    finally { setSimLoading(false); }
-  };
-
-  const featureData = data?.featureImportances
-    ? Object.entries(data.featureImportances).map(([name, value]) => ({ name, value: +value.toFixed(3) }))
-    : [];
+export default function ModelCardPage() {
+  const { data, error, loading, retry } = useApi('model-card', getModelCard);
+  const chosen = data?.chosenModel;
+  const test = chosen ? data.metrics[chosen].test : null;
 
   return (
     <div className="max-w-6xl mx-auto px-5 pb-16">
-      <PageHeader title="Part 4 —" gradient="Improved ML Model" subtitle="Feature engineering (DriverForm) + GridSearchCV hyperparameter tuning" />
-
-      <div className="flex gap-3 mb-5 flex-wrap">
-        <Button size="lg" onClick={runAdvanced} disabled={loading}>
-          {loading ? '⏳ Tuning...' : '🧠 Run Advanced Model'}
-        </Button>
-        <Button size="lg" variant="outline" onClick={runSim} disabled={simLoading}>
-          {simLoading ? '⏳ Simulating...' : '🔮 Simulate Rest of Season'}
-        </Button>
-      </div>
-
-      {loading && (<><div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4"><MetricSkeleton /><MetricSkeleton /><MetricSkeleton /></div><CardGridSkeleton /></>)}
-
-      {data && !loading && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <MetricCard label="Accuracy" value={data.accuracy * 100} suffix="%" />
-            <MetricCard label="Best Params" value={JSON.stringify(data.bestParams)} small />
-            <MetricCard label="Data Points" value={data.dataPoints} />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <GlassCard accent>
-              <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-4">Feature Importances</h3>
-              <div className="w-full min-w-[200px] min-h-[100px] h-[280px]">
-                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                  <PieChart><Pie data={featureData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={100}>
-                    {featureData.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
-                  </Pie><Tooltip /><Legend iconType="circle" /></PieChart>
-                </ResponsiveContainer>
-              </div>
-            </GlassCard>
-            <GlassCard accent>
-              <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-4">Podium Predictions</h3>
-              <PredictionsList predictions={data.predictions} showForm />
-            </GlassCard>
-          </div>
-        </motion.div>
-      )}
-
-      {simLoading && <div className="mt-8"><GlassCard><ListSkeleton rows={10} /></GlassCard></div>}
-
-      {simData && !simLoading && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8">
-          <h3 className="text-lg font-bold mb-4 pb-2 border-b border-white/[0.08]">Predicted 2026 Final Standings</h3>
-          <GlassCard accent className="mb-6">
-            <div className="max-h-[400px] overflow-y-auto">
-              {simData.finalStandings?.map((drv, i) => {
-                const rc = i === 0 ? 'pred-rank-gold' : i === 1 ? 'pred-rank-silver' : i === 2 ? 'pred-rank-bronze' : 'text-[#e10600]';
-                return (
-                  <motion.div key={drv.driver} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
-                    className="flex items-center gap-3 py-3 border-b border-white/[0.06] last:border-0">
-                    <div className={`text-lg font-black w-7 text-center ${rc}`}>{drv.rank}</div>
-                    <div className="flex-1"><div className="font-bold text-sm uppercase">{drv.driver}</div><div className="text-[0.7rem] text-[#5e5e75] uppercase">{drv.team}</div></div>
-                    <div className="font-bold text-base tabular-nums">{drv.points} pts</div>
-                  </motion.div>
-                );
-              })}
-            </div>
+      <PageHeader title="Model —" gradient="Card" subtitle="How the podium model was trained and tested, in plain numbers" />
+      {loading && <LoadingState label="Loading model card…" />}
+      {error && <ErrorState error={error} onRetry={retry} />}
+      {data && (
+        <>
+          <GlassCard className="mb-4">
+            <p className="text-sm text-[#c8c8d6]">{data.task}</p>
+            <p className="mt-2 text-xs text-[#9a9ab0]">
+              Version {data.modelVersion} · trained {new Date(data.trainedAt).toLocaleString()} · chosen: {LABELS[chosen] || chosen} ({data.selection})
+            </p>
+            <p className="mt-1 text-xs text-[#9a9ab0]">
+              Train seasons {data.data.trainSeasons.join(', ')} · validation {data.data.validationSeason} · test {data.data.testSeasons.join(', ')} ·
+              {' '}{data.data.rows.train + data.data.rows.validation + data.data.rows.test} driver-race rows · data hash {String(data.data.sha256 || '').slice(0, 12)}
+            </p>
           </GlassCard>
 
-          <h3 className="text-lg font-bold mb-4 pb-2 border-b border-white/[0.08]">Predicted Podiums for Remaining Races</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {simData.racePredictions?.map((race) => (
-              <GlassCard key={race.eventName} accent>
-                <h4 className="font-bold text-sm mb-3">{race.eventName}</h4>
-                {race.podium.map((p, idx) => {
-                  const rc = idx === 0 ? 'pred-rank-gold' : idx === 1 ? 'pred-rank-silver' : 'pred-rank-bronze';
-                  return (
-                    <div key={idx} className="flex items-center gap-2 py-1.5">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${rc}`}>{idx + 1}</div>
-                      <span className="text-sm">{p}</span>
-                    </div>
-                  );
-                })}
-              </GlassCard>
-            ))}
+          {data.summary?.verdict && (
+            <GlassCard className="mb-4">
+              <h2 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-2">Is it better than the starting grid?</h2>
+              <p role="note" className="text-sm text-[#f3d9a0]">{data.summary.verdict}</p>
+              {data.comparisonToGridBaseline && (
+                <p className="mt-2 text-xs text-[#9a9ab0]">
+                  Model minus grid baseline over {data.comparisonToGridBaseline.races} test races (95% bootstrap interval, resampling races):
+                  {' '}log loss {data.comparisonToGridBaseline.logLoss.modelMinusBaseline} [{data.comparisonToGridBaseline.logLoss.ci95.join(', ')}],
+                  {' '}Brier {data.comparisonToGridBaseline.brier.modelMinusBaseline} [{data.comparisonToGridBaseline.brier.ci95.join(', ')}].
+                  {' '}Negative favours the model; an interval containing 0 means no measurable difference.
+                </p>
+              )}
+            </GlassCard>
+          )}
+
+          <GlassCard accent className="mb-4 overflow-x-auto">
+            <h2 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-2">Test-season results (never used for training or tuning)</h2>
+            <table className="w-full text-sm">
+              <thead className="text-[11px] uppercase text-[#9a9ab0]">
+                <tr><th className="text-left">Model</th><th className="text-right">Log loss</th><th className="text-right">Brier</th><th className="text-right">Top-3 hit rate</th><th className="text-right">Macro F1</th><th className="text-right">Accuracy</th><th className="text-right">ECE</th></tr>
+              </thead>
+              <tbody>
+                {Object.entries(data.metrics).map(([name, m]) => (
+                  <tr key={name} className={`border-t border-white/[0.06] ${name === chosen ? 'font-bold text-white' : 'text-[#c8c8d6]'}`}>
+                    <td className="py-1.5">{LABELS[name] || name}{name === chosen ? ' (chosen)' : ''}</td>
+                    <td className="text-right">{num(m.test.logLoss)}</td><td className="text-right">{num(m.test.brier)}</td>
+                    <td className="text-right">{num(m.test.top3HitRate, 3)}</td><td className="text-right">{num(m.test.macroF1, 3)}</td>
+                    <td className="text-right">{num(m.test.accuracy, 3)}</td><td className="text-right">{num(m.test.expectedCalibrationError)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-xs text-[#8c8ca3]">Only about 15% of driver-race rows are podiums, so accuracy alone is misleading: predicting &quot;no podium&quot; for everyone already scores about 85%.</p>
+          </GlassCard>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <GlassCard>
+              <h2 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-2">Calibration (test season)</h2>
+              <table className="w-full text-sm">
+                <thead className="text-[11px] uppercase text-[#9a9ab0]"><tr><th className="text-left">Predicted</th><th className="text-right">Rows</th><th className="text-right">Mean predicted</th><th className="text-right">Observed</th></tr></thead>
+                <tbody>{test.calibration.map((c) => (
+                  <tr key={c.bin} className="border-t border-white/[0.06]"><td>{c.bin}</td><td className="text-right">{c.count}</td><td className="text-right">{num(c.meanPredicted, 3)}</td><td className="text-right">{num(c.observedRate, 3)}</td></tr>
+                ))}</tbody>
+              </table>
+            </GlassCard>
+            <GlassCard>
+              <h2 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-2">Features (all known before the race)</h2>
+              <dl className="text-sm space-y-1">{data.features.map((f) => (
+                <div key={f.name}><dt className="font-mono text-xs text-white">{f.name}</dt><dd className="text-[#c8c8d6]">{f.description}</dd></div>
+              ))}</dl>
+              <h2 className="mt-4 text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-1">Limitations</h2>
+              <ul className="list-disc pl-5 text-sm text-[#c8c8d6]">{data.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
+            </GlassCard>
           </div>
-        </motion.div>
+        </>
       )}
     </div>
   );

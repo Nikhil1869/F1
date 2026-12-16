@@ -1,10 +1,30 @@
+"""
+Race replay API.
 
-import os
-import pickle
-import threading
-import traceback
-import warnings
+    GET /api/replay/sessions   — races available for a season
+    GET /api/replay/basic      — fast metadata (event, entry list) from OpenF1
+    GET /api/replay/telemetry  — chunked replay frames built from FastF1
+
+Building a replay downloads full telemetry for every driver and can take
+minutes on a cold cache, so ``/telemetry`` answers ``202`` while a bounded
+background job prepares the data, then serves it in chunks.
+
+What the frames contain (also returned as ``dataNotes``):
+* Car X/Y, speed, gear, throttle, brake and DRS come from FastF1 telemetry,
+  resampled onto a common clock with linear interpolation — positions
+  between samples are estimates.
+* The running order is derived from cumulative distance; it is not the
+  official timing-screen order.
+* The safety-car marker is an animation driven by track-status timing; the
+  real car's position is not in the data.
+"""
+
 import json
+import logging
+import os
+import threading
+import warnings
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
@@ -13,27 +33,54 @@ import pandas as pd
 from flask import Blueprint, jsonify, request
 from scipy.spatial import cKDTree
 
-from config import BASE_DIR, CACHE_DIR, DEFAULT_YEAR
-from ml_models.tyre_model import calculate_tyre_health
+from config import CACHE_DIR, DEFAULT_YEAR, PRECOMPUTED_DIR
+from extensions import limiter
+from ml_models.tyre_model import estimate_tyre_wear_pct
 from services import fastf1_service, openf1_service
 from services.data_provider import provider
+from services.provenance import DataStatus, provenance
+from services.validation import (
+    REPLAY_SAMPLE_RATES,
+    parse_choice,
+    parse_int,
+    parse_round,
+    parse_session_type,
+    parse_year,
+)
 
 warnings.filterwarnings("ignore")
+log = logging.getLogger(__name__)
 
 replay_bp = Blueprint("replay", __name__, url_prefix="/api/replay")
 
+# Bump when the frame format or its calculation changes; old cache files are
+# then ignored automatically. v3 = cumulative distance fix; v4 = inPit/retired fields.
+REPLAY_SCHEMA_VERSION = 4
+
 REPLAY_CACHE_DIR = os.path.join(CACHE_DIR, "replay_cache")
 os.makedirs(REPLAY_CACHE_DIR, exist_ok=True)
-PRECOMPUTED_DIR = os.path.join(BASE_DIR, "precomputed")
 os.makedirs(PRECOMPUTED_DIR, exist_ok=True)
 
 DT = 0.5
+DEFAULT_SAMPLE_RATE = 5
 DEFAULT_REPLAY_CHUNK_SIZE = 1500
-MIN_REPLAY_CHUNK_SIZE = 1500
+MIN_REPLAY_CHUNK_SIZE = 500
 MAX_REPLAY_CHUNK_SIZE = 2000
+MAX_CONCURRENT_REPLAY_JOBS = int(os.getenv("F1LAB_MAX_REPLAY_JOBS", "1"))
+
+DATA_NOTES = [
+    "Car positions, speed, gear, throttle, brake and DRS come from FastF1 telemetry.",
+    "Values between telemetry samples are linearly interpolated onto a shared clock, so positions are approximate.",
+    "The running order is calculated from distance travelled; it can differ briefly from official timing.",
+    "The safety-car marker is animated from track-status timing — the real safety car's position is not in the data.",
+    "Tyre wear is a simple heuristic estimate from compound and tyre age, not measured data.",
+]
 
 _telemetry_jobs = {}
 _telemetry_jobs_lock = threading.Lock()
+_replay_memory = OrderedDict()   # small LRU of parsed replay payloads
+_replay_memory_lock = threading.Lock()
+_REPLAY_MEMORY_MAX = 2
 
 TEAM_COLORS = {
     "Red Bull Racing": "#3671C6",
@@ -45,97 +92,89 @@ TEAM_COLORS = {
     "Williams": "#64C4FF",
     "AlphaTauri": "#6692FF",
     "RB": "#6692FF",
+    "Racing Bulls": "#6692FF",
     "Kick Sauber": "#52E252",
     "Alfa Romeo": "#C92D4B",
     "Haas F1 Team": "#B6BABD",
 }
 
-def _get_cache_path(year, round_num, session_type, sample_rate=None):
-    key = f"replay_{year}_{round_num}_{session_type}"
-    if sample_rate:
-        key = f"{key}_sr{sample_rate}"
-    return os.path.join(REPLAY_CACHE_DIR, f"{key}.pkl")
 
-def _get_precomputed_path(year, round_num, session_type, sample_rate):
-    key = f"replay_{year}_{round_num}_{session_type}_sr{sample_rate}.json"
-    return os.path.join(PRECOMPUTED_DIR, key)
+def _team_colour(row, team):
+    raw = str(row.get("TeamColor") or "").strip().lstrip("#")
+    if len(raw) == 6 and all(c in "0123456789abcdefABCDEF" for c in raw):
+        return f"#{raw}"
+    return TEAM_COLORS.get(team, "#FFFFFF")
 
-def _sample_cached_replay_data(response_data, sample_rate):
-    sample_rate = max(1, int(sample_rate or 1))
-    if sample_rate <= 1:
-        sampled = dict(response_data)
-        sampled["sampleRate"] = 1
-        return sampled
 
-    sampled = dict(response_data)
-    sampled["frames"] = response_data.get("frames", [])[::sample_rate]
-    sampled["dt"] = (response_data.get("dt") or DT) * sample_rate
-    sampled["sampleRate"] = sample_rate
-    return sampled
+def _replay_key(year, round_num, session_type, sample_rate):
+    return f"replay_v{REPLAY_SCHEMA_VERSION}_{int(year)}_{int(round_num)}_{session_type}_sr{int(sample_rate)}"
+
+
+def _cache_path(year, round_num, session_type, sample_rate):
+    return os.path.join(REPLAY_CACHE_DIR, _replay_key(year, round_num, session_type, sample_rate) + ".json")
+
+
+def _precomputed_path(year, round_num, session_type, sample_rate):
+    return os.path.join(PRECOMPUTED_DIR, _replay_key(year, round_num, session_type, sample_rate) + ".json")
+
+
+def _remember(key, data):
+    with _replay_memory_lock:
+        _replay_memory[key] = data
+        _replay_memory.move_to_end(key)
+        while len(_replay_memory) > _REPLAY_MEMORY_MAX:
+            _replay_memory.popitem(last=False)
+
 
 def _load_replay_cache(year, round_num, session_type, sample_rate, refresh=False):
+    """Memory → replay cache dir → committed precomputed dir. JSON only."""
     if refresh:
         return None
-
-    cache_path = _get_cache_path(year, round_num, session_type, sample_rate=sample_rate)
-    if os.path.exists(cache_path):
+    key = _replay_key(year, round_num, session_type, sample_rate)
+    with _replay_memory_lock:
+        if key in _replay_memory:
+            _replay_memory.move_to_end(key)
+            return _replay_memory[key]
+    for path in (_cache_path(year, round_num, session_type, sample_rate),
+                 _precomputed_path(year, round_num, session_type, sample_rate)):
+        if not os.path.exists(path):
+            continue
         try:
-            with open(cache_path, "rb") as f:
-                response_data = pickle.load(f)
-            precomputed_path = _get_precomputed_path(year, round_num, session_type, sample_rate)
-            if not os.path.exists(precomputed_path):
-                _save_precomputed_replay_data(response_data, year, round_num, session_type, sample_rate)
-            return response_data
-        except Exception:
-            pass
-
-    precomputed_path = _get_precomputed_path(year, round_num, session_type, sample_rate)
-    if os.path.exists(precomputed_path):
-        try:
-            with open(precomputed_path, "r", encoding="utf-8") as f:
-                response_data = json.load(f)
-            with open(cache_path, "wb") as f:
-                pickle.dump(response_data, f)
-            return response_data
-        except Exception:
-            pass
-
-    if sample_rate > 1:
-        full_cache_path = _get_cache_path(year, round_num, session_type)
-        if os.path.exists(full_cache_path):
-            try:
-                with open(full_cache_path, "rb") as f:
-                    response_data = _sample_cached_replay_data(pickle.load(f), sample_rate)
-                with open(cache_path, "wb") as f:
-                    pickle.dump(response_data, f)
-                _save_precomputed_replay_data(response_data, year, round_num, session_type, sample_rate)
-                return response_data
-            except Exception:
-                pass
-
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            log.warning("Ignoring unreadable replay cache %s", path)
+            continue
+        if data.get("schemaVersion") == REPLAY_SCHEMA_VERSION and data.get("frames"):
+            _remember(key, data)
+            return data
     return None
 
-def _save_precomputed_replay_data(response_data, year, round_num, session_type, sample_rate):
-    precomputed_path = _get_precomputed_path(year, round_num, session_type, sample_rate)
+
+def _save_replay_cache(data, year, round_num, session_type, sample_rate):
+    path = _cache_path(year, round_num, session_type, sample_rate)
+    tmp = path + ".tmp"
     try:
-        with open(precomputed_path, "w", encoding="utf-8") as f:
-            json.dump(response_data, f, separators=(",", ":"))
-    except Exception:
-        pass
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, separators=(",", ":"))
+        os.replace(tmp, path)
+    except (OSError, TypeError, ValueError):
+        log.warning("Could not write replay cache %s", path, exc_info=True)
+    _remember(_replay_key(year, round_num, session_type, sample_rate), data)
 
-def _telemetry_job_key(year, round_num, session_type, sample_rate):
-    return f"{year}:{round_num}:{session_type}:{sample_rate}"
 
-def _get_telemetry_job(job_key):
+def _get_job(job_key):
     with _telemetry_jobs_lock:
         job = _telemetry_jobs.get(job_key)
         return dict(job) if job else None
 
-def _set_telemetry_job(job_key, **updates):
+
+def _set_job(job_key, **updates):
     with _telemetry_jobs_lock:
         job = _telemetry_jobs.setdefault(job_key, {})
         job.update(updates)
         return dict(job)
+
 
 def _compute_safety_car_positions(frames, track_statuses, session):
 
@@ -328,11 +367,110 @@ def _compute_safety_car_positions(frames, track_statuses, session):
 
     return sc_out
 
-def _process_single_driver(args):
+def _seconds_or_none(value):
+    try:
+        return None if value is None or pd.isna(value) else float(value.total_seconds())
+    except (AttributeError, TypeError, ValueError):
+        return None
 
+
+def _pit_windows(laps_driver):
+    """
+    [(pit_in_seconds, pit_out_seconds), ...] in session time.
+
+    FastF1 puts PitInTime on the in-lap and PitOutTime on the following
+    out-lap. A pit-in without a matching pit-out (retired in the pits, or
+    end of data) is left open-ended (out = None).
+    """
+    try:
+        frame = laps_driver.sort_values("LapNumber")
+    except Exception:
+        return []
+    if "PitInTime" not in frame or "PitOutTime" not in frame:
+        return []
+    ins = [_seconds_or_none(v) for v in frame["PitInTime"].tolist()]
+    outs = [_seconds_or_none(v) for v in frame["PitOutTime"].tolist()]
+    windows = []
+    for i, pit_in in enumerate(ins):
+        if pit_in is None:
+            continue
+        pit_out = next((o for o in outs[i + 1:] if o is not None and o >= pit_in), None)
+        windows.append((pit_in, pit_out))
+    return windows
+
+
+def _in_pit(t, windows):
+    return any(a <= t and (b is None or t <= b) for a, b in windows)
+
+
+RETIREMENT_WINDOW = 20        # frames compared when detecting a stopped car
+RETIREMENT_MIN_FRAME = 200    # ignore the first frames (grid, formation)
+
+
+def build_frames(timeline, resampled, driver_info, laps_info, pit_windows=None):
+    """
+    Build replay frames from per-driver series already resampled onto
+    ``timeline`` (session seconds).
+
+    * ``dist`` is cumulative race distance, so ordering by it gives the
+      running order across lap boundaries.
+    * A driver whose final classification is a retirement and who stops
+      moving is marked ``retired`` and frozen at their last position — they
+      stay in the frame (the UI shows "OUT") instead of disappearing.
+    * ``inPit`` comes from FastF1 pit-in/pit-out timing, not from position.
+    """
+    pit_windows = pit_windows or {}
+    frames = []
+    retired_at = {}
+    for i, t in enumerate(timeline):
+        frame = {"t": t, "lap": 1, "drivers": {}}
+        for code, d in resampled.items():
+            if code in retired_at:
+                frame["drivers"][code] = dict(retired_at[code])
+                continue
+            dist = float(d["dist"][i])
+            lap = int(round(d["lap"][i]))
+            if lap > frame["lap"]:
+                frame["lap"] = lap
+            info = laps_info.get(code, {}).get(lap, {"compound": "UNKNOWN", "life": None, "wear": None})
+            entry = {
+                "x": round(float(d["x"][i]), 1),
+                "y": round(float(d["y"][i]), 1),
+                "dist": round(dist, 1),
+                "lap": lap,
+                "speed": int(d["speed"][i]),
+                "gear": int(d["gear"][i]),
+                "drs": int(d["drs"][i]),
+                "throttle": round(float(d["throttle"][i]), 1),
+                "brake": round(float(d["brake"][i]), 1),
+                "compound": info["compound"],
+                "tyreLife": info["life"],
+                "tyreWearEstimate": info.get("wear"),
+                "inPit": _in_pit(t, pit_windows.get(code, [])),
+                "retired": False,
+            }
+            if i > RETIREMENT_MIN_FRAME and driver_info.get(code, {}).get("isRetired"):
+                moved = dist - float(d["dist"][i - RETIREMENT_WINDOW])
+                if moved < 1.0:
+                    entry.update(retired=True, speed=0, throttle=0.0, inPit=False)
+                    retired_at[code] = entry
+            frame["drivers"][code] = entry
+        frames.append(frame)
+    return frames
+
+
+def _process_single_driver(args):
+    """
+    Collect one driver's telemetry for every lap.
+
+    ``dist`` is cumulative race distance. FastF1's per-lap ``Distance``
+    restarts at 0 every lap, so each lap's values are offset by the total
+    length of the laps before it. (Previously the offset was never advanced,
+    which made the running order sort by distance-into-the-lap and removed
+    retired drivers from the replay at their first lap crossing.)
+    """
     driver_no, session, driver_code = args[:3]
-    sample_rate = args[3] if len(args) > 3 else 1
-    sample_rate = max(1, int(sample_rate or 1))
+    sample_rate = max(1, int(args[3] if len(args) > 3 and args[3] else 1))
     try:
         laps_driver = session.laps.pick_drivers(driver_no)
         if laps_driver.empty:
@@ -341,23 +479,27 @@ def _process_single_driver(args):
         t_all, x_all, y_all = [], [], []
         dist_all, lap_all, speed_all = [], [], []
         gear_all, drs_all, throttle_all, brake_all = [], [], [], []
+        lap_lengths = []
 
         total_d = 0.0
         laps_info = {}
+        pit_windows = _pit_windows(laps_driver)
 
         for _, lap in laps_driver.iterlaps():
             lap_tel = lap.get_telemetry()
             lap_num = int(lap.LapNumber)
-            compound = str(lap.Compound)
-            life = int(lap.TyreLife) if pd.notna(lap.TyreLife) else 0
-            
+            compound = str(lap.Compound) if pd.notna(lap.Compound) else "UNKNOWN"
+            life = int(lap.TyreLife) if pd.notna(lap.TyreLife) else None
+
             laps_info[lap_num] = {
                 "compound": compound,
                 "life": life,
-                "health": round(calculate_tyre_health(compound, life), 1)
+                "wear": estimate_tyre_wear_pct(compound, life),
             }
-            if lap_tel.empty:
+            if lap_tel is None or lap_tel.empty or "Distance" not in lap_tel:
                 continue
+
+            lap_length = float(np.nanmax(lap_tel["Distance"].to_numpy())) if len(lap_tel) else 0.0
             if sample_rate > 1 and len(lap_tel) > sample_rate:
                 lap_tel = lap_tel.iloc[::sample_rate].copy()
 
@@ -373,7 +515,12 @@ def _process_single_driver(args):
             gear_all.append(lap_tel["nGear"].to_numpy())
             drs_all.append(lap_tel["DRS"].to_numpy())
             throttle_all.append(lap_tel["Throttle"].to_numpy())
-            brake_all.append(lap_tel.get("Brake", np.zeros_like(t_lap)).astype(float).to_numpy())
+            brake_all.append(lap_tel["Brake"].astype(float).to_numpy() if "Brake" in lap_tel
+                             else np.zeros_like(t_lap))
+
+            if np.isfinite(lap_length) and lap_length > 0:
+                total_d += lap_length
+                lap_lengths.append(lap_length)
 
         if not t_all:
             return None
@@ -391,50 +538,34 @@ def _process_single_driver(args):
                 "brake": np.concatenate(brake_all)[order],
             },
             "laps_info": laps_info,
+            "lap_lengths": lap_lengths,
+            "pit_windows": pit_windows,
             "t_min": t.min(), "t_max": t.max(),
         }
-    except Exception as e:
-        print(f"Error processing driver {driver_code}: {e}")
+    except Exception:
+        log.warning("Error processing replay telemetry for driver %s", driver_code, exc_info=True)
         return None
+
 
 @replay_bp.route("/sessions")
 def available_sessions():
-
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
+    year = parse_year(request.args, default=DEFAULT_YEAR)
     try:
-        # OpenF1-first via DataProvider (instant, no FastF1 loading)
-        from services.data_provider import provider
-        events = provider.get_session_list(year, completed_only=False)
-        if events:
-            return jsonify({"year": year, "events": events})
+        events = provider.get_session_list(year, completed_only=True)
+    except Exception:
+        log.exception("Replay session list failed for %s", year)
+        return jsonify({"error": "The race list is unavailable right now."}), 503
+    return jsonify({"year": year, "events": events})
 
-        # Fallback: FastF1 schedule
-        schedule = fastf1_service.get_event_schedule(year)
-        fallback_events = []
-        for _, row in schedule.iterrows():
-            if row["EventFormat"] != "testing":
-                fallback_events.append({
-                    "round": int(row["RoundNumber"]),
-                    "name": row["EventName"],
-                    "country": row.get("Country", ""),
-                    "date": str(row.get("EventDate", "")),
-                })
-        return jsonify({"year": year, "events": fallback_events})
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
 
 @replay_bp.route("/basic")
 def replay_basic():
-    """
-    Step 1 of Lazy Loading: Fast OpenF1 request to get session/driver info.
-    Returns almost instantly.
-    """
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
-    session_type = request.args.get("session", "R")
+    """Step 1 of lazy loading: quick event + entry-list metadata."""
+    year = parse_year(request.args, default=DEFAULT_YEAR)
+    round_num = parse_round(request.args)
+    session_type = parse_session_type(request.args)
 
     try:
-        # Find session_key for the race
         schedule = openf1_service.get_event_schedule(year)
         session_key = None
         event_name = f"Round {round_num}"
@@ -447,7 +578,6 @@ def replay_basic():
                 break
 
         if not session_key:
-            # Keep the first lazy-loading step usable even if OpenF1 has a gap.
             schedule_df = fastf1_service.get_event_schedule(year)
             for _, row in schedule_df.iterrows():
                 if int(row.get("RoundNumber", 0)) == round_num:
@@ -455,14 +585,13 @@ def replay_basic():
                     country = row.get("Country", "")
                     break
 
-        # Get drivers from OpenF1
         raw_drivers = openf1_service.get_drivers(session_key) if session_key else []
         driver_info = {}
         for d in raw_drivers:
             abbr = d.get("name_acronym", "")
             if not abbr:
                 continue
-            color = d.get("team_colour", "FFFFFF")
+            color = d.get("team_colour") or "FFFFFF"
             if not color.startswith("#"):
                 color = f"#{color}"
             driver_info[abbr] = {
@@ -471,8 +600,8 @@ def replay_basic():
                 "lastName": d.get("last_name", ""),
                 "team": d.get("team_name", ""),
                 "teamColor": color,
-                "position": 99,
-                "isRetired": False
+                "position": None,
+                "isRetired": False,
             }
 
         return jsonify({
@@ -481,19 +610,13 @@ def replay_basic():
             "session": session_type,
             "sessionKey": session_key,
             "eventName": event_name,
-            "sessionInfo": {
-                "eventName": event_name,
-                "country": country,
-                "year": year,
-                "totalLaps": 0,
-                "circuitLength": 0,
-                "rotation": 0
-            },
+            "sessionInfo": {"eventName": event_name, "country": country, "year": year},
             "drivers": driver_info,
-            "totalChunks": 0
         })
-    except Exception as exc:
-        return jsonify({"error": str(exc), "trace": traceback.format_exc()}), 500
+    except Exception:
+        log.exception("Replay metadata failed for %s round %s", year, round_num)
+        return jsonify({"error": "Race information is unavailable right now."}), 503
+
 
 def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
     session, sample_rate = fastf1_service.get_sampled_telemetry(
@@ -512,8 +635,8 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
                 "firstName": row.get("FirstName", ""),
                 "lastName": row.get("LastName", ""),
                 "team": team,
-                "teamColor": TEAM_COLORS.get(team, "#FFFFFF"),
-                "position": int(row["Position"]) if pd.notna(row.get("Position")) else 99,
+                "teamColor": _team_colour(row, team),
+                "position": int(row["Position"]) if pd.notna(row.get("Position")) else None,
                 "isRetired": not finished,
             }
 
@@ -559,13 +682,17 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
     ]
     driver_data = {}
     driver_laps_info = {}
+    driver_pits = {}
+    lap_lengths = []
     t_global_min, t_global_max = None, None
 
-    with ThreadPoolExecutor(max_workers=min(len(driver_args), 20)) as executor:
+    with ThreadPoolExecutor(max_workers=min(len(driver_args), 8) or 1) as executor:
         for result in executor.map(_process_single_driver, driver_args):
             if result:
                 driver_data[result["code"]] = result["data"]
                 driver_laps_info[result["code"]] = result["laps_info"]
+                lap_lengths.extend(result.get("lap_lengths", []))
+                driver_pits[result["code"]] = {"pit_windows": result.get("pit_windows", [])}
                 if t_global_min is None or result["t_min"] < t_global_min:
                     t_global_min = result["t_min"]
                 if t_global_max is None or result["t_max"] > t_global_max:
@@ -639,55 +766,24 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
                     "rainfall": bool(w_df["Rainfall"].iloc[idx]),
                 })
 
-    frames = []
-    retired = set()
-    for i, t in enumerate(timeline):
-        frame = {"t": t, "lap": 1, "drivers": {}}
-        leader_dist = -1
-        for code, d in resampled_data.items():
-            if code in retired:
-                continue
-            x = float(d["x"][i])
-            y = float(d["y"][i])
-            dist = float(d["dist"][i])
-            lap = int(round(d["lap"][i]))
-            if lap > frame["lap"]:
-                frame["lap"] = lap
-            if dist > leader_dist:
-                leader_dist = dist
-            if i > 200:
-                dist_past = float(d["dist"][i - 20])
-                if dist - dist_past < 1.0 and driver_info[code]["isRetired"]:
-                    retired.add(code)
-                    continue
-            lap_info = driver_laps_info.get(code, {}).get(
-                lap, {"compound": "UNKNOWN", "life": 0, "health": 100.0}
-            )
-            frame["drivers"][code] = {
-                "x": round(x, 1),
-                "y": round(y, 1),
-                "dist": round(dist, 1),
-                "lap": lap,
-                "speed": int(d["speed"][i]),
-                "gear": int(d["gear"][i]),
-                "drs": int(d["drs"][i]),
-                "throttle": round(float(d["throttle"][i]), 1),
-                "brake": round(float(d["brake"][i]), 1),
-                "compound": lap_info["compound"],
-                "tyreLife": lap_info["life"],
-                "tyreHealth": lap_info.get("health", 100.0),
-            }
-        frames.append(frame)
+    pit_windows = {code: [(start - t_global_min, end - t_global_min if end is not None else None)
+                          for start, end in info.get("pit_windows", [])] for code, info in driver_pits.items()}
+    frames = build_frames(timeline, resampled_data, driver_info, driver_laps_info, pit_windows)
 
     sc_frames = _compute_safety_car_positions(frames, formatted_statuses, session)
     for i, frame in enumerate(frames):
         frame["safety_car"] = sc_frames[i] if sc_frames is not None and i < len(sc_frames) else None
         frame["weather"] = weather_frames[i] if weather_frames and i < len(weather_frames) else None
 
-    circuit_info = session.get_circuit_info()
-    circuit_length = float(session.event.get("circuit_length", 5000)) if session.event is not None else 5000
-    rotation_deg = float(circuit_info.rotation) if circuit_info else 0.0
-    total_laps = int(all(frames) and frames[-1]["lap"] or 1)
+    try:
+        circuit_info = session.get_circuit_info()
+        rotation_deg = float(circuit_info.rotation) if circuit_info is not None else 0.0
+    except Exception:
+        rotation_deg = 0.0
+    circuit_length = None
+    if lap_lengths:
+        circuit_length = round(float(np.median(lap_lengths)), 1)
+    total_laps = int(frames[-1]["lap"]) if frames else 1
 
     return {
         "year": year,
@@ -711,85 +807,89 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
             "circuitLength": circuit_length,
             "rotation": rotation_deg,
         },
+        "dataSource": getattr(session, "data_source", "FastF1"),
+        "dataNotes": [note.replace("FastF1", getattr(session, "data_source", "FastF1")) for note in DATA_NOTES],
+        "schemaVersion": REPLAY_SCHEMA_VERSION,
     }
 
-def _prepare_telemetry_job(job_key, year, round_num, session_type, sample_rate, cache_path):
-    _set_telemetry_job(job_key, status="running", error=None, trace=None)
+def _prepare_telemetry_job(job_key, year, round_num, session_type, sample_rate):
+    _set_job(job_key, status="running", error=None)
     try:
-        response_data = _build_sampled_replay_data(year, round_num, session_type, sample_rate)
-        with open(cache_path, "wb") as f:
-            pickle.dump(response_data, f)
-        _save_precomputed_replay_data(response_data, year, round_num, session_type, sample_rate)
-        _set_telemetry_job(job_key, status="complete")
-    except Exception as exc:
-        _set_telemetry_job(
-            job_key,
-            status="failed",
-            error=str(exc),
-            trace=traceback.format_exc(),
-        )
+        data = _build_sampled_replay_data(year, round_num, session_type, sample_rate)
+        _save_replay_cache(data, year, round_num, session_type, sample_rate)
+        _set_job(job_key, status="complete")
+    except Exception:
+        log.exception("Replay build failed for %s", job_key)
+        _set_job(job_key, status="failed",
+                 error="We could not prepare telemetry for this race. The data provider may not have it.")
 
-def _start_telemetry_job(job_key, year, round_num, session_type, sample_rate, cache_path):
-    existing = _get_telemetry_job(job_key)
-    if existing and existing.get("status") in {"queued", "running"}:
-        return existing
 
-    job = _set_telemetry_job(job_key, status="queued", error=None, trace=None)
-    worker = threading.Thread(
+def _start_telemetry_job(job_key, year, round_num, session_type, sample_rate):
+    with _telemetry_jobs_lock:
+        existing = _telemetry_jobs.get(job_key)
+        if existing and existing.get("status") in {"queued", "running"}:
+            return dict(existing), True
+        running = sum(1 for j in _telemetry_jobs.values() if j.get("status") in {"queued", "running"})
+        if running >= MAX_CONCURRENT_REPLAY_JOBS:
+            return None, False
+        _telemetry_jobs[job_key] = {"status": "queued", "error": None}
+        job = dict(_telemetry_jobs[job_key])
+    threading.Thread(
         target=_prepare_telemetry_job,
-        args=(job_key, year, round_num, session_type, sample_rate, cache_path),
+        args=(job_key, year, round_num, session_type, sample_rate),
+        name=f"replay-{job_key}",
         daemon=True,
-    )
-    worker.start()
-    return job
+    ).start()
+    return job, True
+
 
 @replay_bp.route("/telemetry")
+# Polling while a replay is prepared and fetching chunks are cheap; the
+# expensive part (building a replay) is capped by MAX_CONCURRENT_REPLAY_JOBS.
+@limiter.limit("60 per minute")
 def replay_telemetry():
     """
-    Step 2 of Lazy Loading: Progressive chunked telemetry from FastF1.
-    Chunk 0 also returns trackCoords and drsZones.
+    Step 2 of lazy loading: chunked replay frames.
+
+    202 → still preparing (retry after ``retryAfterMs``)
+    200 → a chunk of frames; chunk 0 also carries track, drivers and notes
+    503 → too many replays are being prepared right now
     """
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
-    session_type = request.args.get("session", "R")
-    chunk_index = request.args.get("chunk", 0, type=int)
-    sample_rate = request.args.get("sample_rate", 5, type=int)
-    chunk_size = request.args.get("chunk_size", DEFAULT_REPLAY_CHUNK_SIZE, type=int)
-    refresh = request.args.get("refresh", "false").lower() == "true"
+    year = parse_year(request.args, default=DEFAULT_YEAR)
+    round_num = parse_round(request.args)
+    session_type = parse_session_type(request.args)
+    sample_rate = parse_choice(request.args, "sample_rate", DEFAULT_SAMPLE_RATE, REPLAY_SAMPLE_RATES, cast=int)
+    chunk_size = parse_int(request.args, "chunk_size", DEFAULT_REPLAY_CHUNK_SIZE,
+                           MIN_REPLAY_CHUNK_SIZE, MAX_REPLAY_CHUNK_SIZE)
+    chunk_index = parse_int(request.args, "chunk", 0, 0, 10_000)
 
-    chunk_index = max(0, chunk_index)
-    sample_rate = max(1, sample_rate or 1)
-    chunk_size = min(MAX_REPLAY_CHUNK_SIZE, max(MIN_REPLAY_CHUNK_SIZE, chunk_size or DEFAULT_REPLAY_CHUNK_SIZE))
+    data = _load_replay_cache(year, round_num, session_type, sample_rate)
+    job_key = _replay_key(year, round_num, session_type, sample_rate)
 
-    cache_path = _get_cache_path(year, round_num, session_type, sample_rate=sample_rate)
-    response_data = _load_replay_cache(year, round_num, session_type, sample_rate, refresh=refresh)
-    job_key = _telemetry_job_key(year, round_num, session_type, sample_rate)
-
-    if response_data is None:
-        job = _get_telemetry_job(job_key)
-        if job and job.get("status") == "failed":
-            return jsonify({
-                "status": "failed",
-                "error": job.get("error") or "Telemetry preparation failed.",
-                "message": "We could not prepare detailed telemetry for this race. Try again or pick another session.",
-                "trace": job.get("trace"),
-            }), 500
-
-        job = _start_telemetry_job(job_key, year, round_num, session_type, sample_rate, cache_path)
+    if data is None:
+        job = _get_job(job_key)
+        if job and job.get("status") == "failed" and request.args.get("retry", "false").lower() != "true":
+            return jsonify({"status": "failed", "error": job.get("error")}), 502
+        job, accepted = _start_telemetry_job(job_key, year, round_num, session_type, sample_rate)
+        if not accepted:
+            resp = jsonify({"status": "busy",
+                            "error": "Another race replay is being prepared. Please try again in a minute."})
+            resp.headers["Retry-After"] = "30"
+            return resp, 503
         return jsonify({
             "status": job.get("status", "queued"),
-            "jobKey": job_key,
-            "message": "Fetching detailed telemetry...",
-            "retryAfterMs": 2500,
+            "message": "Preparing telemetry. The first load of a race can take a few minutes.",
+            "retryAfterMs": 3000,
         }), 202
 
-    total_frames = len(response_data["frames"])
-    total_chunks = (total_frames + chunk_size - 1) // chunk_size
+    frames = data["frames"]
+    total_frames = len(frames)
+    total_chunks = max(1, (total_frames + chunk_size - 1) // chunk_size)
+    if chunk_index >= total_chunks:
+        return jsonify({"error": f"Chunk {chunk_index} does not exist (total {total_chunks})."}), 404
 
     start_idx = chunk_index * chunk_size
     end_idx = min(start_idx + chunk_size, total_frames)
-    chunk_frames = response_data["frames"][start_idx:end_idx]
-
     payload = {
         "status": "ready",
         "chunkIndex": chunk_index,
@@ -798,251 +898,16 @@ def replay_telemetry():
         "totalFrames": total_frames,
         "startFrame": start_idx,
         "endFrame": end_idx,
-        "frames": chunk_frames,
-        "dt": response_data["dt"],
-        "sampleRate": response_data.get("sampleRate", sample_rate),
+        "frames": frames[start_idx:end_idx],
+        "dt": data["dt"],
+        "sampleRate": data.get("sampleRate", sample_rate),
         "hasMore": chunk_index + 1 < total_chunks,
     }
-
     if chunk_index == 0:
-        payload["track"] = response_data["track"]
-        payload["drsZones"] = response_data["drsZones"]
-        payload["drivers"] = response_data["drivers"]
-        payload["raceControlMessages"] = response_data["raceControlMessages"]
-        payload["sessionInfo"] = response_data["sessionInfo"]
-        payload["totalLaps"] = response_data["totalLaps"]
-
+        for key in ("track", "drsZones", "drivers", "raceControlMessages", "sessionInfo",
+                    "totalLaps", "eventName", "dataNotes"):
+            payload[key] = data.get(key)
+        payload["provenance"] = provenance(
+            DataStatus.ESTIMATED, data.get("dataSource", "FastF1") + " telemetry",
+            notes=["Positions between telemetry samples are interpolated; running order is calculated."])
     return jsonify(payload)
-
-@replay_bp.route("/load")
-def load_replay():
-
-    year = request.args.get("year", DEFAULT_YEAR, type=int)
-    round_num = request.args.get("round", 1, type=int)
-    session_type = request.args.get("session", "R")
-    refresh = request.args.get("refresh", "false").lower() == "true"
-
-    cache_path = _get_cache_path(year, round_num, session_type)
-
-    if os.path.exists(cache_path) and not refresh:
-        try:
-            with open(cache_path, "rb") as f:
-                return jsonify(pickle.load(f))
-        except Exception:
-            pass
-
-    try:
-        session = fastf1_service.get_session_full(year, round_num, session_type)
-
-        driver_info = {}
-        for _, row in session.results.iterrows():
-            abbr = row.get("Abbreviation", "")
-            team = row.get("TeamName", "Unknown")
-            if abbr:
-                status = row.get("Status", "Finished")
-                finished = status in ["Finished"] or "Lap" in str(status)
-                driver_info[abbr] = {
-                    "abbreviation": abbr,
-                    "firstName": row.get("FirstName", ""),
-                    "lastName": row.get("LastName", ""),
-                    "team": team,
-                    "teamColor": TEAM_COLORS.get(team, "#FFFFFF"),
-                    "position": int(row["Position"]) if pd.notna(row.get("Position")) else 99,
-                    "isRetired": not finished,
-                }
-
-        track_coords = []
-        track_geometry = {}
-        drs_zones = []
-        fastest = session.laps.pick_fastest()
-        if fastest is not None:
-            pos = fastest.get_pos_data()
-            if pos is not None and not pos.empty:
-                step = max(1, len(pos) // 300)
-                for i in range(0, len(pos), step):
-                    track_coords.append([round(float(pos["X"].iloc[i]), 1), round(float(pos["Y"].iloc[i]), 1)])
-                if track_coords: track_coords.append(track_coords[0])
-            
-            # Extract DRS Zones
-            tel = fastest.get_telemetry()
-            if tel is not None and not tel.empty and "DRS" in tel.columns:
-                in_drs = False
-                start_idx = 0
-                for i in range(len(tel)):
-                    drs_val = tel["DRS"].iloc[i]
-                    if drs_val >= 10 and not in_drs:
-                        in_drs = True
-                        start_idx = i
-                    elif drs_val < 10 and in_drs:
-                        in_drs = False
-                        end_idx = i
-                        # Downsample for frontend
-                        drs_coords = []
-                        for j in range(start_idx, end_idx, max(1, (end_idx - start_idx) // 20)):
-                            drs_coords.append([round(float(tel["X"].iloc[j]), 1), round(float(tel["Y"].iloc[j]), 1)])
-                        if drs_coords:
-                            drs_zones.append(drs_coords)
-                if in_drs:
-                    drs_coords = []
-                    for j in range(start_idx, len(tel), max(1, (len(tel) - start_idx) // 20)):
-                        drs_coords.append([round(float(tel["X"].iloc[j]), 1), round(float(tel["Y"].iloc[j]), 1)])
-                    if drs_coords:
-                        drs_zones.append(drs_coords)
-
-        driver_args = [(d_no, session, session.get_driver(d_no)["Abbreviation"]) for d_no in session.drivers]
-        driver_data = {}
-        driver_laps_info = {}
-        t_global_min, t_global_max = None, None
-
-        with ThreadPoolExecutor(max_workers=min(len(driver_args), 20)) as executor:
-            for result in executor.map(_process_single_driver, driver_args):
-                if result:
-                    driver_data[result["code"]] = result["data"]
-                    driver_laps_info[result["code"]] = result["laps_info"]
-                    if t_global_min is None or result["t_min"] < t_global_min: t_global_min = result["t_min"]
-                    if t_global_max is None or result["t_max"] > t_global_max: t_global_max = result["t_max"]
-
-        if not driver_data:
-            return jsonify({"error": "No valid telemetry data found for any driver"}), 404
-
-        timeline = np.arange(t_global_min, t_global_max, DT) - t_global_min
-        resampled_data = {code: {} for code in driver_data.keys()}
-
-        for code, dd in driver_data.items():
-            t_shifted = dd["t"] - t_global_min
-            resampled_data[code] = {
-                "x": np.interp(timeline, t_shifted, dd["x"]),
-                "y": np.interp(timeline, t_shifted, dd["y"]),
-                "dist": np.interp(timeline, t_shifted, dd["dist"]),
-                "lap": np.interp(timeline, t_shifted, dd["lap"]),
-                "speed": np.interp(timeline, t_shifted, dd["speed"]),
-                "gear": np.interp(timeline, t_shifted, dd["gear"]),
-                "drs": np.interp(timeline, t_shifted, dd["drs"]),
-                "throttle": np.interp(timeline, t_shifted, dd["throttle"]),
-                "brake": np.interp(timeline, t_shifted, dd["brake"]),
-            }
-
-        formatted_statuses = []
-        if hasattr(session, "track_status") and not session.track_status.empty:
-            for _, ts in session.track_status.iterrows():
-                sts = timedelta.total_seconds(ts["Time"]) - t_global_min
-                if formatted_statuses:
-                    formatted_statuses[-1]["end_time"] = sts
-                formatted_statuses.append({"status": ts["Status"], "start_time": sts, "end_time": None})
-
-        # Process Race Control Messages
-        race_control_messages = []
-        if hasattr(session, "race_control_messages") and not session.race_control_messages.empty:
-            for _, msg in session.race_control_messages.iterrows():
-                time_val = msg["Time"]
-                if hasattr(time_val, "total_seconds"):
-                    msg_time = time_val.total_seconds() - t_global_min
-                else:
-                    msg_time = (time_val - session.t0_date).total_seconds() - t_global_min
-                
-                # Keep pre-race messages but clamp them to 0.0 so they appear immediately
-                if msg_time < 0.0:
-                    msg_time = 0.0
-                
-                race_control_messages.append({
-                        "time": round(msg_time, 3),
-                        "category": str(msg.get("Category", "")),
-                        "message": str(msg.get("Message", "")),
-                        "flag": str(msg.get("Flag", "")),
-                        "scope": str(msg.get("Scope", "")),
-                        "sector": str(msg.get("Sector", "")),
-                        "racingNumber": str(msg.get("RacingNumber", ""))
-                    })
-
-        # Process Weather
-        weather_frames = []
-        if hasattr(session, "weather_data") and not session.weather_data.empty:
-            w_df = session.weather_data
-            w_time = w_df["Time"].dt.total_seconds().to_numpy() - t_global_min
-            valid_w = w_time > 0
-            w_time = w_time[valid_w]
-            if len(w_time) > 0:
-                for i, t in enumerate(timeline):
-                    idx = np.searchsorted(w_time, t)
-                    idx = min(idx, len(w_time) - 1)
-                    weather_frames.append({
-                        "air_temp": round(float(w_df["AirTemp"].iloc[idx]), 1),
-                        "track_temp": round(float(w_df["TrackTemp"].iloc[idx]), 1),
-                        "humidity": round(float(w_df["Humidity"].iloc[idx]), 1),
-                        "wind_speed": round(float(w_df["WindSpeed"].iloc[idx]), 1),
-                        "wind_direction": round(float(w_df["WindDirection"].iloc[idx]), 1),
-                        "rainfall": bool(w_df["Rainfall"].iloc[idx])
-                    })
-
-        frames = []
-        retired = set()
-        for i, t in enumerate(timeline):
-            frame = {"t": t, "lap": 1, "drivers": {}}
-            leader_dist = -1
-
-            for code, d in resampled_data.items():
-                if code in retired:
-                    continue
-
-                x, y, dist, lap = float(d["x"][i]), float(d["y"][i]), float(d["dist"][i]), int(round(d["lap"][i]))
-                if lap > frame["lap"]: frame["lap"] = lap
-                if dist > leader_dist: leader_dist = dist
-
-                if i > 200:
-                    dist_past = float(d["dist"][i - 20])
-                    if dist - dist_past < 1.0 and driver_info[code]["isRetired"]:
-                        retired.add(code)
-                        continue
-                
-                lap_info = driver_laps_info.get(code, {}).get(lap, {"compound": "UNKNOWN", "life": 0, "health": 100.0})
-
-                frame["drivers"][code] = {
-                    "x": round(x, 1), "y": round(y, 1), "dist": round(dist, 1), "lap": lap,
-                    "speed": int(d["speed"][i]), "gear": int(d["gear"][i]), "drs": int(d["drs"][i]),
-                    "throttle": round(float(d["throttle"][i]), 1), "brake": round(float(d["brake"][i]), 1),
-                    "compound": lap_info["compound"], "tyreLife": lap_info["life"], "tyreHealth": lap_info.get("health", 100.0)
-                }
-            frames.append(frame)
-
-        sc_frames = _compute_safety_car_positions(frames, formatted_statuses, session)
-        for i, frame in enumerate(frames):
-            frame["safety_car"] = sc_frames[i] if sc_frames is not None and i < len(sc_frames) else None
-            frame["weather"] = weather_frames[i] if weather_frames and i < len(weather_frames) else None
-
-        circuit_info = session.get_circuit_info()
-        circuit_length = float(session.event.get('circuit_length', 5000)) if session.event is not None else 5000
-        rotation_deg = float(circuit_info.rotation) if circuit_info else 0.0
-
-        response_data = {
-            "year": year, "round": round_num, "eventName": session.event["EventName"],
-            "track": track_coords, "totalLaps": int(all(frames) and frames[-1]["lap"] or 1),
-            "drivers": driver_info, "frames": frames, "dt": DT,
-            "drsZones": drs_zones,
-            "raceControlMessages": race_control_messages,
-            "sessionInfo": {
-                "eventName": session.event["EventName"],
-                "circuitName": session.event.get("EventName", ""),
-                "country": session.event.get("Country", ""),
-                "year": year,
-                "date": str(session.event.get("EventDate", "")),
-                "totalLaps": int(all(frames) and frames[-1]["lap"] or 1),
-                "circuitLength": circuit_length,
-                "rotation": rotation_deg
-            }
-        }
-
-        try:
-            with open(cache_path, "wb") as f:
-                pickle.dump(response_data, f)
-        except Exception:
-            pass
-
-        return jsonify(response_data)
-
-    except Exception as exc:
-        return jsonify({"error": str(exc), "trace": traceback.format_exc()}), 500
-
-@replay_bp.route("/driver-telemetry")
-def driver_telemetry():
-
-    return jsonify({"error": "Telemetry is now included in main replay stream"}), 404

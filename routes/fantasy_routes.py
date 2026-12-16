@@ -1,121 +1,129 @@
+"""
+Fantasy mini-game — an independent simulation, not the official F1 Fantasy.
+
+Rules (also returned by the API and shown in the UI):
+* Pick exactly five different drivers from the latest grid in the data.
+* One simulated Grand Prix is scored with the trained podium model. Each
+  driver starts from their average grid slot over their last five races
+  (an explicit assumption — the old version put every driver on pole).
+* Drivers are ranked by predicted podium probability and score Grand Prix
+  points for that simulated finishing order (25-18-15-12-10-8-6-4-2-1).
+* Your rating compares your total with the best possible five-driver team.
+
+There is no budget or constructor pick. The simulation is deterministic for
+a given model and dataset, so the same team always scores the same.
+"""
+
+import logging
+from datetime import datetime, timedelta, timezone
+
+import pandas as pd
 from flask import Blueprint, jsonify, request
+
+from extensions import expensive_limit, limiter
+from ml import predict as ml_predict
+from ml.registry import ModelUnavailable, load_model
+from services.provenance import DataStatus, provenance, unavailable_body
+from services.validation import ValidationError
+
+log = logging.getLogger(__name__)
 
 fantasy_bp = Blueprint("fantasy", __name__, url_prefix="/api/fantasy")
 
 POINTS_SYSTEM = {1: 25, 2: 18, 3: 15, 4: 12, 5: 10, 6: 8, 7: 6, 8: 4, 9: 2, 10: 1}
+TEAM_SIZE = 5
+DISCLAIMER = ("Independent simulation for fun. Not affiliated with the official F1 Fantasy game, "
+              "and scores are model estimates, not real results.")
+RULES = [
+    f"Pick exactly {TEAM_SIZE} different drivers from the latest grid in our data.",
+    "One simulated Grand Prix is scored by the podium model; each driver starts from their "
+    "average grid slot over their last five races.",
+    "Drivers are ordered by predicted podium chance and score Grand Prix points (25-18-15-12-10-8-6-4-2-1).",
+    "Your rating compares your total with the best possible five-driver team.",
+    "No budget or constructor picks in this version.",
+]
 
 
-@fantasy_bp.route("/simulate", methods=["POST"])
-def simulate():
-    data = request.json or {}
-    selected_drivers = data.get("drivers", [])
+def _latest_grid(history):
+    """Drivers (and teams) from the most recent race in the data, with assumed grid slots."""
+    hist = history.copy()
+    hist["date"] = pd.to_datetime(hist["date"], utc=True, errors="coerce")
+    hist = hist.dropna(subset=["date"]).sort_values("date")
+    last_race = hist[hist["date"] == hist["date"].max()]
+    entries = []
+    for _, row in last_race.iterrows():
+        recent = hist[hist["driver"] == row["driver"]].tail(5)
+        grid = pd.to_numeric(recent["grid"], errors="coerce")
+        grid = grid[(grid >= 1) & (grid <= 30)]
+        entries.append({"driver": row["driver"], "team": row["team"],
+                        "grid": round(float(grid.mean())) if len(grid) else 20})
+    season = int(last_race["year"].iloc[0])
+    return entries, season, hist["date"].max()
 
-    if len(selected_drivers) != 5:
-        return jsonify({"error": "You must select exactly 5 drivers."}), 400
 
-    try:
-        from routes.ml_routes import prepare_ml_data
-        from sklearn.preprocessing import LabelEncoder
-        import xgboost as xgb
-        from config import BASELINE_RACE_LIMIT, TEST_SIZE, RANDOM_STATE
+def _context():
+    model, meta = load_model()
+    history = ml_predict.load_history()
+    if history is None or history.empty:
+        raise ModelUnavailable("No race history is installed for the model yet.")
+    entries, season, last_date = _latest_grid(history)
+    return model, meta, history, entries, season, last_date
 
-        df = prepare_ml_data(2023, BASELINE_RACE_LIMIT)
-        if df.empty:
-            return jsonify({"error": "No race data available"}), 500
 
-        le_team = LabelEncoder()
-        le_driver = LabelEncoder()
-        le_event = LabelEncoder()
-
-        df["TeamEnc"] = le_team.fit_transform(df["TeamName"])
-        df["DriverEnc"] = le_driver.fit_transform(df["Abbreviation"])
-        df["EventEnc"] = le_event.fit_transform(df["EventName"])
-
-        feature_cols = ["GridPosition", "TeamEnc", "DriverEnc", "EventEnc"]
-        X = df[feature_cols]
-        y = df["Podium"]
-
-        clf = xgb.XGBClassifier(
-            n_estimators=100, max_depth=5, learning_rate=0.1,
-            random_state=RANDOM_STATE, use_label_encoder=False, eval_metric='logloss'
-        )
-        clf.fit(X, y)
-
-        last_event = df["EventName"].iloc[-1]
-        event_enc = le_event.transform([last_event])[0]
-
-        all_predictions = []
-        for drv in df["Abbreviation"].unique():
-            try:
-                drv_enc = le_driver.transform([drv])[0]
-                team = df.loc[df["Abbreviation"] == drv, "TeamName"].iloc[0]
-                team_enc = le_team.transform([team])[0]
-
-                row = [1.0, team_enc, drv_enc, event_enc]
-                proba = clf.predict_proba([row])[0]
-                podium_prob = float(proba[1]) if len(proba) > 1 else 0
-
-                all_predictions.append({
-                    "driver": drv,
-                    "team": team,
-                    "podiumProb": podium_prob
-                })
-            except (ValueError, IndexError):
-                continue
-
-        all_predictions.sort(key=lambda p: p["podiumProb"], reverse=True)
-
-        for i, pred in enumerate(all_predictions):
-            pred["predictedPosition"] = i + 1
-            pred["points"] = POINTS_SYSTEM.get(i + 1, 0)
-
-        user_team = [p for p in all_predictions if p["driver"] in selected_drivers]
-        user_score = sum(p["points"] for p in user_team)
-
-        best_five = sorted(all_predictions, key=lambda p: p["points"], reverse=True)[:5]
-        best_score = sum(p["points"] for p in best_five)
-
-        pct = (user_score / best_score * 100) if best_score > 0 else 0
-        if pct >= 80:
-            rating = "S-Tier \ud83c\udfc6"
-        elif pct >= 60:
-            rating = "A-Tier \u2b50"
-        elif pct >= 40:
-            rating = "B-Tier \ud83d\udc4d"
-        elif pct >= 20:
-            rating = "C-Tier \ud83d\ude10"
-        else:
-            rating = "D-Tier \ud83d\ude2c"
-
-        return jsonify({
-            "userScore": user_score,
-            "bestScore": best_score,
-            "rating": rating,
-            "userTeam": user_team,
-            "fullGrid": all_predictions[:10],
-        })
-
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+def _unavailable(exc):
+    body = unavailable_body(str(exc), "F1 Data Lab model registry")
+    return jsonify(body), 503
 
 
 @fantasy_bp.route("/drivers")
 def list_drivers():
     try:
-        from routes.ml_routes import prepare_ml_data
-        from config import BASELINE_RACE_LIMIT
+        _, meta, _, entries, season, _ = _context()
+    except ModelUnavailable as exc:
+        return _unavailable(exc)
+    drivers = sorted(({"driver": e["driver"], "team": e["team"], "assumedGrid": e["grid"]} for e in entries),
+                     key=lambda d: d["driver"])
+    return jsonify({"season": season, "drivers": drivers, "teamSize": TEAM_SIZE, "rules": RULES,
+                    "disclaimer": DISCLAIMER, "modelVersion": meta["modelVersion"]})
 
-        df = prepare_ml_data(2023, BASELINE_RACE_LIMIT)
-        if df.empty:
-            return jsonify({"error": "No data"}), 500
 
-        drivers = []
-        for drv in df["Abbreviation"].unique():
-            team = df.loc[df["Abbreviation"] == drv, "TeamName"].iloc[0]
-            drivers.append({"driver": drv, "team": team})
+@fantasy_bp.route("/simulate", methods=["POST"])
+@limiter.limit(expensive_limit)
+def simulate():
+    data = request.get_json(silent=True) or {}
+    try:
+        model, meta, history, entries, season, last_date = _context()
+    except ModelUnavailable as exc:
+        return _unavailable(exc)
 
-        drivers.sort(key=lambda d: d["driver"])
-        return jsonify({"drivers": drivers})
+    pool = {e["driver"] for e in entries}
+    picks = data.get("drivers")
+    if not isinstance(picks, list):
+        raise ValidationError("'drivers' must be a list of driver codes.", "drivers")
+    picks = [str(p).strip().upper() for p in picks]
+    if len(picks) != TEAM_SIZE or len(set(picks)) != TEAM_SIZE:
+        raise ValidationError(f"Select exactly {TEAM_SIZE} different drivers.", "drivers")
+    unknown = [p for p in picks if p not in pool]
+    if unknown:
+        raise ValidationError(f"Not on the latest grid: {', '.join(unknown)}.", "drivers")
 
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    sim_date = (last_date + timedelta(days=7)).to_pydatetime() if last_date is not None else datetime.now(timezone.utc)
+    scored = ml_predict.score_entries(history, entries, season + 1, 99, "Simulated Grand Prix", sim_date, model)
+    grid = []
+    for i, row in scored.iterrows():
+        grid.append({"driver": row["driver"], "team": row["team"], "predictedPosition": i + 1,
+                     "points": POINTS_SYSTEM.get(i + 1, 0), "assumedGrid": int(row["grid"]),
+                     "podiumProb": round(float(row["probability"]), 4)})
+    user_team = [g for g in grid if g["driver"] in picks]
+    user_score = sum(g["points"] for g in user_team)
+    best_score = sum(g["points"] for g in grid[:TEAM_SIZE])
+    pct = (user_score / best_score * 100) if best_score else 0
+    rating = ("S-Tier" if pct >= 80 else "A-Tier" if pct >= 60 else "B-Tier" if pct >= 40
+              else "C-Tier" if pct >= 20 else "D-Tier")
+    return jsonify({
+        "season": season, "userScore": user_score, "bestScore": best_score, "rating": rating,
+        "userTeam": user_team, "fullGrid": grid[:10], "isSimulation": True,
+        "disclaimer": DISCLAIMER, "rules": RULES, "modelVersion": meta["modelVersion"],
+        "provenance": provenance(DataStatus.SIMULATED, f"Fantasy simulation (model {meta['modelVersion']})",
+                                 notes=["Grid slots are each driver's recent average — an assumption."]),
+    })

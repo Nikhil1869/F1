@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/f1db/f1db/releases/latest/download/f1db-csv.zip",
+  "sha256": "f859964cb068a204944d6643096a8f6317c8c58b79c6a1df843d0891dc19d4ff",
+  "downloadedAt": "2026-12-02T15:17:00+00:00",
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "attribution": "Reference data: F1DB (https://github.com/f1db/f1db), licensed CC BY 4.0. Used only to verify this app's calculations; not served to users."
+}

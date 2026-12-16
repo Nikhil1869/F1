@@ -1,0 +1,1816 @@
+year,round,session,code,team,classified,points
+2024,1,R,VER,Red Bull,1,26.0
+2024,1,R,PER,Red Bull,2,18.0
+2024,1,R,SAI,Ferrari,3,15.0
+2024,1,R,LEC,Ferrari,4,12.0
+2024,1,R,RUS,Mercedes,5,10.0
+2024,1,R,NOR,McLaren,6,8.0
+2024,1,R,HAM,Mercedes,7,6.0
+2024,1,R,PIA,McLaren,8,4.0
+2024,1,R,ALO,Aston Martin,9,2.0
+2024,1,R,STR,Aston Martin,10,1.0
+2024,1,R,ZHO,Kick Sauber,11,0.0
+2024,1,R,MAG,Haas,12,0.0
+2024,1,R,RIC,RB,13,0.0
+2024,1,R,TSU,RB,14,0.0
+2024,1,R,ALB,Williams,15,0.0
+2024,1,R,HUL,Haas,16,0.0
+2024,1,R,OCO,Alpine,17,0.0
+2024,1,R,GAS,Alpine,18,0.0
+2024,1,R,BOT,Kick Sauber,19,0.0
+2024,1,R,SAR,Williams,20,0.0
+2024,2,R,VER,Red Bull,1,25.0
+2024,2,R,PER,Red Bull,2,18.0
+2024,2,R,LEC,Ferrari,3,16.0
+2024,2,R,PIA,McLaren,4,12.0
+2024,2,R,ALO,Aston Martin,5,10.0
+2024,2,R,RUS,Mercedes,6,8.0
+2024,2,R,BEA,Ferrari,7,6.0
+2024,2,R,NOR,McLaren,8,4.0
+2024,2,R,HAM,Mercedes,9,2.0
+2024,2,R,HUL,Haas,10,1.0
+2024,2,R,ALB,Williams,11,0.0
+2024,2,R,MAG,Haas,12,0.0
+2024,2,R,OCO,Alpine,13,0.0
+2024,2,R,SAR,Williams,14,0.0
+2024,2,R,TSU,RB,15,0.0
+2024,2,R,RIC,RB,16,0.0
+2024,2,R,BOT,Kick Sauber,17,0.0
+2024,2,R,ZHO,Kick Sauber,18,0.0
+2024,2,R,STR,Aston Martin,R,0.0
+2024,2,R,GAS,Alpine,R,0.0
+2024,3,R,SAI,Ferrari,1,25.0
+2024,3,R,LEC,Ferrari,2,19.0
+2024,3,R,NOR,McLaren,3,15.0
+2024,3,R,PIA,McLaren,4,12.0
+2024,3,R,PER,Red Bull,5,10.0
+2024,3,R,STR,Aston Martin,6,8.0
+2024,3,R,TSU,RB,7,6.0
+2024,3,R,ALO,Aston Martin,8,4.0
+2024,3,R,HUL,Haas,9,2.0
+2024,3,R,MAG,Haas,10,1.0
+2024,3,R,ALB,Williams,11,0.0
+2024,3,R,RIC,RB,12,0.0
+2024,3,R,GAS,Alpine,13,0.0
+2024,3,R,BOT,Kick Sauber,14,0.0
+2024,3,R,ZHO,Kick Sauber,15,0.0
+2024,3,R,OCO,Alpine,16,0.0
+2024,3,R,RUS,Mercedes,17,0.0
+2024,3,R,HAM,Mercedes,R,0.0
+2024,3,R,VER,Red Bull,R,0.0
+2024,4,R,VER,Red Bull,1,26.0
+2024,4,R,PER,Red Bull,2,18.0
+2024,4,R,SAI,Ferrari,3,15.0
+2024,4,R,LEC,Ferrari,4,12.0
+2024,4,R,NOR,McLaren,5,10.0
+2024,4,R,ALO,Aston Martin,6,8.0
+2024,4,R,RUS,Mercedes,7,6.0
+2024,4,R,PIA,McLaren,8,4.0
+2024,4,R,HAM,Mercedes,9,2.0
+2024,4,R,TSU,RB,10,1.0
+2024,4,R,HUL,Haas,11,0.0
+2024,4,R,STR,Aston Martin,12,0.0
+2024,4,R,MAG,Haas,13,0.0
+2024,4,R,BOT,Kick Sauber,14,0.0
+2024,4,R,OCO,Alpine,15,0.0
+2024,4,R,GAS,Alpine,16,0.0
+2024,4,R,SAR,Williams,17,0.0
+2024,4,R,ZHO,Kick Sauber,R,0.0
+2024,4,R,RIC,RB,R,0.0
+2024,4,R,ALB,Williams,R,0.0
+2024,5,R,VER,Red Bull,1,25.0
+2024,5,R,NOR,McLaren,2,18.0
+2024,5,R,PER,Red Bull,3,15.0
+2024,5,R,LEC,Ferrari,4,12.0
+2024,5,R,SAI,Ferrari,5,10.0
+2024,5,R,RUS,Mercedes,6,8.0
+2024,5,R,ALO,Aston Martin,7,7.0
+2024,5,R,PIA,McLaren,8,4.0
+2024,5,R,HAM,Mercedes,9,2.0
+2024,5,R,HUL,Haas,10,1.0
+2024,5,R,OCO,Alpine,11,0.0
+2024,5,R,ALB,Williams,12,0.0
+2024,5,R,GAS,Alpine,13,0.0
+2024,5,R,ZHO,Kick Sauber,14,0.0
+2024,5,R,STR,Aston Martin,15,0.0
+2024,5,R,MAG,Haas,16,0.0
+2024,5,R,SAR,Williams,17,0.0
+2024,5,R,RIC,RB,R,0.0
+2024,5,R,TSU,RB,R,0.0
+2024,5,R,BOT,Kick Sauber,R,0.0
+2024,5,S,VER,Red Bull,1,8.0
+2024,5,S,HAM,Mercedes,2,7.0
+2024,5,S,PER,Red Bull,3,6.0
+2024,5,S,LEC,Ferrari,4,5.0
+2024,5,S,SAI,Ferrari,5,4.0
+2024,5,S,NOR,McLaren,6,3.0
+2024,5,S,PIA,McLaren,7,2.0
+2024,5,S,RUS,Mercedes,8,1.0
+2024,5,S,ZHO,Kick Sauber,9,0.0
+2024,5,S,MAG,Haas,10,0.0
+2024,5,S,RIC,RB,11,0.0
+2024,5,S,BOT,Kick Sauber,12,0.0
+2024,5,S,OCO,Alpine,13,0.0
+2024,5,S,STR,Aston Martin,14,0.0
+2024,5,S,GAS,Alpine,15,0.0
+2024,5,S,TSU,RB,16,0.0
+2024,5,S,ALB,Williams,17,0.0
+2024,5,S,SAR,Williams,18,0.0
+2024,5,S,HUL,Haas,19,0.0
+2024,5,S,ALO,Aston Martin,20,0.0
+2024,6,R,NOR,McLaren,1,25.0
+2024,6,R,VER,Red Bull,2,18.0
+2024,6,R,LEC,Ferrari,3,15.0
+2024,6,R,PER,Red Bull,4,12.0
+2024,6,R,SAI,Ferrari,5,10.0
+2024,6,R,HAM,Mercedes,6,8.0
+2024,6,R,TSU,RB,7,6.0
+2024,6,R,RUS,Mercedes,8,4.0
+2024,6,R,ALO,Aston Martin,9,2.0
+2024,6,R,OCO,Alpine,10,1.0
+2024,6,R,HUL,Haas,11,0.0
+2024,6,R,GAS,Alpine,12,0.0
+2024,6,R,PIA,McLaren,13,0.0
+2024,6,R,ZHO,Kick Sauber,14,0.0
+2024,6,R,RIC,RB,15,0.0
+2024,6,R,BOT,Kick Sauber,16,0.0
+2024,6,R,STR,Aston Martin,17,0.0
+2024,6,R,ALB,Williams,18,0.0
+2024,6,R,MAG,Haas,19,0.0
+2024,6,R,SAR,Williams,R,0.0
+2024,6,S,VER,Red Bull,1,8.0
+2024,6,S,LEC,Ferrari,2,7.0
+2024,6,S,PER,Red Bull,3,6.0
+2024,6,S,RIC,RB,4,5.0
+2024,6,S,SAI,Ferrari,5,4.0
+2024,6,S,PIA,McLaren,6,3.0
+2024,6,S,HUL,Haas,7,2.0
+2024,6,S,TSU,RB,8,1.0
+2024,6,S,GAS,Alpine,9,0.0
+2024,6,S,SAR,Williams,10,0.0
+2024,6,S,ZHO,Kick Sauber,11,0.0
+2024,6,S,RUS,Mercedes,12,0.0
+2024,6,S,ALB,Williams,13,0.0
+2024,6,S,BOT,Kick Sauber,14,0.0
+2024,6,S,OCO,Alpine,15,0.0
+2024,6,S,HAM,Mercedes,16,0.0
+2024,6,S,ALO,Aston Martin,17,0.0
+2024,6,S,MAG,Haas,18,0.0
+2024,6,S,STR,Aston Martin,R,0.0
+2024,6,S,NOR,McLaren,R,0.0
+2024,7,R,VER,Red Bull,1,25.0
+2024,7,R,NOR,McLaren,2,18.0
+2024,7,R,LEC,Ferrari,3,15.0
+2024,7,R,PIA,McLaren,4,12.0
+2024,7,R,SAI,Ferrari,5,10.0
+2024,7,R,HAM,Mercedes,6,8.0
+2024,7,R,RUS,Mercedes,7,7.0
+2024,7,R,PER,Red Bull,8,4.0
+2024,7,R,STR,Aston Martin,9,2.0
+2024,7,R,TSU,RB,10,1.0
+2024,7,R,HUL,Haas,11,0.0
+2024,7,R,MAG,Haas,12,0.0
+2024,7,R,RIC,RB,13,0.0
+2024,7,R,OCO,Alpine,14,0.0
+2024,7,R,ZHO,Kick Sauber,15,0.0
+2024,7,R,GAS,Alpine,16,0.0
+2024,7,R,SAR,Williams,17,0.0
+2024,7,R,BOT,Kick Sauber,18,0.0
+2024,7,R,ALO,Aston Martin,19,0.0
+2024,7,R,ALB,Williams,R,0.0
+2024,8,R,LEC,Ferrari,1,25.0
+2024,8,R,PIA,McLaren,2,18.0
+2024,8,R,SAI,Ferrari,3,15.0
+2024,8,R,NOR,McLaren,4,12.0
+2024,8,R,RUS,Mercedes,5,10.0
+2024,8,R,VER,Red Bull,6,8.0
+2024,8,R,HAM,Mercedes,7,7.0
+2024,8,R,TSU,RB,8,4.0
+2024,8,R,ALB,Williams,9,2.0
+2024,8,R,GAS,Alpine,10,1.0
+2024,8,R,ALO,Aston Martin,11,0.0
+2024,8,R,RIC,RB,12,0.0
+2024,8,R,BOT,Kick Sauber,13,0.0
+2024,8,R,STR,Aston Martin,14,0.0
+2024,8,R,SAR,Williams,15,0.0
+2024,8,R,ZHO,Kick Sauber,16,0.0
+2024,8,R,OCO,Alpine,R,0.0
+2024,8,R,PER,Red Bull,R,0.0
+2024,8,R,HUL,Haas,R,0.0
+2024,8,R,MAG,Haas,R,0.0
+2024,9,R,VER,Red Bull,1,25.0
+2024,9,R,NOR,McLaren,2,18.0
+2024,9,R,RUS,Mercedes,3,15.0
+2024,9,R,HAM,Mercedes,4,13.0
+2024,9,R,PIA,McLaren,5,10.0
+2024,9,R,ALO,Aston Martin,6,8.0
+2024,9,R,STR,Aston Martin,7,6.0
+2024,9,R,RIC,RB,8,4.0
+2024,9,R,GAS,Alpine,9,2.0
+2024,9,R,OCO,Alpine,10,1.0
+2024,9,R,HUL,Haas,11,0.0
+2024,9,R,MAG,Haas,12,0.0
+2024,9,R,BOT,Kick Sauber,13,0.0
+2024,9,R,TSU,RB,14,0.0
+2024,9,R,ZHO,Kick Sauber,15,0.0
+2024,9,R,SAI,Ferrari,R,0.0
+2024,9,R,ALB,Williams,R,0.0
+2024,9,R,PER,Red Bull,R,0.0
+2024,9,R,LEC,Ferrari,R,0.0
+2024,9,R,SAR,Williams,R,0.0
+2024,10,R,VER,Red Bull,1,25.0
+2024,10,R,NOR,McLaren,2,19.0
+2024,10,R,HAM,Mercedes,3,15.0
+2024,10,R,RUS,Mercedes,4,12.0
+2024,10,R,LEC,Ferrari,5,10.0
+2024,10,R,SAI,Ferrari,6,8.0
+2024,10,R,PIA,McLaren,7,6.0
+2024,10,R,PER,Red Bull,8,4.0
+2024,10,R,GAS,Alpine,9,2.0
+2024,10,R,OCO,Alpine,10,1.0
+2024,10,R,HUL,Haas,11,0.0
+2024,10,R,ALO,Aston Martin,12,0.0
+2024,10,R,ZHO,Kick Sauber,13,0.0
+2024,10,R,STR,Aston Martin,14,0.0
+2024,10,R,RIC,RB,15,0.0
+2024,10,R,BOT,Kick Sauber,16,0.0
+2024,10,R,MAG,Haas,17,0.0
+2024,10,R,ALB,Williams,18,0.0
+2024,10,R,TSU,RB,19,0.0
+2024,10,R,SAR,Williams,20,0.0
+2024,11,R,RUS,Mercedes,1,25.0
+2024,11,R,PIA,McLaren,2,18.0
+2024,11,R,SAI,Ferrari,3,15.0
+2024,11,R,HAM,Mercedes,4,12.0
+2024,11,R,VER,Red Bull,5,10.0
+2024,11,R,HUL,Haas,6,8.0
+2024,11,R,PER,Red Bull,7,6.0
+2024,11,R,MAG,Haas,8,4.0
+2024,11,R,RIC,RB,9,2.0
+2024,11,R,GAS,Alpine,10,1.0
+2024,11,R,LEC,Ferrari,11,0.0
+2024,11,R,OCO,Alpine,12,0.0
+2024,11,R,STR,Aston Martin,13,0.0
+2024,11,R,TSU,RB,14,0.0
+2024,11,R,ALB,Williams,15,0.0
+2024,11,R,BOT,Kick Sauber,16,0.0
+2024,11,R,ZHO,Kick Sauber,17,0.0
+2024,11,R,ALO,Aston Martin,18,0.0
+2024,11,R,SAR,Williams,19,0.0
+2024,11,R,NOR,McLaren,20,0.0
+2024,11,S,VER,Red Bull,1,8.0
+2024,11,S,PIA,McLaren,2,7.0
+2024,11,S,NOR,McLaren,3,6.0
+2024,11,S,RUS,Mercedes,4,5.0
+2024,11,S,SAI,Ferrari,5,4.0
+2024,11,S,HAM,Mercedes,6,3.0
+2024,11,S,LEC,Ferrari,7,2.0
+2024,11,S,PER,Red Bull,8,1.0
+2024,11,S,MAG,Haas,9,0.0
+2024,11,S,STR,Aston Martin,10,0.0
+2024,11,S,OCO,Alpine,11,0.0
+2024,11,S,GAS,Alpine,12,0.0
+2024,11,S,TSU,RB,13,0.0
+2024,11,S,RIC,RB,14,0.0
+2024,11,S,ALO,Aston Martin,15,0.0
+2024,11,S,SAR,Williams,16,0.0
+2024,11,S,ALB,Williams,17,0.0
+2024,11,S,BOT,Kick Sauber,18,0.0
+2024,11,S,HUL,Haas,19,0.0
+2024,11,S,ZHO,Kick Sauber,20,0.0
+2024,12,R,HAM,Mercedes,1,25.0
+2024,12,R,VER,Red Bull,2,18.0
+2024,12,R,NOR,McLaren,3,15.0
+2024,12,R,PIA,McLaren,4,12.0
+2024,12,R,SAI,Ferrari,5,11.0
+2024,12,R,HUL,Haas,6,8.0
+2024,12,R,STR,Aston Martin,7,6.0
+2024,12,R,ALO,Aston Martin,8,4.0
+2024,12,R,ALB,Williams,9,2.0
+2024,12,R,TSU,RB,10,1.0
+2024,12,R,SAR,Williams,11,0.0
+2024,12,R,MAG,Haas,12,0.0
+2024,12,R,RIC,RB,13,0.0
+2024,12,R,LEC,Ferrari,14,0.0
+2024,12,R,BOT,Kick Sauber,15,0.0
+2024,12,R,OCO,Alpine,16,0.0
+2024,12,R,PER,Red Bull,17,0.0
+2024,12,R,ZHO,Kick Sauber,18,0.0
+2024,12,R,RUS,Mercedes,R,0.0
+2024,12,R,GAS,Alpine,R,0.0
+2024,13,R,PIA,McLaren,1,25.0
+2024,13,R,NOR,McLaren,2,18.0
+2024,13,R,HAM,Mercedes,3,15.0
+2024,13,R,LEC,Ferrari,4,12.0
+2024,13,R,VER,Red Bull,5,10.0
+2024,13,R,SAI,Ferrari,6,8.0
+2024,13,R,PER,Red Bull,7,6.0
+2024,13,R,RUS,Mercedes,8,5.0
+2024,13,R,TSU,RB,9,2.0
+2024,13,R,STR,Aston Martin,10,1.0
+2024,13,R,ALO,Aston Martin,11,0.0
+2024,13,R,RIC,RB,12,0.0
+2024,13,R,HUL,Haas,13,0.0
+2024,13,R,ALB,Williams,14,0.0
+2024,13,R,MAG,Haas,15,0.0
+2024,13,R,BOT,Kick Sauber,16,0.0
+2024,13,R,SAR,Williams,17,0.0
+2024,13,R,OCO,Alpine,18,0.0
+2024,13,R,ZHO,Kick Sauber,19,0.0
+2024,13,R,GAS,Alpine,R,0.0
+2024,14,R,HAM,Mercedes,1,25.0
+2024,14,R,PIA,McLaren,2,18.0
+2024,14,R,LEC,Ferrari,3,15.0
+2024,14,R,VER,Red Bull,4,12.0
+2024,14,R,NOR,McLaren,5,10.0
+2024,14,R,SAI,Ferrari,6,8.0
+2024,14,R,PER,Red Bull,7,7.0
+2024,14,R,ALO,Aston Martin,8,4.0
+2024,14,R,OCO,Alpine,9,2.0
+2024,14,R,RIC,RB,10,1.0
+2024,14,R,STR,Aston Martin,11,0.0
+2024,14,R,ALB,Williams,12,0.0
+2024,14,R,GAS,Alpine,13,0.0
+2024,14,R,MAG,Haas,14,0.0
+2024,14,R,BOT,Kick Sauber,15,0.0
+2024,14,R,TSU,RB,16,0.0
+2024,14,R,SAR,Williams,17,0.0
+2024,14,R,HUL,Haas,18,0.0
+2024,14,R,ZHO,Kick Sauber,R,0.0
+2024,14,R,RUS,Mercedes,R,0.0
+2024,15,R,NOR,McLaren,1,26.0
+2024,15,R,VER,Red Bull,2,18.0
+2024,15,R,LEC,Ferrari,3,15.0
+2024,15,R,PIA,McLaren,4,12.0
+2024,15,R,SAI,Ferrari,5,10.0
+2024,15,R,PER,Red Bull,6,8.0
+2024,15,R,RUS,Mercedes,7,6.0
+2024,15,R,HAM,Mercedes,8,4.0
+2024,15,R,GAS,Alpine,9,2.0
+2024,15,R,ALO,Aston Martin,10,1.0
+2024,15,R,HUL,Haas,11,0.0
+2024,15,R,RIC,RB,12,0.0
+2024,15,R,STR,Aston Martin,13,0.0
+2024,15,R,ALB,Williams,14,0.0
+2024,15,R,OCO,Alpine,15,0.0
+2024,15,R,SAR,Williams,16,0.0
+2024,15,R,TSU,RB,17,0.0
+2024,15,R,MAG,Haas,18,0.0
+2024,15,R,BOT,Kick Sauber,19,0.0
+2024,15,R,ZHO,Kick Sauber,20,0.0
+2024,16,R,LEC,Ferrari,1,25.0
+2024,16,R,PIA,McLaren,2,18.0
+2024,16,R,NOR,McLaren,3,16.0
+2024,16,R,SAI,Ferrari,4,12.0
+2024,16,R,HAM,Mercedes,5,10.0
+2024,16,R,VER,Red Bull,6,8.0
+2024,16,R,RUS,Mercedes,7,6.0
+2024,16,R,PER,Red Bull,8,4.0
+2024,16,R,ALB,Williams,9,2.0
+2024,16,R,MAG,Haas,10,1.0
+2024,16,R,ALO,Aston Martin,11,0.0
+2024,16,R,COL,Williams,12,0.0
+2024,16,R,RIC,RB,13,0.0
+2024,16,R,OCO,Alpine,14,0.0
+2024,16,R,GAS,Alpine,15,0.0
+2024,16,R,BOT,Kick Sauber,16,0.0
+2024,16,R,HUL,Haas,17,0.0
+2024,16,R,ZHO,Kick Sauber,18,0.0
+2024,16,R,STR,Aston Martin,19,0.0
+2024,16,R,TSU,RB,R,0.0
+2024,17,R,PIA,McLaren,1,25.0
+2024,17,R,LEC,Ferrari,2,18.0
+2024,17,R,RUS,Mercedes,3,15.0
+2024,17,R,NOR,McLaren,4,13.0
+2024,17,R,VER,Red Bull,5,10.0
+2024,17,R,ALO,Aston Martin,6,8.0
+2024,17,R,ALB,Williams,7,6.0
+2024,17,R,COL,Williams,8,4.0
+2024,17,R,HAM,Mercedes,9,2.0
+2024,17,R,BEA,Haas,10,1.0
+2024,17,R,HUL,Haas,11,0.0
+2024,17,R,GAS,Alpine,12,0.0
+2024,17,R,RIC,RB,13,0.0
+2024,17,R,ZHO,Kick Sauber,14,0.0
+2024,17,R,OCO,Alpine,15,0.0
+2024,17,R,BOT,Kick Sauber,16,0.0
+2024,17,R,PER,Red Bull,17,0.0
+2024,17,R,SAI,Ferrari,18,0.0
+2024,17,R,STR,Aston Martin,19,0.0
+2024,17,R,TSU,RB,R,0.0
+2024,18,R,NOR,McLaren,1,25.0
+2024,18,R,VER,Red Bull,2,18.0
+2024,18,R,PIA,McLaren,3,15.0
+2024,18,R,RUS,Mercedes,4,12.0
+2024,18,R,LEC,Ferrari,5,10.0
+2024,18,R,HAM,Mercedes,6,8.0
+2024,18,R,SAI,Ferrari,7,6.0
+2024,18,R,ALO,Aston Martin,8,4.0
+2024,18,R,HUL,Haas,9,2.0
+2024,18,R,PER,Red Bull,10,1.0
+2024,18,R,COL,Williams,11,0.0
+2024,18,R,TSU,RB,12,0.0
+2024,18,R,OCO,Alpine,13,0.0
+2024,18,R,STR,Aston Martin,14,0.0
+2024,18,R,ZHO,Kick Sauber,15,0.0
+2024,18,R,BOT,Kick Sauber,16,0.0
+2024,18,R,GAS,Alpine,17,0.0
+2024,18,R,RIC,RB,18,0.0
+2024,18,R,MAG,Haas,19,0.0
+2024,18,R,ALB,Williams,R,0.0
+2024,19,R,LEC,Ferrari,1,25.0
+2024,19,R,SAI,Ferrari,2,18.0
+2024,19,R,VER,Red Bull,3,15.0
+2024,19,R,NOR,McLaren,4,12.0
+2024,19,R,PIA,McLaren,5,10.0
+2024,19,R,RUS,Mercedes,6,8.0
+2024,19,R,PER,Red Bull,7,6.0
+2024,19,R,HUL,Haas,8,4.0
+2024,19,R,LAW,RB,9,2.0
+2024,19,R,COL,Williams,10,1.0
+2024,19,R,MAG,Haas,11,0.0
+2024,19,R,GAS,Alpine,12,0.0
+2024,19,R,ALO,Aston Martin,13,0.0
+2024,19,R,TSU,RB,14,0.0
+2024,19,R,STR,Aston Martin,15,0.0
+2024,19,R,ALB,Williams,16,0.0
+2024,19,R,BOT,Kick Sauber,17,0.0
+2024,19,R,OCO,Alpine,18,0.0
+2024,19,R,ZHO,Kick Sauber,19,0.0
+2024,19,R,HAM,Mercedes,R,0.0
+2024,19,S,VER,Red Bull,1,8.0
+2024,19,S,SAI,Ferrari,2,7.0
+2024,19,S,NOR,McLaren,3,6.0
+2024,19,S,LEC,Ferrari,4,5.0
+2024,19,S,RUS,Mercedes,5,4.0
+2024,19,S,HAM,Mercedes,6,3.0
+2024,19,S,MAG,Haas,7,2.0
+2024,19,S,HUL,Haas,8,1.0
+2024,19,S,PER,Red Bull,9,0.0
+2024,19,S,PIA,McLaren,10,0.0
+2024,19,S,TSU,RB,11,0.0
+2024,19,S,COL,Williams,12,0.0
+2024,19,S,STR,Aston Martin,13,0.0
+2024,19,S,GAS,Alpine,14,0.0
+2024,19,S,OCO,Alpine,15,0.0
+2024,19,S,LAW,RB,16,0.0
+2024,19,S,ALB,Williams,17,0.0
+2024,19,S,ALO,Aston Martin,18,0.0
+2024,19,S,ZHO,Kick Sauber,19,0.0
+2024,19,S,BOT,Kick Sauber,20,0.0
+2024,20,R,SAI,Ferrari,1,25.0
+2024,20,R,NOR,McLaren,2,18.0
+2024,20,R,LEC,Ferrari,3,16.0
+2024,20,R,HAM,Mercedes,4,12.0
+2024,20,R,RUS,Mercedes,5,10.0
+2024,20,R,VER,Red Bull,6,8.0
+2024,20,R,MAG,Haas,7,6.0
+2024,20,R,PIA,McLaren,8,4.0
+2024,20,R,HUL,Haas,9,2.0
+2024,20,R,GAS,Alpine,10,1.0
+2024,20,R,STR,Aston Martin,11,0.0
+2024,20,R,COL,Williams,12,0.0
+2024,20,R,OCO,Alpine,13,0.0
+2024,20,R,BOT,Kick Sauber,14,0.0
+2024,20,R,ZHO,Kick Sauber,15,0.0
+2024,20,R,LAW,RB,16,0.0
+2024,20,R,PER,Red Bull,17,0.0
+2024,20,R,ALO,Aston Martin,R,0.0
+2024,20,R,ALB,Williams,R,0.0
+2024,20,R,TSU,RB,R,0.0
+2024,21,R,VER,Red Bull,1,26.0
+2024,21,R,OCO,Alpine,2,18.0
+2024,21,R,GAS,Alpine,3,15.0
+2024,21,R,RUS,Mercedes,4,12.0
+2024,21,R,LEC,Ferrari,5,10.0
+2024,21,R,NOR,McLaren,6,8.0
+2024,21,R,TSU,RB,7,6.0
+2024,21,R,PIA,McLaren,8,4.0
+2024,21,R,LAW,RB,9,2.0
+2024,21,R,HAM,Mercedes,10,1.0
+2024,21,R,PER,Red Bull,11,0.0
+2024,21,R,BEA,Haas,12,0.0
+2024,21,R,BOT,Kick Sauber,13,0.0
+2024,21,R,ALO,Aston Martin,14,0.0
+2024,21,R,ZHO,Kick Sauber,15,0.0
+2024,21,R,SAI,Ferrari,R,0.0
+2024,21,R,COL,Williams,R,0.0
+2024,21,R,ALB,Williams,R,0.0
+2024,21,R,STR,Aston Martin,R,0.0
+2024,21,R,HUL,Haas,R,0.0
+2024,21,S,NOR,McLaren,1,8.0
+2024,21,S,PIA,McLaren,2,7.0
+2024,21,S,LEC,Ferrari,3,6.0
+2024,21,S,VER,Red Bull,4,5.0
+2024,21,S,SAI,Ferrari,5,4.0
+2024,21,S,RUS,Mercedes,6,3.0
+2024,21,S,GAS,Alpine,7,2.0
+2024,21,S,PER,Red Bull,8,1.0
+2024,21,S,LAW,RB,9,0.0
+2024,21,S,ALB,Williams,10,0.0
+2024,21,S,HAM,Mercedes,11,0.0
+2024,21,S,COL,Williams,12,0.0
+2024,21,S,OCO,Alpine,13,0.0
+2024,21,S,BEA,Haas,14,0.0
+2024,21,S,TSU,RB,15,0.0
+2024,21,S,BOT,Kick Sauber,16,0.0
+2024,21,S,ZHO,Kick Sauber,17,0.0
+2024,21,S,ALO,Aston Martin,18,0.0
+2024,21,S,STR,Aston Martin,19,0.0
+2024,21,S,HUL,Haas,R,0.0
+2024,22,R,RUS,Mercedes,1,25.0
+2024,22,R,HAM,Mercedes,2,18.0
+2024,22,R,SAI,Ferrari,3,15.0
+2024,22,R,LEC,Ferrari,4,12.0
+2024,22,R,VER,Red Bull,5,10.0
+2024,22,R,NOR,McLaren,6,9.0
+2024,22,R,PIA,McLaren,7,6.0
+2024,22,R,HUL,Haas,8,4.0
+2024,22,R,TSU,RB,9,2.0
+2024,22,R,PER,Red Bull,10,1.0
+2024,22,R,ALO,Aston Martin,11,0.0
+2024,22,R,MAG,Haas,12,0.0
+2024,22,R,ZHO,Kick Sauber,13,0.0
+2024,22,R,COL,Williams,14,0.0
+2024,22,R,STR,Aston Martin,15,0.0
+2024,22,R,LAW,RB,16,0.0
+2024,22,R,OCO,Alpine,17,0.0
+2024,22,R,BOT,Kick Sauber,18,0.0
+2024,22,R,ALB,Williams,R,0.0
+2024,22,R,GAS,Alpine,R,0.0
+2024,23,R,VER,Red Bull,1,25.0
+2024,23,R,LEC,Ferrari,2,18.0
+2024,23,R,PIA,McLaren,3,15.0
+2024,23,R,RUS,Mercedes,4,12.0
+2024,23,R,GAS,Alpine,5,10.0
+2024,23,R,SAI,Ferrari,6,8.0
+2024,23,R,ALO,Aston Martin,7,6.0
+2024,23,R,ZHO,Kick Sauber,8,4.0
+2024,23,R,MAG,Haas,9,2.0
+2024,23,R,NOR,McLaren,10,2.0
+2024,23,R,BOT,Kick Sauber,11,0.0
+2024,23,R,HAM,Mercedes,12,0.0
+2024,23,R,TSU,RB,13,0.0
+2024,23,R,LAW,RB,14,0.0
+2024,23,R,ALB,Williams,15,0.0
+2024,23,R,HUL,Haas,R,0.0
+2024,23,R,PER,Red Bull,R,0.0
+2024,23,R,STR,Aston Martin,R,0.0
+2024,23,R,COL,Williams,R,0.0
+2024,23,R,OCO,Alpine,R,0.0
+2024,23,S,PIA,McLaren,1,8.0
+2024,23,S,NOR,McLaren,2,7.0
+2024,23,S,RUS,Mercedes,3,6.0
+2024,23,S,SAI,Ferrari,4,5.0
+2024,23,S,LEC,Ferrari,5,4.0
+2024,23,S,HAM,Mercedes,6,3.0
+2024,23,S,HUL,Haas,7,2.0
+2024,23,S,VER,Red Bull,8,1.0
+2024,23,S,GAS,Alpine,9,0.0
+2024,23,S,MAG,Haas,10,0.0
+2024,23,S,ALO,Aston Martin,11,0.0
+2024,23,S,BOT,Kick Sauber,12,0.0
+2024,23,S,STR,Aston Martin,13,0.0
+2024,23,S,OCO,Alpine,14,0.0
+2024,23,S,ALB,Williams,15,0.0
+2024,23,S,LAW,RB,16,0.0
+2024,23,S,TSU,RB,17,0.0
+2024,23,S,COL,Williams,18,0.0
+2024,23,S,ZHO,Kick Sauber,19,0.0
+2024,23,S,PER,Red Bull,20,0.0
+2024,24,R,NOR,McLaren,1,25.0
+2024,24,R,SAI,Ferrari,2,18.0
+2024,24,R,LEC,Ferrari,3,15.0
+2024,24,R,HAM,Mercedes,4,12.0
+2024,24,R,RUS,Mercedes,5,10.0
+2024,24,R,VER,Red Bull,6,8.0
+2024,24,R,GAS,Alpine,7,6.0
+2024,24,R,HUL,Haas,8,4.0
+2024,24,R,ALO,Aston Martin,9,2.0
+2024,24,R,PIA,McLaren,10,1.0
+2024,24,R,ALB,Williams,11,0.0
+2024,24,R,TSU,RB,12,0.0
+2024,24,R,ZHO,Kick Sauber,13,0.0
+2024,24,R,STR,Aston Martin,14,0.0
+2024,24,R,DOO,Alpine,15,0.0
+2024,24,R,MAG,Haas,16,0.0
+2024,24,R,LAW,RB,17,0.0
+2024,24,R,BOT,Kick Sauber,R,0.0
+2024,24,R,COL,Williams,R,0.0
+2024,24,R,PER,Red Bull,R,0.0
+2025,1,R,NOR,McLaren,1,25.0
+2025,1,R,VER,Red Bull,2,18.0
+2025,1,R,RUS,Mercedes,3,15.0
+2025,1,R,ANT,Mercedes,4,12.0
+2025,1,R,ALB,Williams,5,10.0
+2025,1,R,STR,Aston Martin,6,8.0
+2025,1,R,HUL,Kick Sauber,7,6.0
+2025,1,R,LEC,Ferrari,8,4.0
+2025,1,R,PIA,McLaren,9,2.0
+2025,1,R,HAM,Ferrari,10,1.0
+2025,1,R,GAS,Alpine,11,0.0
+2025,1,R,TSU,Racing Bulls,12,0.0
+2025,1,R,OCO,Haas,13,0.0
+2025,1,R,BEA,Haas,14,0.0
+2025,1,R,LAW,Red Bull,R,0.0
+2025,1,R,BOR,Kick Sauber,R,0.0
+2025,1,R,ALO,Aston Martin,R,0.0
+2025,1,R,SAI,Williams,R,0.0
+2025,1,R,DOO,Alpine,R,0.0
+2025,1,R,HAD,Racing Bulls,R,0.0
+2025,2,R,PIA,McLaren,1,25.0
+2025,2,R,NOR,McLaren,2,18.0
+2025,2,R,RUS,Mercedes,3,15.0
+2025,2,R,VER,Red Bull,4,12.0
+2025,2,R,OCO,Haas,5,10.0
+2025,2,R,ANT,Mercedes,6,8.0
+2025,2,R,ALB,Williams,7,6.0
+2025,2,R,BEA,Haas,8,4.0
+2025,2,R,STR,Aston Martin,9,2.0
+2025,2,R,SAI,Williams,10,1.0
+2025,2,R,HAD,Racing Bulls,11,0.0
+2025,2,R,LAW,Red Bull,12,0.0
+2025,2,R,DOO,Alpine,13,0.0
+2025,2,R,BOR,Kick Sauber,14,0.0
+2025,2,R,HUL,Kick Sauber,15,0.0
+2025,2,R,TSU,Racing Bulls,16,0.0
+2025,2,R,ALO,Aston Martin,R,0.0
+2025,2,R,LEC,Ferrari,R,0.0
+2025,2,R,HAM,Ferrari,R,0.0
+2025,2,R,GAS,Alpine,R,0.0
+2025,2,S,HAM,Ferrari,1,8.0
+2025,2,S,PIA,McLaren,2,7.0
+2025,2,S,VER,Red Bull,3,6.0
+2025,2,S,RUS,Mercedes,4,5.0
+2025,2,S,LEC,Ferrari,5,4.0
+2025,2,S,TSU,Racing Bulls,6,3.0
+2025,2,S,ANT,Mercedes,7,2.0
+2025,2,S,NOR,McLaren,8,1.0
+2025,2,S,STR,Aston Martin,9,0.0
+2025,2,S,ALO,Aston Martin,10,0.0
+2025,2,S,ALB,Williams,11,0.0
+2025,2,S,GAS,Alpine,12,0.0
+2025,2,S,HAD,Racing Bulls,13,0.0
+2025,2,S,LAW,Red Bull,14,0.0
+2025,2,S,BEA,Haas,15,0.0
+2025,2,S,OCO,Haas,16,0.0
+2025,2,S,SAI,Williams,17,0.0
+2025,2,S,BOR,Kick Sauber,18,0.0
+2025,2,S,HUL,Kick Sauber,19,0.0
+2025,2,S,DOO,Alpine,20,0.0
+2025,3,R,VER,Red Bull,1,25.0
+2025,3,R,NOR,McLaren,2,18.0
+2025,3,R,PIA,McLaren,3,15.0
+2025,3,R,LEC,Ferrari,4,12.0
+2025,3,R,RUS,Mercedes,5,10.0
+2025,3,R,ANT,Mercedes,6,8.0
+2025,3,R,HAM,Ferrari,7,6.0
+2025,3,R,HAD,Racing Bulls,8,4.0
+2025,3,R,ALB,Williams,9,2.0
+2025,3,R,BEA,Haas,10,1.0
+2025,3,R,ALO,Aston Martin,11,0.0
+2025,3,R,TSU,Red Bull,12,0.0
+2025,3,R,GAS,Alpine,13,0.0
+2025,3,R,SAI,Williams,14,0.0
+2025,3,R,DOO,Alpine,15,0.0
+2025,3,R,HUL,Kick Sauber,16,0.0
+2025,3,R,LAW,Racing Bulls,17,0.0
+2025,3,R,OCO,Haas,18,0.0
+2025,3,R,BOR,Kick Sauber,19,0.0
+2025,3,R,STR,Aston Martin,20,0.0
+2025,4,R,PIA,McLaren,1,25.0
+2025,4,R,RUS,Mercedes,2,18.0
+2025,4,R,NOR,McLaren,3,15.0
+2025,4,R,LEC,Ferrari,4,12.0
+2025,4,R,HAM,Ferrari,5,10.0
+2025,4,R,VER,Red Bull,6,8.0
+2025,4,R,GAS,Alpine,7,6.0
+2025,4,R,OCO,Haas,8,4.0
+2025,4,R,TSU,Red Bull,9,2.0
+2025,4,R,BEA,Haas,10,1.0
+2025,4,R,ANT,Mercedes,11,0.0
+2025,4,R,ALB,Williams,12,0.0
+2025,4,R,HAD,Racing Bulls,13,0.0
+2025,4,R,DOO,Alpine,14,0.0
+2025,4,R,ALO,Aston Martin,15,0.0
+2025,4,R,LAW,Racing Bulls,16,0.0
+2025,4,R,STR,Aston Martin,17,0.0
+2025,4,R,BOR,Kick Sauber,18,0.0
+2025,4,R,SAI,Williams,R,0.0
+2025,4,R,HUL,Kick Sauber,R,0.0
+2025,5,R,PIA,McLaren,1,25.0
+2025,5,R,VER,Red Bull,2,18.0
+2025,5,R,LEC,Ferrari,3,15.0
+2025,5,R,NOR,McLaren,4,12.0
+2025,5,R,RUS,Mercedes,5,10.0
+2025,5,R,ANT,Mercedes,6,8.0
+2025,5,R,HAM,Ferrari,7,6.0
+2025,5,R,SAI,Williams,8,4.0
+2025,5,R,ALB,Williams,9,2.0
+2025,5,R,HAD,Racing Bulls,10,1.0
+2025,5,R,ALO,Aston Martin,11,0.0
+2025,5,R,LAW,Racing Bulls,12,0.0
+2025,5,R,BEA,Haas,13,0.0
+2025,5,R,OCO,Haas,14,0.0
+2025,5,R,HUL,Kick Sauber,15,0.0
+2025,5,R,STR,Aston Martin,16,0.0
+2025,5,R,DOO,Alpine,17,0.0
+2025,5,R,BOR,Kick Sauber,18,0.0
+2025,5,R,TSU,Red Bull,R,0.0
+2025,5,R,GAS,Alpine,R,0.0
+2025,6,R,PIA,McLaren,1,25.0
+2025,6,R,NOR,McLaren,2,18.0
+2025,6,R,RUS,Mercedes,3,15.0
+2025,6,R,VER,Red Bull,4,12.0
+2025,6,R,ALB,Williams,5,10.0
+2025,6,R,ANT,Mercedes,6,8.0
+2025,6,R,LEC,Ferrari,7,6.0
+2025,6,R,HAM,Ferrari,8,4.0
+2025,6,R,SAI,Williams,9,2.0
+2025,6,R,TSU,Red Bull,10,1.0
+2025,6,R,HAD,Racing Bulls,11,0.0
+2025,6,R,OCO,Haas,12,0.0
+2025,6,R,GAS,Alpine,13,0.0
+2025,6,R,HUL,Kick Sauber,14,0.0
+2025,6,R,ALO,Aston Martin,15,0.0
+2025,6,R,STR,Aston Martin,16,0.0
+2025,6,R,LAW,Racing Bulls,R,0.0
+2025,6,R,BOR,Kick Sauber,R,0.0
+2025,6,R,BEA,Haas,R,0.0
+2025,6,R,DOO,Alpine,R,0.0
+2025,6,S,NOR,McLaren,1,8.0
+2025,6,S,PIA,McLaren,2,7.0
+2025,6,S,HAM,Ferrari,3,6.0
+2025,6,S,RUS,Mercedes,4,5.0
+2025,6,S,STR,Aston Martin,5,4.0
+2025,6,S,TSU,Red Bull,6,3.0
+2025,6,S,ANT,Mercedes,7,2.0
+2025,6,S,GAS,Alpine,8,1.0
+2025,6,S,HUL,Kick Sauber,9,0.0
+2025,6,S,HAD,Racing Bulls,10,0.0
+2025,6,S,ALB,Williams,11,0.0
+2025,6,S,OCO,Haas,12,0.0
+2025,6,S,LAW,Racing Bulls,13,0.0
+2025,6,S,BEA,Haas,14,0.0
+2025,6,S,BOR,Kick Sauber,15,0.0
+2025,6,S,DOO,Alpine,16,0.0
+2025,6,S,VER,Red Bull,17,0.0
+2025,6,S,ALO,Aston Martin,R,0.0
+2025,6,S,SAI,Williams,R,0.0
+2025,6,S,LEC,Ferrari,R,0.0
+2025,7,R,VER,Red Bull,1,25.0
+2025,7,R,NOR,McLaren,2,18.0
+2025,7,R,PIA,McLaren,3,15.0
+2025,7,R,HAM,Ferrari,4,12.0
+2025,7,R,ALB,Williams,5,10.0
+2025,7,R,LEC,Ferrari,6,8.0
+2025,7,R,RUS,Mercedes,7,6.0
+2025,7,R,SAI,Williams,8,4.0
+2025,7,R,HAD,Racing Bulls,9,2.0
+2025,7,R,TSU,Red Bull,10,1.0
+2025,7,R,ALO,Aston Martin,11,0.0
+2025,7,R,HUL,Kick Sauber,12,0.0
+2025,7,R,GAS,Alpine,13,0.0
+2025,7,R,LAW,Racing Bulls,14,0.0
+2025,7,R,STR,Aston Martin,15,0.0
+2025,7,R,COL,Alpine,16,0.0
+2025,7,R,BEA,Haas,17,0.0
+2025,7,R,BOR,Kick Sauber,18,0.0
+2025,7,R,ANT,Mercedes,R,0.0
+2025,7,R,OCO,Haas,R,0.0
+2025,8,R,NOR,McLaren,1,25.0
+2025,8,R,LEC,Ferrari,2,18.0
+2025,8,R,PIA,McLaren,3,15.0
+2025,8,R,VER,Red Bull,4,12.0
+2025,8,R,HAM,Ferrari,5,10.0
+2025,8,R,HAD,Racing Bulls,6,8.0
+2025,8,R,OCO,Haas,7,6.0
+2025,8,R,LAW,Racing Bulls,8,4.0
+2025,8,R,ALB,Williams,9,2.0
+2025,8,R,SAI,Williams,10,1.0
+2025,8,R,RUS,Mercedes,11,0.0
+2025,8,R,BEA,Haas,12,0.0
+2025,8,R,COL,Alpine,13,0.0
+2025,8,R,BOR,Kick Sauber,14,0.0
+2025,8,R,STR,Aston Martin,15,0.0
+2025,8,R,HUL,Kick Sauber,16,0.0
+2025,8,R,TSU,Red Bull,17,0.0
+2025,8,R,ANT,Mercedes,18,0.0
+2025,8,R,ALO,Aston Martin,R,0.0
+2025,8,R,GAS,Alpine,R,0.0
+2025,9,R,PIA,McLaren,1,25.0
+2025,9,R,NOR,McLaren,2,18.0
+2025,9,R,LEC,Ferrari,3,15.0
+2025,9,R,RUS,Mercedes,4,12.0
+2025,9,R,HUL,Kick Sauber,5,10.0
+2025,9,R,HAM,Ferrari,6,8.0
+2025,9,R,HAD,Racing Bulls,7,6.0
+2025,9,R,GAS,Alpine,8,4.0
+2025,9,R,ALO,Aston Martin,9,2.0
+2025,9,R,VER,Red Bull,10,1.0
+2025,9,R,LAW,Racing Bulls,11,0.0
+2025,9,R,BOR,Kick Sauber,12,0.0
+2025,9,R,TSU,Red Bull,13,0.0
+2025,9,R,SAI,Williams,14,0.0
+2025,9,R,COL,Alpine,15,0.0
+2025,9,R,OCO,Haas,16,0.0
+2025,9,R,BEA,Haas,17,0.0
+2025,9,R,ANT,Mercedes,R,0.0
+2025,9,R,ALB,Williams,R,0.0
+2025,9,R,STR,Aston Martin,R,0.0
+2025,10,R,RUS,Mercedes,1,25.0
+2025,10,R,VER,Red Bull,2,18.0
+2025,10,R,ANT,Mercedes,3,15.0
+2025,10,R,PIA,McLaren,4,12.0
+2025,10,R,LEC,Ferrari,5,10.0
+2025,10,R,HAM,Ferrari,6,8.0
+2025,10,R,ALO,Aston Martin,7,6.0
+2025,10,R,HUL,Kick Sauber,8,4.0
+2025,10,R,OCO,Haas,9,2.0
+2025,10,R,SAI,Williams,10,1.0
+2025,10,R,BEA,Haas,11,0.0
+2025,10,R,TSU,Red Bull,12,0.0
+2025,10,R,COL,Alpine,13,0.0
+2025,10,R,BOR,Kick Sauber,14,0.0
+2025,10,R,GAS,Alpine,15,0.0
+2025,10,R,HAD,Racing Bulls,16,0.0
+2025,10,R,STR,Aston Martin,17,0.0
+2025,10,R,NOR,McLaren,18,0.0
+2025,10,R,LAW,Racing Bulls,R,0.0
+2025,10,R,ALB,Williams,R,0.0
+2025,11,R,NOR,McLaren,1,25.0
+2025,11,R,PIA,McLaren,2,18.0
+2025,11,R,LEC,Ferrari,3,15.0
+2025,11,R,HAM,Ferrari,4,12.0
+2025,11,R,RUS,Mercedes,5,10.0
+2025,11,R,LAW,Racing Bulls,6,8.0
+2025,11,R,ALO,Aston Martin,7,6.0
+2025,11,R,BOR,Kick Sauber,8,4.0
+2025,11,R,HUL,Kick Sauber,9,2.0
+2025,11,R,OCO,Haas,10,1.0
+2025,11,R,BEA,Haas,11,0.0
+2025,11,R,HAD,Racing Bulls,12,0.0
+2025,11,R,GAS,Alpine,13,0.0
+2025,11,R,STR,Aston Martin,14,0.0
+2025,11,R,COL,Alpine,15,0.0
+2025,11,R,TSU,Red Bull,16,0.0
+2025,11,R,ALB,Williams,R,0.0
+2025,11,R,VER,Red Bull,R,0.0
+2025,11,R,ANT,Mercedes,R,0.0
+2025,11,R,SAI,Williams,R,0.0
+2025,12,R,NOR,McLaren,1,25.0
+2025,12,R,PIA,McLaren,2,18.0
+2025,12,R,HUL,Kick Sauber,3,15.0
+2025,12,R,HAM,Ferrari,4,12.0
+2025,12,R,VER,Red Bull,5,10.0
+2025,12,R,GAS,Alpine,6,8.0
+2025,12,R,STR,Aston Martin,7,6.0
+2025,12,R,ALB,Williams,8,4.0
+2025,12,R,ALO,Aston Martin,9,2.0
+2025,12,R,RUS,Mercedes,10,1.0
+2025,12,R,BEA,Haas,11,0.0
+2025,12,R,SAI,Williams,12,0.0
+2025,12,R,OCO,Haas,13,0.0
+2025,12,R,LEC,Ferrari,14,0.0
+2025,12,R,TSU,Red Bull,15,0.0
+2025,12,R,ANT,Mercedes,R,0.0
+2025,12,R,HAD,Racing Bulls,R,0.0
+2025,12,R,BOR,Kick Sauber,R,0.0
+2025,12,R,LAW,Racing Bulls,R,0.0
+2025,12,R,COL,Alpine,R,0.0
+2025,13,R,PIA,McLaren,1,25.0
+2025,13,R,NOR,McLaren,2,18.0
+2025,13,R,LEC,Ferrari,3,15.0
+2025,13,R,VER,Red Bull,4,12.0
+2025,13,R,RUS,Mercedes,5,10.0
+2025,13,R,ALB,Williams,6,8.0
+2025,13,R,HAM,Ferrari,7,6.0
+2025,13,R,LAW,Racing Bulls,8,4.0
+2025,13,R,BOR,Kick Sauber,9,2.0
+2025,13,R,GAS,Alpine,10,1.0
+2025,13,R,BEA,Haas,11,0.0
+2025,13,R,HUL,Kick Sauber,12,0.0
+2025,13,R,TSU,Red Bull,13,0.0
+2025,13,R,STR,Aston Martin,14,0.0
+2025,13,R,OCO,Haas,15,0.0
+2025,13,R,ANT,Mercedes,16,0.0
+2025,13,R,ALO,Aston Martin,17,0.0
+2025,13,R,SAI,Williams,18,0.0
+2025,13,R,COL,Alpine,19,0.0
+2025,13,R,HAD,Racing Bulls,20,0.0
+2025,13,S,VER,Red Bull,1,8.0
+2025,13,S,PIA,McLaren,2,7.0
+2025,13,S,NOR,McLaren,3,6.0
+2025,13,S,LEC,Ferrari,4,5.0
+2025,13,S,OCO,Haas,5,4.0
+2025,13,S,SAI,Williams,6,3.0
+2025,13,S,BEA,Haas,7,2.0
+2025,13,S,HAD,Racing Bulls,8,1.0
+2025,13,S,BOR,Kick Sauber,9,0.0
+2025,13,S,LAW,Racing Bulls,10,0.0
+2025,13,S,TSU,Red Bull,11,0.0
+2025,13,S,RUS,Mercedes,12,0.0
+2025,13,S,STR,Aston Martin,13,0.0
+2025,13,S,ALO,Aston Martin,14,0.0
+2025,13,S,HAM,Ferrari,15,0.0
+2025,13,S,ALB,Williams,16,0.0
+2025,13,S,ANT,Mercedes,17,0.0
+2025,13,S,HUL,Kick Sauber,18,0.0
+2025,13,S,COL,Alpine,19,0.0
+2025,13,S,GAS,Alpine,R,0.0
+2025,14,R,NOR,McLaren,1,25.0
+2025,14,R,PIA,McLaren,2,18.0
+2025,14,R,RUS,Mercedes,3,15.0
+2025,14,R,LEC,Ferrari,4,12.0
+2025,14,R,ALO,Aston Martin,5,10.0
+2025,14,R,BOR,Kick Sauber,6,8.0
+2025,14,R,STR,Aston Martin,7,6.0
+2025,14,R,LAW,Racing Bulls,8,4.0
+2025,14,R,VER,Red Bull,9,2.0
+2025,14,R,ANT,Mercedes,10,1.0
+2025,14,R,HAD,Racing Bulls,11,0.0
+2025,14,R,HAM,Ferrari,12,0.0
+2025,14,R,HUL,Kick Sauber,13,0.0
+2025,14,R,SAI,Williams,14,0.0
+2025,14,R,ALB,Williams,15,0.0
+2025,14,R,OCO,Haas,16,0.0
+2025,14,R,TSU,Red Bull,17,0.0
+2025,14,R,COL,Alpine,18,0.0
+2025,14,R,GAS,Alpine,19,0.0
+2025,14,R,BEA,Haas,R,0.0
+2025,15,R,PIA,McLaren,1,25.0
+2025,15,R,VER,Red Bull,2,18.0
+2025,15,R,HAD,Racing Bulls,3,15.0
+2025,15,R,RUS,Mercedes,4,12.0
+2025,15,R,ALB,Williams,5,10.0
+2025,15,R,BEA,Haas,6,8.0
+2025,15,R,STR,Aston Martin,7,6.0
+2025,15,R,ALO,Aston Martin,8,4.0
+2025,15,R,TSU,Red Bull,9,2.0
+2025,15,R,OCO,Haas,10,1.0
+2025,15,R,COL,Alpine,11,0.0
+2025,15,R,LAW,Racing Bulls,12,0.0
+2025,15,R,SAI,Williams,13,0.0
+2025,15,R,HUL,Kick Sauber,14,0.0
+2025,15,R,BOR,Kick Sauber,15,0.0
+2025,15,R,ANT,Mercedes,16,0.0
+2025,15,R,GAS,Alpine,17,0.0
+2025,15,R,NOR,McLaren,18,0.0
+2025,15,R,LEC,Ferrari,R,0.0
+2025,15,R,HAM,Ferrari,R,0.0
+2025,16,R,VER,Red Bull,1,25.0
+2025,16,R,NOR,McLaren,2,18.0
+2025,16,R,PIA,McLaren,3,15.0
+2025,16,R,LEC,Ferrari,4,12.0
+2025,16,R,RUS,Mercedes,5,10.0
+2025,16,R,HAM,Ferrari,6,8.0
+2025,16,R,ALB,Williams,7,6.0
+2025,16,R,BOR,Kick Sauber,8,4.0
+2025,16,R,ANT,Mercedes,9,2.0
+2025,16,R,HAD,Racing Bulls,10,1.0
+2025,16,R,SAI,Williams,11,0.0
+2025,16,R,BEA,Haas,12,0.0
+2025,16,R,TSU,Red Bull,13,0.0
+2025,16,R,LAW,Racing Bulls,14,0.0
+2025,16,R,OCO,Haas,15,0.0
+2025,16,R,GAS,Alpine,16,0.0
+2025,16,R,COL,Alpine,17,0.0
+2025,16,R,STR,Aston Martin,18,0.0
+2025,16,R,ALO,Aston Martin,R,0.0
+2025,16,R,HUL,Kick Sauber,R,0.0
+2025,17,R,VER,Red Bull,1,25.0
+2025,17,R,RUS,Mercedes,2,18.0
+2025,17,R,SAI,Williams,3,15.0
+2025,17,R,ANT,Mercedes,4,12.0
+2025,17,R,LAW,Racing Bulls,5,10.0
+2025,17,R,TSU,Red Bull,6,8.0
+2025,17,R,NOR,McLaren,7,6.0
+2025,17,R,HAM,Ferrari,8,4.0
+2025,17,R,LEC,Ferrari,9,2.0
+2025,17,R,HAD,Racing Bulls,10,1.0
+2025,17,R,BOR,Kick Sauber,11,0.0
+2025,17,R,BEA,Haas,12,0.0
+2025,17,R,ALB,Williams,13,0.0
+2025,17,R,OCO,Haas,14,0.0
+2025,17,R,ALO,Aston Martin,15,0.0
+2025,17,R,HUL,Kick Sauber,16,0.0
+2025,17,R,STR,Aston Martin,17,0.0
+2025,17,R,GAS,Alpine,18,0.0
+2025,17,R,COL,Alpine,19,0.0
+2025,17,R,PIA,McLaren,R,0.0
+2025,18,R,RUS,Mercedes,1,25.0
+2025,18,R,VER,Red Bull,2,18.0
+2025,18,R,NOR,McLaren,3,15.0
+2025,18,R,PIA,McLaren,4,12.0
+2025,18,R,ANT,Mercedes,5,10.0
+2025,18,R,LEC,Ferrari,6,8.0
+2025,18,R,ALO,Aston Martin,7,6.0
+2025,18,R,HAM,Ferrari,8,4.0
+2025,18,R,BEA,Haas,9,2.0
+2025,18,R,SAI,Williams,10,1.0
+2025,18,R,HAD,Racing Bulls,11,0.0
+2025,18,R,TSU,Red Bull,12,0.0
+2025,18,R,STR,Aston Martin,13,0.0
+2025,18,R,ALB,Williams,14,0.0
+2025,18,R,LAW,Racing Bulls,15,0.0
+2025,18,R,COL,Alpine,16,0.0
+2025,18,R,BOR,Kick Sauber,17,0.0
+2025,18,R,OCO,Haas,18,0.0
+2025,18,R,GAS,Alpine,19,0.0
+2025,18,R,HUL,Kick Sauber,20,0.0
+2025,19,R,VER,Red Bull,1,25.0
+2025,19,R,NOR,McLaren,2,18.0
+2025,19,R,LEC,Ferrari,3,15.0
+2025,19,R,HAM,Ferrari,4,12.0
+2025,19,R,PIA,McLaren,5,10.0
+2025,19,R,RUS,Mercedes,6,8.0
+2025,19,R,TSU,Red Bull,7,6.0
+2025,19,R,HUL,Kick Sauber,8,4.0
+2025,19,R,BEA,Haas,9,2.0
+2025,19,R,ALO,Aston Martin,10,1.0
+2025,19,R,LAW,Racing Bulls,11,0.0
+2025,19,R,STR,Aston Martin,12,0.0
+2025,19,R,ANT,Mercedes,13,0.0
+2025,19,R,ALB,Williams,14,0.0
+2025,19,R,OCO,Haas,15,0.0
+2025,19,R,HAD,Racing Bulls,16,0.0
+2025,19,R,COL,Alpine,17,0.0
+2025,19,R,BOR,Kick Sauber,18,0.0
+2025,19,R,GAS,Alpine,19,0.0
+2025,19,R,SAI,Williams,R,0.0
+2025,19,S,VER,Red Bull,1,8.0
+2025,19,S,RUS,Mercedes,2,7.0
+2025,19,S,SAI,Williams,3,6.0
+2025,19,S,HAM,Ferrari,4,5.0
+2025,19,S,LEC,Ferrari,5,4.0
+2025,19,S,ALB,Williams,6,3.0
+2025,19,S,TSU,Red Bull,7,2.0
+2025,19,S,ANT,Mercedes,8,1.0
+2025,19,S,LAW,Racing Bulls,9,0.0
+2025,19,S,GAS,Alpine,10,0.0
+2025,19,S,BOR,Kick Sauber,11,0.0
+2025,19,S,HAD,Racing Bulls,12,0.0
+2025,19,S,HUL,Kick Sauber,13,0.0
+2025,19,S,COL,Alpine,14,0.0
+2025,19,S,BEA,Haas,15,0.0
+2025,19,S,OCO,Haas,R,0.0
+2025,19,S,STR,Aston Martin,R,0.0
+2025,19,S,NOR,McLaren,R,0.0
+2025,19,S,PIA,McLaren,R,0.0
+2025,19,S,ALO,Aston Martin,R,0.0
+2025,20,R,NOR,McLaren,1,25.0
+2025,20,R,LEC,Ferrari,2,18.0
+2025,20,R,VER,Red Bull,3,15.0
+2025,20,R,BEA,Haas,4,12.0
+2025,20,R,PIA,McLaren,5,10.0
+2025,20,R,ANT,Mercedes,6,8.0
+2025,20,R,RUS,Mercedes,7,6.0
+2025,20,R,HAM,Ferrari,8,4.0
+2025,20,R,OCO,Haas,9,2.0
+2025,20,R,BOR,Kick Sauber,10,1.0
+2025,20,R,TSU,Red Bull,11,0.0
+2025,20,R,ALB,Williams,12,0.0
+2025,20,R,HAD,Racing Bulls,13,0.0
+2025,20,R,STR,Aston Martin,14,0.0
+2025,20,R,GAS,Alpine,15,0.0
+2025,20,R,COL,Alpine,16,0.0
+2025,20,R,SAI,Williams,17,0.0
+2025,20,R,ALO,Aston Martin,R,0.0
+2025,20,R,HUL,Kick Sauber,R,0.0
+2025,20,R,LAW,Racing Bulls,R,0.0
+2025,21,R,NOR,McLaren,1,25.0
+2025,21,R,ANT,Mercedes,2,18.0
+2025,21,R,VER,Red Bull,3,15.0
+2025,21,R,RUS,Mercedes,4,12.0
+2025,21,R,PIA,McLaren,5,10.0
+2025,21,R,BEA,Haas,6,8.0
+2025,21,R,LAW,Racing Bulls,7,6.0
+2025,21,R,HAD,Racing Bulls,8,4.0
+2025,21,R,HUL,Kick Sauber,9,2.0
+2025,21,R,GAS,Alpine,10,1.0
+2025,21,R,ALB,Williams,11,0.0
+2025,21,R,OCO,Haas,12,0.0
+2025,21,R,SAI,Williams,13,0.0
+2025,21,R,ALO,Aston Martin,14,0.0
+2025,21,R,COL,Alpine,15,0.0
+2025,21,R,STR,Aston Martin,16,0.0
+2025,21,R,TSU,Red Bull,17,0.0
+2025,21,R,HAM,Ferrari,R,0.0
+2025,21,R,LEC,Ferrari,R,0.0
+2025,21,R,BOR,Kick Sauber,R,0.0
+2025,21,S,NOR,McLaren,1,8.0
+2025,21,S,ANT,Mercedes,2,7.0
+2025,21,S,RUS,Mercedes,3,6.0
+2025,21,S,VER,Red Bull,4,5.0
+2025,21,S,LEC,Ferrari,5,4.0
+2025,21,S,ALO,Aston Martin,6,3.0
+2025,21,S,HAM,Ferrari,7,2.0
+2025,21,S,GAS,Alpine,8,1.0
+2025,21,S,STR,Aston Martin,9,0.0
+2025,21,S,HAD,Racing Bulls,10,0.0
+2025,21,S,OCO,Haas,11,0.0
+2025,21,S,BEA,Haas,12,0.0
+2025,21,S,TSU,Red Bull,13,0.0
+2025,21,S,SAI,Williams,14,0.0
+2025,21,S,HUL,Kick Sauber,15,0.0
+2025,21,S,LAW,Racing Bulls,16,0.0
+2025,21,S,ALB,Williams,17,0.0
+2025,21,S,BOR,Kick Sauber,18,0.0
+2025,21,S,PIA,McLaren,R,0.0
+2025,21,S,COL,Alpine,R,0.0
+2025,22,R,VER,Red Bull,1,25.0
+2025,22,R,RUS,Mercedes,2,18.0
+2025,22,R,ANT,Mercedes,3,15.0
+2025,22,R,LEC,Ferrari,4,12.0
+2025,22,R,SAI,Williams,5,10.0
+2025,22,R,HAD,Racing Bulls,6,8.0
+2025,22,R,HUL,Kick Sauber,7,6.0
+2025,22,R,HAM,Ferrari,8,4.0
+2025,22,R,OCO,Haas,9,2.0
+2025,22,R,BEA,Haas,10,1.0
+2025,22,R,ALO,Aston Martin,11,0.0
+2025,22,R,TSU,Red Bull,12,0.0
+2025,22,R,GAS,Alpine,13,0.0
+2025,22,R,LAW,Racing Bulls,14,0.0
+2025,22,R,COL,Alpine,15,0.0
+2025,22,R,ALB,Williams,R,0.0
+2025,22,R,BOR,Kick Sauber,R,0.0
+2025,22,R,STR,Aston Martin,R,0.0
+2025,22,R,NOR,McLaren,R,0.0
+2025,22,R,PIA,McLaren,R,0.0
+2025,23,R,VER,Red Bull,1,25.0
+2025,23,R,PIA,McLaren,2,18.0
+2025,23,R,SAI,Williams,3,15.0
+2025,23,R,NOR,McLaren,4,12.0
+2025,23,R,ANT,Mercedes,5,10.0
+2025,23,R,RUS,Mercedes,6,8.0
+2025,23,R,ALO,Aston Martin,7,6.0
+2025,23,R,LEC,Ferrari,8,4.0
+2025,23,R,LAW,Racing Bulls,9,2.0
+2025,23,R,TSU,Red Bull,10,1.0
+2025,23,R,ALB,Williams,11,0.0
+2025,23,R,HAM,Ferrari,12,0.0
+2025,23,R,BOR,Kick Sauber,13,0.0
+2025,23,R,COL,Alpine,14,0.0
+2025,23,R,OCO,Haas,15,0.0
+2025,23,R,GAS,Alpine,16,0.0
+2025,23,R,STR,Aston Martin,17,0.0
+2025,23,R,HAD,Racing Bulls,18,0.0
+2025,23,R,BEA,Haas,R,0.0
+2025,23,R,HUL,Kick Sauber,R,0.0
+2025,23,S,PIA,McLaren,1,8.0
+2025,23,S,RUS,Mercedes,2,7.0
+2025,23,S,NOR,McLaren,3,6.0
+2025,23,S,VER,Red Bull,4,5.0
+2025,23,S,TSU,Red Bull,5,4.0
+2025,23,S,ANT,Mercedes,6,3.0
+2025,23,S,ALO,Aston Martin,7,2.0
+2025,23,S,SAI,Williams,8,1.0
+2025,23,S,HAD,Racing Bulls,9,0.0
+2025,23,S,ALB,Williams,10,0.0
+2025,23,S,BOR,Kick Sauber,11,0.0
+2025,23,S,BEA,Haas,12,0.0
+2025,23,S,LEC,Ferrari,13,0.0
+2025,23,S,LAW,Racing Bulls,14,0.0
+2025,23,S,OCO,Haas,15,0.0
+2025,23,S,HUL,Kick Sauber,16,0.0
+2025,23,S,HAM,Ferrari,17,0.0
+2025,23,S,GAS,Alpine,18,0.0
+2025,23,S,STR,Aston Martin,19,0.0
+2025,23,S,COL,Alpine,20,0.0
+2025,24,R,VER,Red Bull,1,25.0
+2025,24,R,PIA,McLaren,2,18.0
+2025,24,R,NOR,McLaren,3,15.0
+2025,24,R,LEC,Ferrari,4,12.0
+2025,24,R,RUS,Mercedes,5,10.0
+2025,24,R,ALO,Aston Martin,6,8.0
+2025,24,R,OCO,Haas,7,6.0
+2025,24,R,HAM,Ferrari,8,4.0
+2025,24,R,HUL,Kick Sauber,9,2.0
+2025,24,R,STR,Aston Martin,10,1.0
+2025,24,R,BOR,Kick Sauber,11,0.0
+2025,24,R,BEA,Haas,12,0.0
+2025,24,R,SAI,Williams,13,0.0
+2025,24,R,TSU,Red Bull,14,0.0
+2025,24,R,ANT,Mercedes,15,0.0
+2025,24,R,ALB,Williams,16,0.0
+2025,24,R,HAD,Racing Bulls,17,0.0
+2025,24,R,LAW,Racing Bulls,18,0.0
+2025,24,R,GAS,Alpine,19,0.0
+2025,24,R,COL,Alpine,20,0.0
+2026,1,R,RUS,Mercedes,1,25.0
+2026,1,R,ANT,Mercedes,2,18.0
+2026,1,R,LEC,Ferrari,3,15.0
+2026,1,R,HAM,Ferrari,4,12.0
+2026,1,R,NOR,McLaren,5,10.0
+2026,1,R,VER,Red Bull,6,8.0
+2026,1,R,BEA,Haas,7,6.0
+2026,1,R,LIN,Racing Bulls,8,4.0
+2026,1,R,BOR,Audi,9,2.0
+2026,1,R,GAS,Alpine,10,1.0
+2026,1,R,OCO,Haas,11,0.0
+2026,1,R,ALB,Williams,12,0.0
+2026,1,R,LAW,Racing Bulls,13,0.0
+2026,1,R,COL,Alpine,14,0.0
+2026,1,R,SAI,Williams,15,0.0
+2026,1,R,PER,Cadillac,16,0.0
+2026,1,R,STR,Aston Martin,R,0.0
+2026,1,R,ALO,Aston Martin,R,0.0
+2026,1,R,BOT,Cadillac,R,0.0
+2026,1,R,HAD,Red Bull,R,0.0
+2026,1,R,PIA,McLaren,R,0.0
+2026,1,R,HUL,Audi,R,0.0
+2026,2,R,ANT,Mercedes,1,25.0
+2026,2,R,RUS,Mercedes,2,18.0
+2026,2,R,HAM,Ferrari,3,15.0
+2026,2,R,LEC,Ferrari,4,12.0
+2026,2,R,BEA,Haas,5,10.0
+2026,2,R,GAS,Alpine,6,8.0
+2026,2,R,LAW,Racing Bulls,7,6.0
+2026,2,R,HAD,Red Bull,8,4.0
+2026,2,R,SAI,Williams,9,2.0
+2026,2,R,COL,Alpine,10,1.0
+2026,2,R,HUL,Audi,11,0.0
+2026,2,R,LIN,Racing Bulls,12,0.0
+2026,2,R,BOT,Cadillac,13,0.0
+2026,2,R,OCO,Haas,14,0.0
+2026,2,R,PER,Cadillac,15,0.0
+2026,2,R,VER,Red Bull,R,0.0
+2026,2,R,ALO,Aston Martin,R,0.0
+2026,2,R,STR,Aston Martin,R,0.0
+2026,2,R,PIA,McLaren,R,0.0
+2026,2,R,NOR,McLaren,R,0.0
+2026,2,R,BOR,Audi,R,0.0
+2026,2,R,ALB,Williams,R,0.0
+2026,2,S,RUS,Mercedes,1,8.0
+2026,2,S,LEC,Ferrari,2,7.0
+2026,2,S,HAM,Ferrari,3,6.0
+2026,2,S,NOR,McLaren,4,5.0
+2026,2,S,ANT,Mercedes,5,4.0
+2026,2,S,PIA,McLaren,6,3.0
+2026,2,S,LAW,Racing Bulls,7,2.0
+2026,2,S,BEA,Haas,8,1.0
+2026,2,S,VER,Red Bull,9,0.0
+2026,2,S,OCO,Haas,10,0.0
+2026,2,S,GAS,Alpine,11,0.0
+2026,2,S,SAI,Williams,12,0.0
+2026,2,S,BOR,Audi,13,0.0
+2026,2,S,COL,Alpine,14,0.0
+2026,2,S,HAD,Red Bull,15,0.0
+2026,2,S,ALB,Williams,16,0.0
+2026,2,S,ALO,Aston Martin,17,0.0
+2026,2,S,STR,Aston Martin,18,0.0
+2026,2,S,PER,Cadillac,19,0.0
+2026,2,S,HUL,Audi,R,0.0
+2026,2,S,BOT,Cadillac,R,0.0
+2026,2,S,LIN,Racing Bulls,R,0.0
+2026,3,R,ANT,Mercedes,1,25.0
+2026,3,R,PIA,McLaren,2,18.0
+2026,3,R,LEC,Ferrari,3,15.0
+2026,3,R,RUS,Mercedes,4,12.0
+2026,3,R,NOR,McLaren,5,10.0
+2026,3,R,HAM,Ferrari,6,8.0
+2026,3,R,GAS,Alpine,7,6.0
+2026,3,R,VER,Red Bull,8,4.0
+2026,3,R,LAW,Racing Bulls,9,2.0
+2026,3,R,OCO,Haas,10,1.0
+2026,3,R,HUL,Audi,11,0.0
+2026,3,R,HAD,Red Bull,12,0.0
+2026,3,R,BOR,Audi,13,0.0
+2026,3,R,LIN,Racing Bulls,14,0.0
+2026,3,R,SAI,Williams,15,0.0
+2026,3,R,COL,Alpine,16,0.0
+2026,3,R,PER,Cadillac,17,0.0
+2026,3,R,ALO,Aston Martin,18,0.0
+2026,3,R,BOT,Cadillac,19,0.0
+2026,3,R,ALB,Williams,20,0.0
+2026,3,R,STR,Aston Martin,R,0.0
+2026,3,R,BEA,Haas,R,0.0
+2026,4,R,ANT,Mercedes,1,25.0
+2026,4,R,NOR,McLaren,2,18.0
+2026,4,R,PIA,McLaren,3,15.0
+2026,4,R,RUS,Mercedes,4,12.0
+2026,4,R,VER,Red Bull,5,10.0
+2026,4,R,HAM,Ferrari,6,8.0
+2026,4,R,COL,Alpine,7,6.0
+2026,4,R,LEC,Ferrari,8,4.0
+2026,4,R,SAI,Williams,9,2.0
+2026,4,R,ALB,Williams,10,1.0
+2026,4,R,BEA,Haas,11,0.0
+2026,4,R,BOR,Audi,12,0.0
+2026,4,R,OCO,Haas,13,0.0
+2026,4,R,LIN,Racing Bulls,14,0.0
+2026,4,R,ALO,Aston Martin,15,0.0
+2026,4,R,PER,Cadillac,16,0.0
+2026,4,R,STR,Aston Martin,17,0.0
+2026,4,R,BOT,Cadillac,18,0.0
+2026,4,R,HUL,Audi,R,0.0
+2026,4,R,LAW,Racing Bulls,R,0.0
+2026,4,R,GAS,Alpine,R,0.0
+2026,4,R,HAD,Red Bull,R,0.0
+2026,4,S,NOR,McLaren,1,8.0
+2026,4,S,PIA,McLaren,2,7.0
+2026,4,S,LEC,Ferrari,3,6.0
+2026,4,S,RUS,Mercedes,4,5.0
+2026,4,S,VER,Red Bull,5,4.0
+2026,4,S,ANT,Mercedes,6,3.0
+2026,4,S,HAM,Ferrari,7,2.0
+2026,4,S,GAS,Alpine,8,1.0
+2026,4,S,HAD,Red Bull,9,0.0
+2026,4,S,COL,Alpine,10,0.0
+2026,4,S,OCO,Haas,11,0.0
+2026,4,S,BEA,Haas,12,0.0
+2026,4,S,SAI,Williams,13,0.0
+2026,4,S,LAW,Racing Bulls,14,0.0
+2026,4,S,ALO,Aston Martin,15,0.0
+2026,4,S,PER,Cadillac,16,0.0
+2026,4,S,STR,Aston Martin,17,0.0
+2026,4,S,ALB,Williams,18,0.0
+2026,4,S,BOT,Cadillac,19,0.0
+2026,4,S,HUL,Audi,R,0.0
+2026,4,S,LIN,Racing Bulls,R,0.0
+2026,4,S,BOR,Audi,R,0.0
+2026,5,R,ANT,Mercedes,1,25.0
+2026,5,R,HAM,Ferrari,2,18.0
+2026,5,R,VER,Red Bull,3,15.0
+2026,5,R,LEC,Ferrari,4,12.0
+2026,5,R,HAD,Red Bull,5,10.0
+2026,5,R,COL,Alpine,6,8.0
+2026,5,R,LAW,Racing Bulls,7,6.0
+2026,5,R,GAS,Alpine,8,4.0
+2026,5,R,SAI,Williams,9,2.0
+2026,5,R,BEA,Haas,10,1.0
+2026,5,R,PIA,McLaren,11,0.0
+2026,5,R,HUL,Audi,12,0.0
+2026,5,R,BOR,Audi,13,0.0
+2026,5,R,OCO,Haas,14,0.0
+2026,5,R,STR,Aston Martin,15,0.0
+2026,5,R,BOT,Cadillac,16,0.0
+2026,5,R,PER,Cadillac,R,0.0
+2026,5,R,NOR,McLaren,R,0.0
+2026,5,R,RUS,Mercedes,R,0.0
+2026,5,R,ALO,Aston Martin,R,0.0
+2026,5,R,ALB,Williams,R,0.0
+2026,5,R,LIN,Racing Bulls,R,0.0
+2026,5,S,RUS,Mercedes,1,8.0
+2026,5,S,NOR,McLaren,2,7.0
+2026,5,S,ANT,Mercedes,3,6.0
+2026,5,S,PIA,McLaren,4,5.0
+2026,5,S,LEC,Ferrari,5,4.0
+2026,5,S,HAM,Ferrari,6,3.0
+2026,5,S,VER,Red Bull,7,2.0
+2026,5,S,LIN,Racing Bulls,8,1.0
+2026,5,S,COL,Alpine,9,0.0
+2026,5,S,SAI,Williams,10,0.0
+2026,5,S,LAW,Racing Bulls,11,0.0
+2026,5,S,BOR,Audi,12,0.0
+2026,5,S,OCO,Haas,13,0.0
+2026,5,S,PER,Cadillac,14,0.0
+2026,5,S,HUL,Audi,15,0.0
+2026,5,S,STR,Aston Martin,16,0.0
+2026,5,S,BOT,Cadillac,17,0.0
+2026,5,S,BEA,Haas,18,0.0
+2026,5,S,ALB,Williams,19,0.0
+2026,5,S,GAS,Alpine,20,0.0
+2026,5,S,HAD,Red Bull,21,0.0
+2026,5,S,ALO,Aston Martin,R,0.0
+2026,6,R,ANT,Mercedes,1,25.0
+2026,6,R,HAM,Ferrari,2,18.0
+2026,6,R,HAD,Red Bull,3,15.0
+2026,6,R,PIA,McLaren,4,12.0
+2026,6,R,LAW,Racing Bulls,5,10.0
+2026,6,R,LIN,Racing Bulls,6,8.0
+2026,6,R,GAS,Alpine,7,6.0
+2026,6,R,ALB,Williams,8,4.0
+2026,6,R,OCO,Haas,9,2.0
+2026,6,R,ALO,Aston Martin,10,1.0
+2026,6,R,BOR,Audi,11,0.0
+2026,6,R,RUS,Mercedes,12,0.0
+2026,6,R,HUL,Audi,13,0.0
+2026,6,R,COL,Alpine,14,0.0
+2026,6,R,PER,Cadillac,15,0.0
+2026,6,R,SAI,Williams,16,0.0
+2026,6,R,LEC,Ferrari,R,0.0
+2026,6,R,STR,Aston Martin,R,0.0
+2026,6,R,NOR,McLaren,R,0.0
+2026,6,R,BEA,Haas,R,0.0
+2026,6,R,BOT,Cadillac,R,0.0
+2026,6,R,VER,Red Bull,R,0.0
+2026,7,R,HAM,Ferrari,1,25.0
+2026,7,R,RUS,Mercedes,2,18.0
+2026,7,R,NOR,McLaren,3,15.0
+2026,7,R,VER,Red Bull,4,12.0
+2026,7,R,PIA,McLaren,5,10.0
+2026,7,R,HAD,Red Bull,6,8.0
+2026,7,R,GAS,Alpine,7,6.0
+2026,7,R,LAW,Racing Bulls,8,4.0
+2026,7,R,LIN,Racing Bulls,9,2.0
+2026,7,R,COL,Alpine,10,1.0
+2026,7,R,BOR,Audi,11,0.0
+2026,7,R,SAI,Williams,12,0.0
+2026,7,R,OCO,Haas,13,0.0
+2026,7,R,PER,Cadillac,14,0.0
+2026,7,R,LEC,Ferrari,15,0.0
+2026,7,R,ANT,Mercedes,16,0.0
+2026,7,R,BEA,Haas,17,0.0
+2026,7,R,ALB,Williams,R,0.0
+2026,7,R,ALO,Aston Martin,R,0.0
+2026,7,R,HUL,Audi,R,0.0
+2026,7,R,BOT,Cadillac,R,0.0
+2026,7,R,STR,Aston Martin,R,0.0
+2026,8,R,RUS,Mercedes,1,25.0
+2026,8,R,VER,Red Bull,2,18.0
+2026,8,R,ANT,Mercedes,3,15.0
+2026,8,R,PIA,McLaren,4,12.0
+2026,8,R,HAM,Ferrari,5,10.0
+2026,8,R,HAD,Red Bull,6,8.0
+2026,8,R,NOR,McLaren,7,6.0
+2026,8,R,LEC,Ferrari,8,4.0
+2026,8,R,LAW,Racing Bulls,9,2.0
+2026,8,R,LIN,Racing Bulls,10,1.0
+2026,8,R,BOR,Audi,11,0.0
+2026,8,R,HUL,Audi,12,0.0
+2026,8,R,GAS,Alpine,13,0.0
+2026,8,R,BEA,Haas,14,0.0
+2026,8,R,COL,Alpine,15,0.0
+2026,8,R,OCO,Haas,16,0.0
+2026,8,R,ALB,Williams,17,0.0
+2026,8,R,ALO,Aston Martin,18,0.0
+2026,8,R,STR,Aston Martin,R,0.0
+2026,8,R,SAI,Williams,R,0.0
+2026,8,R,PER,Cadillac,R,0.0
+2026,8,R,BOT,Cadillac,R,0.0
+2026,9,R,LEC,Ferrari,1,25.0
+2026,9,R,RUS,Mercedes,2,18.0
+2026,9,R,HAM,Ferrari,3,15.0
+2026,9,R,NOR,McLaren,4,12.0
+2026,9,R,HAD,Red Bull,5,10.0
+2026,9,R,LAW,Racing Bulls,6,8.0
+2026,9,R,LIN,Racing Bulls,7,6.0
+2026,9,R,BOR,Audi,8,4.0
+2026,9,R,COL,Alpine,9,2.0
+2026,9,R,GAS,Alpine,10,1.0
+2026,9,R,PIA,McLaren,11,0.0
+2026,9,R,BEA,Haas,12,0.0
+2026,9,R,OCO,Haas,13,0.0
+2026,9,R,PER,Cadillac,14,0.0
+2026,9,R,ANT,Mercedes,15,0.0
+2026,9,R,BOT,Cadillac,16,0.0
+2026,9,R,SAI,Williams,17,0.0
+2026,9,R,ALO,Aston Martin,18,0.0
+2026,9,R,STR,Aston Martin,19,0.0
+2026,9,R,VER,Red Bull,20,0.0
+2026,9,R,ALB,Williams,R,0.0
+2026,9,R,HUL,Audi,R,0.0
+2026,9,S,ANT,Mercedes,1,8.0
+2026,9,S,HAM,Ferrari,2,7.0
+2026,9,S,NOR,McLaren,3,6.0
+2026,9,S,RUS,Mercedes,4,5.0
+2026,9,S,LEC,Ferrari,5,4.0
+2026,9,S,VER,Red Bull,6,3.0
+2026,9,S,PIA,McLaren,7,2.0
+2026,9,S,LAW,Racing Bulls,8,1.0
+2026,9,S,HAD,Red Bull,9,0.0
+2026,9,S,LIN,Racing Bulls,10,0.0
+2026,9,S,GAS,Alpine,11,0.0
+2026,9,S,COL,Alpine,12,0.0
+2026,9,S,BOR,Audi,13,0.0
+2026,9,S,BEA,Haas,14,0.0
+2026,9,S,HUL,Audi,15,0.0
+2026,9,S,OCO,Haas,16,0.0
+2026,9,S,SAI,Williams,17,0.0
+2026,9,S,ALB,Williams,18,0.0
+2026,9,S,BOT,Cadillac,19,0.0
+2026,9,S,ALO,Aston Martin,20,0.0
+2026,9,S,STR,Aston Martin,21,0.0
+2026,9,S,PER,Cadillac,22,0.0
+2026,10,R,ANT,Mercedes,1,25.0
+2026,10,R,LEC,Ferrari,2,18.0
+2026,10,R,VER,Red Bull,3,15.0
+2026,10,R,HAM,Ferrari,4,12.0
+2026,10,R,PIA,McLaren,5,10.0
+2026,10,R,HAD,Red Bull,6,8.0
+2026,10,R,NOR,McLaren,7,6.0
+2026,10,R,BOR,Audi,8,4.0
+2026,10,R,LIN,Racing Bulls,9,2.0
+2026,10,R,COL,Alpine,10,1.0
+2026,10,R,GAS,Alpine,11,0.0
+2026,10,R,LAW,Racing Bulls,12,0.0
+2026,10,R,HUL,Audi,13,0.0
+2026,10,R,BEA,Haas,14,0.0
+2026,10,R,ALB,Williams,15,0.0
+2026,10,R,SAI,Williams,16,0.0
+2026,10,R,OCO,Haas,17,0.0
+2026,10,R,BOT,Cadillac,18,0.0
+2026,10,R,ALO,Aston Martin,19,0.0
+2026,10,R,STR,Aston Martin,R,0.0
+2026,10,R,PER,Cadillac,R,0.0
+2026,10,R,RUS,Mercedes,R,0.0
+2026,11,R,NOR,McLaren,1,25.0
+2026,11,R,VER,Red Bull,2,18.0
+2026,11,R,ANT,Mercedes,3,15.0
+2026,11,R,LEC,Ferrari,4,12.0
+2026,11,R,HAM,Ferrari,5,10.0
+2026,11,R,HAD,Red Bull,6,8.0
+2026,11,R,RUS,Mercedes,7,6.0
+2026,11,R,LAW,Racing Bulls,8,4.0
+2026,11,R,HUL,Audi,9,2.0
+2026,11,R,LIN,Racing Bulls,10,1.0
+2026,11,R,BOR,Audi,11,0.0
+2026,11,R,GAS,Alpine,12,0.0
+2026,11,R,STR,Aston Martin,13,0.0
+2026,11,R,ALO,Aston Martin,14,0.0
+2026,11,R,COL,Alpine,15,0.0
+2026,11,R,OCO,Haas,16,0.0
+2026,11,R,ALB,Williams,17,0.0
+2026,11,R,SAI,Williams,18,0.0
+2026,11,R,BEA,Haas,19,0.0
+2026,11,R,PIA,McLaren,R,0.0
+2026,11,R,PER,Cadillac,R,0.0
+2026,11,R,BOT,Cadillac,R,0.0
+2026,12,R,NOR,McLaren,1,25.0
+2026,12,R,ANT,Mercedes,2,18.0
+2026,12,R,RUS,Mercedes,3,15.0
+2026,12,R,HAM,Ferrari,4,12.0
+2026,12,R,LEC,Ferrari,5,10.0
+2026,12,R,PIA,McLaren,6,8.0
+2026,12,R,LAW,Red Bull,7,6.0
+2026,12,R,HUL,Audi,8,4.0
+2026,12,R,ALO,Aston Martin,9,2.0
+2026,12,R,GAS,Alpine,10,1.0
+2026,12,R,TSU,Racing Bulls,11,0.0
+2026,12,R,LIN,Racing Bulls,12,0.0
+2026,12,R,BOR,Audi,13,0.0
+2026,12,R,COL,Alpine,14,0.0
+2026,12,R,PER,Cadillac,15,0.0
+2026,12,R,SAI,Williams,16,0.0
+2026,12,R,ALB,Williams,17,0.0
+2026,12,R,BOT,Cadillac,R,0.0
+2026,12,R,OCO,Haas,R,0.0
+2026,12,R,STR,Aston Martin,R,0.0
+2026,12,R,BEA,Haas,R,0.0
+2026,12,R,VER,Red Bull,R,0.0
+2026,12,S,RUS,Mercedes,1,8.0
+2026,12,S,LEC,Ferrari,2,7.0
+2026,12,S,NOR,McLaren,3,6.0
+2026,12,S,ANT,Mercedes,4,5.0
+2026,12,S,PIA,McLaren,5,4.0
+2026,12,S,VER,Red Bull,6,3.0
+2026,12,S,HAM,Ferrari,7,2.0
+2026,12,S,GAS,Alpine,8,1.0
+2026,12,S,BOR,Audi,9,0.0
+2026,12,S,LIN,Racing Bulls,10,0.0
+2026,12,S,LAW,Red Bull,11,0.0
+2026,12,S,COL,Alpine,12,0.0
+2026,12,S,TSU,Racing Bulls,13,0.0
+2026,12,S,OCO,Haas,14,0.0
+2026,12,S,BEA,Haas,15,0.0
+2026,12,S,ALB,Williams,16,0.0
+2026,12,S,STR,Aston Martin,17,0.0
+2026,12,S,ALO,Aston Martin,18,0.0
+2026,12,S,BOT,Cadillac,19,0.0
+2026,12,S,SAI,Williams,20,0.0
+2026,12,S,PER,Cadillac,21,0.0
+2026,12,S,HUL,Audi,R,0.0
+2026,13,R,ANT,Mercedes,1,25.0
+2026,13,R,RUS,Mercedes,2,18.0
+2026,13,R,VER,Red Bull,3,15.0
+2026,13,R,NOR,McLaren,4,12.0
+2026,13,R,PIA,McLaren,5,10.0
+2026,13,R,HAM,Ferrari,6,8.0
+2026,13,R,GAS,Alpine,7,6.0
+2026,13,R,LIN,Racing Bulls,8,4.0
+2026,13,R,COL,Alpine,9,2.0
+2026,13,R,TSU,Racing Bulls,10,1.0
+2026,13,R,BOR,Audi,11,0.0
+2026,13,R,HUL,Audi,12,0.0
+2026,13,R,SAI,Williams,13,0.0
+2026,13,R,LAW,Red Bull,14,0.0
+2026,13,R,BEA,Haas,15,0.0
+2026,13,R,OCO,Haas,16,0.0
+2026,13,R,ALB,Williams,17,0.0
+2026,13,R,PER,Cadillac,18,0.0
+2026,13,R,BOT,Cadillac,19,0.0
+2026,13,R,STR,Aston Martin,R,0.0
+2026,13,R,ALO,Aston Martin,R,0.0
+2026,13,R,LEC,Ferrari,R,0.0
+2026,14,R,ANT,Mercedes,1,25.0
+2026,14,R,VER,Red Bull,2,18.0
+2026,14,R,NOR,McLaren,3,15.0
+2026,14,R,LEC,Ferrari,4,12.0
+2026,14,R,RUS,Mercedes,5,10.0
+2026,14,R,LAW,Red Bull,6,8.0
+2026,14,R,COL,Alpine,7,6.0
+2026,14,R,PIA,McLaren,8,4.0
+2026,14,R,LIN,Racing Bulls,9,2.0
+2026,14,R,HUL,Audi,10,1.0
+2026,14,R,OCO,Haas,11,0.0
+2026,14,R,GAS,Alpine,12,0.0
+2026,14,R,BOR,Audi,13,0.0
+2026,14,R,TSU,Racing Bulls,14,0.0
+2026,14,R,ALB,Williams,15,0.0
+2026,14,R,BEA,Haas,16,0.0
+2026,14,R,ALO,Aston Martin,17,0.0
+2026,14,R,BOT,Cadillac,18,0.0
+2026,14,R,SAI,Williams,R,0.0
+2026,14,R,PER,Cadillac,R,0.0
+2026,14,R,STR,Aston Martin,R,0.0
+2026,14,R,HAM,Ferrari,R,0.0
+2026,15,R,RUS,Mercedes,1,25.0
+2026,15,R,VER,Red Bull,2,18.0
+2026,15,R,HAD,Red Bull,3,15.0
+2026,15,R,LEC,Ferrari,4,12.0
+2026,15,R,ANT,Mercedes,5,10.0
+2026,15,R,HAM,Ferrari,6,8.0
+2026,15,R,LIN,Racing Bulls,7,6.0
+2026,15,R,OCO,Haas,8,4.0
+2026,15,R,BEA,Haas,9,2.0
+2026,15,R,SAI,Williams,10,1.0
+2026,15,R,HUL,Audi,11,0.0
+2026,15,R,LAW,Racing Bulls,12,0.0
+2026,15,R,PIA,McLaren,13,0.0
+2026,15,R,PER,Cadillac,14,0.0
+2026,15,R,BOR,Audi,15,0.0
+2026,15,R,BOT,Cadillac,16,0.0
+2026,15,R,COL,Alpine,R,0.0
+2026,15,R,GAS,Alpine,R,0.0
+2026,15,R,NOR,McLaren,R,0.0
+2026,15,R,ALB,Williams,R,0.0
+2026,15,R,ALO,Aston Martin,R,0.0
+2026,15,R,STR,Aston Martin,R,0.0
+2026,16,R,VER,Red Bull,1,25.0
+2026,16,R,ANT,Mercedes,2,18.0
+2026,16,R,HAM,Ferrari,3,15.0
+2026,16,R,LEC,Ferrari,4,12.0
+2026,16,R,HAD,Red Bull,5,10.0
+2026,16,R,PIA,McLaren,6,8.0
+2026,16,R,LAW,Racing Bulls,7,6.0
+2026,16,R,ALO,Aston Martin,8,4.0
+2026,16,R,NOR,McLaren,9,2.0
+2026,16,R,LIN,Racing Bulls,10,1.0
+2026,16,R,HUL,Audi,11,0.0
+2026,16,R,STR,Aston Martin,12,0.0
+2026,16,R,COL,Alpine,13,0.0
+2026,16,R,BEA,Haas,14,0.0
+2026,16,R,OCO,Haas,15,0.0
+2026,16,R,GAS,Alpine,16,0.0
+2026,16,R,SAI,Williams,17,0.0
+2026,16,R,BOR,Audi,18,0.0
+2026,16,R,PER,Cadillac,19,0.0
+2026,16,R,RUS,Mercedes,20,0.0
+2026,16,R,ALB,Williams,R,0.0
+2026,16,R,BOT,Cadillac,R,0.0
+2026,17,R,VER,Red Bull,1,25.0
+2026,17,R,LEC,Ferrari,2,18.0
+2026,17,R,ANT,Mercedes,3,15.0
+2026,17,R,NOR,McLaren,4,12.0
+2026,17,R,PIA,McLaren,5,10.0
+2026,17,R,HAM,Ferrari,6,8.0
+2026,17,R,LAW,Racing Bulls,7,6.0
+2026,17,R,HUL,Audi,8,4.0
+2026,17,R,RUS,Mercedes,9,2.0
+2026,17,R,HAD,Red Bull,10,1.0
+2026,17,R,GAS,Alpine,11,0.0
+2026,17,R,BEA,Haas,12,0.0
+2026,17,R,OCO,Haas,13,0.0
+2026,17,R,SAI,Williams,14,0.0
+2026,17,R,LIN,Racing Bulls,15,0.0
+2026,17,R,ALO,Aston Martin,16,0.0
+2026,17,R,PER,Cadillac,17,0.0
+2026,17,R,ALB,Williams,18,0.0
+2026,17,R,BOT,Cadillac,19,0.0
+2026,17,R,STR,Aston Martin,R,0.0
+2026,17,R,COL,Alpine,R,0.0
+2026,17,R,BOR,Audi,R,0.0
+2026,17,S,VER,Red Bull,1,8.0
+2026,17,S,HAM,Ferrari,2,7.0
+2026,17,S,LEC,Ferrari,3,6.0
+2026,17,S,ANT,Mercedes,4,5.0
+2026,17,S,LAW,Racing Bulls,5,4.0
+2026,17,S,BEA,Haas,6,3.0
+2026,17,S,HUL,Audi,7,2.0
+2026,17,S,NOR,McLaren,8,1.0
+2026,17,S,GAS,Alpine,9,0.0
+2026,17,S,OCO,Haas,10,0.0
+2026,17,S,ALO,Aston Martin,11,0.0
+2026,17,S,SAI,Williams,12,0.0
+2026,17,S,LIN,Racing Bulls,13,0.0
+2026,17,S,PIA,McLaren,14,0.0
+2026,17,S,ALB,Williams,R,0.0
+2026,17,S,BOR,Audi,R,0.0
+2026,17,S,BOT,Cadillac,R,0.0
+2026,17,S,HAD,Red Bull,R,0.0
+2026,17,S,COL,Alpine,R,0.0
+2026,17,S,RUS,Mercedes,R,0.0
+2026,17,S,PER,Cadillac,R,0.0
+2026,17,S,STR,Aston Martin,R,0.0
+2026,18,R,ANT,Mercedes,1,25.0
+2026,18,R,LEC,Ferrari,2,18.0
+2026,18,R,VER,Red Bull,3,15.0
+2026,18,R,HAM,Ferrari,4,12.0
+2026,18,R,NOR,McLaren,5,10.0
+2026,18,R,HAD,Red Bull,6,8.0
+2026,18,R,PIA,McLaren,7,6.0
+2026,18,R,RUS,Mercedes,8,4.0
+2026,18,R,LAW,Racing Bulls,9,2.0
+2026,18,R,GAS,Alpine,10,1.0
+2026,18,R,HUL,Audi,11,0.0
+2026,18,R,LIN,Racing Bulls,12,0.0
+2026,18,R,BOR,Audi,13,0.0
+2026,18,R,OCO,Haas,14,0.0
+2026,18,R,STR,Aston Martin,15,0.0
+2026,18,R,ALO,Aston Martin,16,0.0
+2026,18,R,ALB,Williams,17,0.0
+2026,18,R,SAI,Williams,18,0.0
+2026,18,R,PER,Cadillac,19,0.0
+2026,18,R,BOT,Cadillac,R,0.0
+2026,18,R,COL,Alpine,R,0.0
+2026,18,R,BEA,Haas,R,0.0
+2026,19,R,VER,Red Bull,1,25.0
+2026,19,R,HAM,Ferrari,2,18.0
+2026,19,R,ANT,Mercedes,3,15.0
+2026,19,R,LEC,Ferrari,4,12.0
+2026,19,R,NOR,McLaren,5,10.0
+2026,19,R,RUS,Mercedes,6,8.0
+2026,19,R,LAW,Racing Bulls,7,6.0
+2026,19,R,BOR,Audi,8,4.0
+2026,19,R,HAD,Red Bull,9,2.0
+2026,19,R,HIR,Haas,10,1.0
+2026,19,R,ALB,Williams,11,0.0
+2026,19,R,SAI,Williams,12,0.0
+2026,19,R,PIA,McLaren,13,0.0
+2026,19,R,HUL,Audi,14,0.0
+2026,19,R,COL,Alpine,15,0.0
+2026,19,R,PER,Cadillac,16,0.0
+2026,19,R,GAS,Alpine,17,0.0
+2026,19,R,LIN,Racing Bulls,R,0.0
+2026,19,R,BEA,Haas,R,0.0
+2026,19,R,BOT,Cadillac,R,0.0
+2026,19,R,STR,Aston Martin,R,0.0
+2026,19,R,ALO,Aston Martin,R,0.0
+2026,20,R,NOR,McLaren,1,25.0
+2026,20,R,VER,Red Bull,2,18.0
+2026,20,R,HAD,Red Bull,3,15.0
+2026,20,R,RUS,Mercedes,4,12.0
+2026,20,R,ANT,Mercedes,5,10.0
+2026,20,R,PIA,McLaren,6,8.0
+2026,20,R,LAW,Racing Bulls,7,6.0
+2026,20,R,LEC,Ferrari,8,4.0
+2026,20,R,HAM,Ferrari,9,2.0
+2026,20,R,HUL,Audi,10,1.0
+2026,20,R,LIN,Racing Bulls,11,0.0
+2026,20,R,ALO,Aston Martin,12,0.0
+2026,20,R,COL,Alpine,13,0.0
+2026,20,R,GAS,Alpine,14,0.0
+2026,20,R,ALB,Williams,15,0.0
+2026,20,R,BOR,Audi,16,0.0
+2026,20,R,BEA,Haas,17,0.0
+2026,20,R,PER,Cadillac,18,0.0
+2026,20,R,SAI,Williams,19,0.0
+2026,20,R,CAM,Haas,20,0.0
+2026,20,R,STR,Aston Martin,R,0.0
+2026,20,R,BOT,Cadillac,R,0.0
+2026,21,R,VER,Red Bull,1,25.0
+2026,21,R,NOR,McLaren,2,18.0
+2026,21,R,PIA,McLaren,3,15.0
+2026,21,R,ANT,Mercedes,4,12.0
+2026,21,R,GAS,Alpine,5,10.0
+2026,21,R,COL,Alpine,6,8.0
+2026,21,R,HAM,Ferrari,7,6.0
+2026,21,R,SAI,Williams,8,4.0
+2026,21,R,RUS,Mercedes,9,2.0
+2026,21,R,LEC,Ferrari,10,1.0
+2026,21,R,HUL,Audi,11,0.0
+2026,21,R,BOR,Audi,12,0.0
+2026,21,R,BEA,Haas,13,0.0
+2026,21,R,LAW,Racing Bulls,14,0.0
+2026,21,R,HAD,Red Bull,15,0.0
+2026,21,R,CAM,Haas,16,0.0
+2026,21,R,STR,Aston Martin,17,0.0
+2026,21,R,BOT,Cadillac,18,0.0
+2026,21,R,ALO,Aston Martin,19,0.0
+2026,21,R,LIN,Racing Bulls,R,0.0
+2026,21,R,PER,Cadillac,R,0.0
+2026,21,R,ALB,Williams,R,0.0
+2026,22,R,ANT,Mercedes,1,25.0
+2026,22,R,RUS,Mercedes,2,18.0
+2026,22,R,PIA,McLaren,3,15.0
+2026,22,R,VER,Red Bull,4,12.0
+2026,22,R,NOR,McLaren,5,10.0
+2026,22,R,HAM,Ferrari,6,8.0
+2026,22,R,LEC,Ferrari,7,6.0
+2026,22,R,HAD,Red Bull,8,4.0
+2026,22,R,LAW,Racing Bulls,9,2.0
+2026,22,R,BOR,Audi,10,1.0
+2026,22,R,BEA,Haas,11,0.0
+2026,22,R,HUL,Audi,12,0.0
+2026,22,R,COL,Alpine,13,0.0
+2026,22,R,GAS,Alpine,14,0.0
+2026,22,R,SAI,Williams,15,0.0
+2026,22,R,CAM,Haas,16,0.0
+2026,22,R,ALB,Williams,17,0.0
+2026,22,R,PER,Cadillac,18,0.0
+2026,22,R,BOT,Cadillac,19,0.0
+2026,22,R,ALO,Aston Martin,R,0.0
+2026,22,R,STR,Aston Martin,R,0.0
+2026,22,R,LIN,Racing Bulls,R,0.0

@@ -1,11 +1,10 @@
-import os
-from flask_sqlalchemy import SQLAlchemy
+from flask import jsonify
 from flask_login import LoginManager, UserMixin
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash, generate_password_hash
 
 db = SQLAlchemy()
 login_manager = LoginManager()
-login_manager.login_view = "auth.login"
 
 
 class User(UserMixin, db.Model):
@@ -32,4 +31,14 @@ class SavedReplay(db.Model):
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    try:
+        return db.session.get(User, int(user_id))
+    except (TypeError, ValueError):
+        return None
+
+
+@login_manager.unauthorized_handler
+def unauthorized():
+    # The API is consumed by the Next.js frontend, so answer with JSON rather
+    # than redirecting to an HTML login page (which no longer exists).
+    return jsonify({"error": "Please sign in to use this feature."}), 401

@@ -1,332 +1,370 @@
 """
-OpenF1 service — lightweight REST API client for live / schedule data.
+OpenF1 service — REST client for schedule and classification data.
 
-API docs: https://openf1.org
-Base URL: https://api.openf1.org/v1
+API docs: https://openf1.org/docs  ·  Base URL: https://api.openf1.org/v1
 
-Used as a fast alternative to FastF1 for schedule/calendar queries
-and basic session info. Does NOT provide detailed telemetry XY coordinates.
+Contract notes (checked against the public docs, Nov 2026):
+* Historical data from 2023 onwards is free and needs no authentication;
+  real-time data during a session needs a paid account. This app only uses
+  historical data.
+* The docs (checked 2026-11-27) do not publish a numeric limit for free
+  historical access. A shared, thread-safe throttle keeps requests inside a
+  conservative, configurable budget (OPENF1_RATE_PER_SECOND /
+  OPENF1_RATE_PER_MINUTE), and HTTP 429 / 5xx responses are retried a
+  bounded number of times (OPENF1_MAX_RETRIES).
+* ``meetings`` and ``sessions`` expose ``is_cancelled``; cancelled events are
+  excluded from the calendar.
+* ``session_result`` is the official classification (position, dnf, dns,
+  dsq). It replaces the old heuristic of taking each driver's last
+  ``/position`` sample, which mis-ordered retirements.
+
+Failures return an empty list (never raise) and are never written to the
+disk cache, so a transient outage cannot become a permanent empty page.
 """
 
-import time
+import logging
+import random
 import threading
+import time
+from collections import deque
+
 import requests
 
-from config import OPENF1_BASE_URL, OPENF1_TIMEOUT
-from services.cache_service import get_cached_result, save_cached_result
+from services import metrics
+
+from config import (
+    OPENF1_BASE_URL,
+    OPENF1_MAX_CONNECT_RETRIES,
+    OPENF1_MAX_RETRIES,
+    OPENF1_RATE_PER_MINUTE,
+    OPENF1_RATE_PER_SECOND,
+    OPENF1_TIMEOUT,
+)
+from services.cache_service import (
+    MemoryCache,
+    TTL_SCHEDULE_CURRENT,
+    get_cached_result,
+    save_cached_result,
+    ttl_for_season,
+)
+
+log = logging.getLogger(__name__)
+
+SOURCE_NAME = "OpenF1"
+MAX_RETRIES = OPENF1_MAX_RETRIES                  # HTTP 429 / 5xx: the server answered, worth waiting
+MAX_CONNECT_RETRIES = OPENF1_MAX_CONNECT_RETRIES  # connection errors/timeouts: likely down, fail fast
+_MEMORY_TTL = 300  # seconds
+
+_mem = MemoryCache(max_entries=512, ttl=_MEMORY_TTL)
+_http = requests.Session()
+_http.headers.update({"User-Agent": "F1DataLab/1.0 (+unofficial fan project)"})
 
 
-# ── In-memory response cache with TTL ────────────────────────────────────
-_response_cache = {}
-_cache_lock = threading.Lock()
-_CACHE_TTL = 300  # 5 minutes
+# ── Rate limiter (configurable; shared by all threads) ──────────────────
+class _Throttle:
+    def __init__(self, per_second=OPENF1_RATE_PER_SECOND, per_minute=OPENF1_RATE_PER_MINUTE):
+        self.per_second = per_second
+        self.per_minute = per_minute
+        self._stamps = deque()
+        self._lock = threading.Lock()
+
+    def wait(self):
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                while self._stamps and now - self._stamps[0] > 60:
+                    self._stamps.popleft()
+                last_second = sum(1 for t in self._stamps if now - t < 1)
+                if len(self._stamps) < self.per_minute and last_second < self.per_second:
+                    self._stamps.append(now)
+                    return
+                if len(self._stamps) >= self.per_minute:
+                    delay = 60 - (now - self._stamps[0]) + 0.05
+                else:
+                    delay = 0.35
+            time.sleep(min(max(delay, 0.05), 5))
 
 
-def _get_mem_cache(key):
-    with _cache_lock:
-        entry = _response_cache.get(key)
-        if entry and (time.time() - entry["ts"]) < _CACHE_TTL:
-            return entry["data"]
-    return None
+_throttle = _Throttle()
 
 
-def _set_mem_cache(key, data):
-    with _cache_lock:
-        _response_cache[key] = {"data": data, "ts": time.time()}
+def _sleep(seconds):
+    time.sleep(seconds)
 
 
 def _get(endpoint, params=None):
     """
-    Make a GET request to the OpenF1 API.
-
-    Returns parsed JSON list/dict on success, empty list on failure.
+    GET an OpenF1 endpoint. Returns parsed JSON (usually a list) or [] on
+    any failure. Retries 429/5xx/timeouts with exponential backoff.
     """
     url = f"{OPENF1_BASE_URL}/{endpoint}"
-    try:
-        resp = requests.get(url, params=params, timeout=OPENF1_TIMEOUT)
-        resp.raise_for_status()
-        return resp.json()
-    except Exception as exc:
-        print(f"[OpenF1] Error fetching {endpoint}: {exc}")
-        return []
+    for attempt in range(MAX_RETRIES + 1):
+        _throttle.wait()
+        started = time.monotonic()
+        try:
+            resp = _http.get(url, params=params, timeout=OPENF1_TIMEOUT)
+            metrics.provider_call("openf1", time.monotonic() - started, ok=resp.status_code < 400)
+        except requests.RequestException as exc:
+            metrics.provider_call("openf1", time.monotonic() - started, ok=False)
+            log.warning("[OpenF1] %s failed (attempt %d): %s", endpoint, attempt + 1, type(exc).__name__)
+            if attempt >= MAX_CONNECT_RETRIES:
+                return []
+            _sleep(1 + random.random() * 0.25)
+            continue
+
+        if resp.status_code == 429 or resp.status_code >= 500:
+            if attempt >= MAX_RETRIES:
+                log.warning("[OpenF1] %s gave HTTP %s after %d attempts", endpoint, resp.status_code, attempt + 1)
+                return []
+            retry_after = resp.headers.get("Retry-After")
+            try:
+                delay = float(retry_after) if retry_after else 2 ** attempt
+            except ValueError:
+                delay = 2 ** attempt
+            _sleep(min(delay, 10) + random.random() * 0.25)
+            continue
+
+        if resp.status_code == 404:
+            return []
+        if resp.status_code >= 400:
+            log.warning("[OpenF1] %s returned HTTP %s", endpoint, resp.status_code)
+            return []
+        try:
+            data = resp.json()
+        except ValueError:
+            log.warning("[OpenF1] %s returned invalid JSON", endpoint)
+            return []
+        # Every OpenF1 endpoint returns a JSON array. Anything else (e.g. an
+        # error object) is treated as "no data" rather than parsed blindly.
+        if not isinstance(data, list):
+            log.warning("[OpenF1] %s returned %s instead of a list", endpoint, type(data).__name__)
+            return []
+        return [row for row in data if isinstance(row, dict)]
+    return []
+
+
+def _cached_fetch(cache_key, fetch, disk_ttl):
+    """Memory → disk → network. Empty results are never cached."""
+    hit = _mem.get(cache_key)
+    if hit:
+        return hit
+    disk = get_cached_result(cache_key, max_age=disk_ttl)
+    if disk:
+        _mem.set(cache_key, disk)
+        return disk
+    data = fetch()
+    if data:
+        save_cached_result(cache_key, data)
+        _mem.set(cache_key, data)
+    return data
+
+
+def clear_memory_cache():
+    _mem.clear()
 
 
 # ── Meetings & Sessions ─────────────────────────────────────────────────
 
 def get_meetings(year: int):
-    """
-    List all meetings (race weekends) for a year.
-    Returns list of dicts with keys:
-        meeting_key, meeting_name, meeting_official_name,
-        location, country_name, date_start, year, ...
-    """
-    cache_key = f"openf1_meetings_{year}"
-
-    # 1. In-memory cache
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
-
-    # 2. Disk cache
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
-
-    # 3. API call
-    data = _get("meetings", {"year": year})
-    if data:
-        save_cached_result(cache_key, data)
-        _set_mem_cache(cache_key, data)
-    return data
+    return _cached_fetch(
+        f"openf1_meetings_{int(year)}",
+        lambda: _get("meetings", {"year": int(year)}),
+        _schedule_ttl(year),
+    )
 
 
-def get_sessions(meeting_key=None, year=None, session_type=None):
-    """
-    List sessions. Filter by meeting_key, year, and/or session_type.
-    session_type examples: "Race", "Qualifying", "Practice 1", etc.
-    """
+def get_sessions(meeting_key=None, year=None, session_type=None, session_name=None):
     params = {}
     if meeting_key:
-        params["meeting_key"] = meeting_key
+        params["meeting_key"] = int(meeting_key)
     if year:
-        params["year"] = year
+        params["year"] = int(year)
     if session_type:
         params["session_type"] = session_type
+    if session_name:
+        params["session_name"] = session_name
+    key = "openf1_sessions_" + "_".join(f"{k}-{v}" for k, v in sorted(params.items()))
+    return _cached_fetch(key, lambda: _get("sessions", params), _schedule_ttl(year))
 
-    cache_key = f"openf1_sessions_{meeting_key}_{year}_{session_type}"
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
 
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
-
-    data = _get("sessions", params)
-    if data:
-        save_cached_result(cache_key, data)
-        _set_mem_cache(cache_key, data)
-    return data
+def _schedule_ttl(year):
+    ttl = ttl_for_season(year)
+    return None if ttl is None else max(ttl, TTL_SCHEDULE_CURRENT)
 
 
 # ── Drivers ──────────────────────────────────────────────────────────────
 
 def get_drivers(session_key: int):
-    """
-    Get all drivers for a session.
-    Returns list of dicts with keys:
-        driver_number, broadcast_name, full_name, name_acronym,
-        team_name, team_colour, ...
-    """
-    cache_key = f"openf1_drivers_{session_key}"
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
+    """Drivers for a session, de-duplicated by driver_number."""
+    if not session_key:
+        return []
 
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
-
-    data = _get("drivers", {"session_key": session_key})
-    if data:
-        # Deduplicate by driver_number (API can return multiple entries)
+    def fetch():
+        data = _get("drivers", {"session_key": int(session_key)})
         seen = {}
-        for d in data:
+        for d in data or []:
             seen[d.get("driver_number")] = d
-        data = list(seen.values())
-        save_cached_result(cache_key, data)
-        _set_mem_cache(cache_key, data)
-    return data
+        return list(seen.values())
+
+    return _cached_fetch(f"openf1_drivers_{int(session_key)}", fetch, None)
 
 
-# ── Positions ────────────────────────────────────────────────────────────
+# ── Raw endpoints (not cached — used for small, specific lookups) ───────
 
 def get_positions(session_key: int, driver_number=None):
-    """Get position data for a session."""
-    params = {"session_key": session_key}
+    params = {"session_key": int(session_key)}
     if driver_number:
-        params["driver_number"] = driver_number
+        params["driver_number"] = int(driver_number)
     return _get("position", params)
 
 
-def get_final_positions(session_key: int):
-    """
-    Get the final position of each driver at the end of a session.
-    Returns a dict: {driver_number: final_position}
-    """
-    cache_key = f"openf1_final_pos_{session_key}"
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
-
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
-
-    positions = get_positions(session_key)
-    if not positions:
-        return {}
-
-    # Take the last position entry for each driver
-    final = {}
-    for p in positions:
-        dn = p.get("driver_number")
-        pos = p.get("position")
-        if dn is not None and pos is not None:
-            final[dn] = pos
-
-    save_cached_result(cache_key, final)
-    _set_mem_cache(cache_key, final)
-    return final
-
-
-# ── Laps ─────────────────────────────────────────────────────────────────
-
 def get_laps(session_key: int, driver_number=None):
-    """Get lap data for a session."""
-    params = {"session_key": session_key}
+    params = {"session_key": int(session_key)}
     if driver_number:
-        params["driver_number"] = driver_number
+        params["driver_number"] = int(driver_number)
     return _get("laps", params)
 
 
-# ── Stints ───────────────────────────────────────────────────────────────
-
 def get_stints(session_key: int, driver_number=None):
-    """Get stint (tyre) data for a session."""
-    params = {"session_key": session_key}
+    params = {"session_key": int(session_key)}
     if driver_number:
-        params["driver_number"] = driver_number
+        params["driver_number"] = int(driver_number)
     return _get("stints", params)
 
 
-# ── Race Control ─────────────────────────────────────────────────────────
-
 def get_race_control(session_key: int):
-    """Get race control messages (flags, penalties, etc.)."""
-    return _get("race_control", {"session_key": session_key})
+    return _get("race_control", {"session_key": int(session_key)})
 
-
-# ── Weather ──────────────────────────────────────────────────────────────
 
 def get_weather(session_key: int):
-    """Get weather data for a session."""
-    return _get("weather", {"session_key": session_key})
+    if not session_key:
+        return []
+    return _cached_fetch(
+        f"openf1_weather_{int(session_key)}",
+        lambda: _get("weather", {"session_key": int(session_key)}),
+        None,
+    )
+
+
+def get_session_result(session_key: int):
+    """Official classification rows for a session (empty if not published)."""
+    if not session_key:
+        return []
+    return _get("session_result", {"session_key": int(session_key)})
 
 
 # ── Schedule helper ──────────────────────────────────────────────────────
 
+def _is_cancelled(item):
+    return bool(item.get("is_cancelled"))
+
+
 def get_event_schedule(year: int):
     """
-    Build an event schedule from OpenF1 meetings + sessions data.
+    Build the season schedule from two requests (meetings + race sessions).
 
-    Returns a list of dicts with normalised keys:
-        round, name, country, date, meeting_key, session_key
+    Returns a list of dicts sorted by date:
+        round, name, country, date, meeting_key, session_key,
+        raceStartUtc, gmtOffset
+
+    The previous implementation issued one ``sessions`` request per meeting
+    (~25 requests in a burst), which exceeded the free-tier limit and cached
+    ``session_key: None`` for races that 429'd.
     """
-    cache_key = f"openf1_schedule_{year}"
+    year = int(year)
 
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
+    def fetch():
+        meetings = _get("meetings", {"year": year})
+        if not meetings:
+            return []
+        race_sessions = _get("sessions", {"year": year, "session_name": "Race"}) or []
+        race_by_meeting = {
+            s.get("meeting_key"): s for s in race_sessions if not _is_cancelled(s)
+        }
 
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
+        events = []
+        for m in sorted(meetings, key=lambda item: item.get("date_start") or ""):
+            name = m.get("meeting_name", "") or ""
+            lowered = name.lower()
+            if "test" in lowered or "pre-season" in lowered or _is_cancelled(m):
+                continue
+            race = race_by_meeting.get(m.get("meeting_key"))
+            events.append({
+                "round": len(events) + 1,
+                "name": name,
+                "country": m.get("country_name", ""),
+                "date": (race or m).get("date_start", "")[:10] if (race or m).get("date_start") else "",
+                "meeting_key": m.get("meeting_key"),
+                "session_key": race.get("session_key") if race else None,
+                "raceStartUtc": race.get("date_start") if race else None,
+                "gmtOffset": (race or m).get("gmt_offset"),
+            })
+        return events
 
-    meetings = get_meetings(year)
-    if not meetings:
-        return []
-
-    events = []
-    round_num = 0
-    for m in sorted(meetings, key=lambda item: item.get("date_start") or ""):
-        meeting_name = m.get("meeting_name", "")
-        if "test" in meeting_name.lower() or "pre-season" in meeting_name.lower():
-            continue
-
-        round_num += 1
-
-        # Try to find the Race session for this meeting
-        race_sessions = get_sessions(
-            meeting_key=m.get("meeting_key"),
-            session_type="Race"
-        )
-        session_key = race_sessions[0].get("session_key") if race_sessions else None
-
-        events.append({
-            "round": round_num,
-            "name": meeting_name,
-            "country": m.get("country_name", ""),
-            "date": m.get("date_start", "")[:10] if m.get("date_start") else "",
-            "meeting_key": m.get("meeting_key"),
-            "session_key": session_key,
-        })
-
-    if events:
-        save_cached_result(cache_key, events)
-        _set_mem_cache(cache_key, events)
-    return events
+    return _cached_fetch(f"openf1_schedule_{year}", fetch, _schedule_ttl(year))
 
 
 # ── Race results (aggregate) ─────────────────────────────────────────────
 
-def get_race_results(session_key: int):
+def _classification_rows(session_key):
     """
-    Get normalised race results for a session.
-
-    Returns a list of dicts sorted by position:
-        [{"position": 1, "driver": "VER", "team": "Red Bull", "driver_number": 1}, ...]
+    Prefer the official ``session_result`` classification. Fall back to the
+    last ``position`` sample per driver only if it is unavailable.
     """
-    cache_key = f"openf1_race_results_{session_key}"
-    mem = _get_mem_cache(cache_key)
-    if mem:
-        return mem
+    rows = get_session_result(session_key)
+    parsed = []
+    for row in rows or []:
+        dn = row.get("driver_number")
+        if dn is None:
+            continue
+        status = "DSQ" if row.get("dsq") else "DNS" if row.get("dns") else "DNF" if row.get("dnf") else "Finished"
+        parsed.append({"driver_number": dn, "position": row.get("position"), "status": status})
+    if parsed:
+        return parsed, "session_result"
 
-    cached = get_cached_result(cache_key)
-    if cached:
-        _set_mem_cache(cache_key, cached)
-        return cached
+    final = {}
+    for p in get_positions(session_key) or []:
+        dn, pos = p.get("driver_number"), p.get("position")
+        if dn is not None and pos is not None:
+            final[dn] = pos
+    return ([{"driver_number": dn, "position": pos, "status": "Unknown"} for dn, pos in final.items()],
+            "position_fallback")
 
-    drivers = get_drivers(session_key)
-    final_positions = get_final_positions(session_key)
 
-    if not drivers or not final_positions:
+RESULTS_TTL_UNKNOWN_YEAR = 24 * 60 * 60
+
+
+def get_race_results(session_key: int, year=None):
+    """
+    Normalised race results sorted by position. Unclassified drivers
+    (position missing) are listed last with ``position: None``.
+
+    ``year`` lets the cache keep finished seasons indefinitely while recent
+    results (which can still change after stewards' decisions) expire.
+    """
+    if not session_key:
         return []
 
-    # Build driver_number -> info map
-    driver_map = {}
-    for d in drivers:
-        dn = d.get("driver_number")
-        driver_map[dn] = {
-            "driver": d.get("name_acronym", "???"),
-            "team": d.get("team_name", "Unknown"),
-            "full_name": d.get("full_name", ""),
-            "driver_number": dn,
-        }
+    def fetch():
+        drivers = get_drivers(session_key)
+        rows, method = _classification_rows(session_key)
+        if not drivers or not rows:
+            return []
+        driver_map = {d.get("driver_number"): d for d in drivers}
+        results = []
+        for row in rows:
+            info = driver_map.get(row["driver_number"], {})
+            results.append({
+                "position": row["position"],
+                "driver": info.get("name_acronym") or "???",
+                "team": info.get("team_name") or "Unknown",
+                "full_name": info.get("full_name", ""),
+                "driver_number": row["driver_number"],
+                "status": row["status"],
+                "classificationSource": method,
+            })
+        results.sort(key=lambda x: (x["position"] is None, x["position"] or 99))
+        return results
 
-    results = []
-    for dn, pos in final_positions.items():
-        info = driver_map.get(dn, {
-            "driver": "???",
-            "team": "Unknown",
-            "full_name": "",
-            "driver_number": dn
-        })
-        results.append({
-            "position": pos,
-            "driver": info["driver"],
-            "team": info["team"],
-            "full_name": info.get("full_name", ""),
-            "driver_number": dn,
-        })
-
-    results.sort(key=lambda x: x["position"])
-
-    save_cached_result(cache_key, results)
-    _set_mem_cache(cache_key, results)
-    return results
+    ttl = ttl_for_season(year) if year else RESULTS_TTL_UNKNOWN_YEAR
+    return _cached_fetch(f"openf1_race_results_{int(session_key)}", fetch, ttl)

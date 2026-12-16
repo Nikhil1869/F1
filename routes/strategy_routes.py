@@ -1,23 +1,25 @@
 """
-NEW ENDPOINT: /api/strategy
+GET /api/strategy — tyre stints for every driver in a session.
 
-Returns tyre stint data for every driver in a session, built from
-FastF1's laps.Compound and laps.TyreLife columns.
-
-Add this route to your existing data_routes.py Blueprint (or a new
-strategy_routes.py Blueprint — register it the same way as your others).
-
-Plugs into the same non-blocking session cache from fastf1_service.py:
-  - Call POST /api/session/load first (your existing async pattern)
-  - Once status == "ready", this endpoint reads from cache instantly
+Built from FastF1's ``Stint``, ``Compound`` and ``TyreLife`` lap columns.
+The session must already be in memory: clients call
+``POST /api/session/load`` first and poll ``/api/session/status/<job_id>``.
+If it is not loaded yet this endpoint answers 409 with a hint instead of
+blocking the request for minutes.
 """
 
-from flask import Blueprint, jsonify, request
+import logging
+
 import pandas as pd
+from flask import Blueprint, jsonify, request
 
-from services.fastf1_service import get_session, SessionNotCachedError
+from services.fastf1_service import SessionNotCachedError, get_session
+from services.validation import parse_round, parse_session_type, parse_year
+from services.provenance import DataStatus, provenance
 
-strategy_bp = Blueprint("strategy", __name__)
+log = logging.getLogger(__name__)
+
+strategy_bp = Blueprint("strategy", __name__, url_prefix="/api")
 
 
 # Official-ish F1 compound colours, used by the frontend Gantt component.
@@ -78,23 +80,19 @@ def strategy():
         ]
     }
     """
-    year      = int(request.args.get("year",    2024))
-    round_num = int(request.args.get("round",   1))
-    ses_type  =     request.args.get("session", "R")
+    year = parse_year(request.args, default=2024)
+    round_num = parse_round(request.args)
+    ses_type = parse_session_type(request.args)
 
     try:
-        session = get_session(year, round_num, ses_type)
+        session = get_session(year, round_num, ses_type, load_if_missing=False)
     except SessionNotCachedError:
-        # Matches the async-loading pattern used elsewhere in the app —
-        # tell the client to trigger /api/session/load first.
         return jsonify({
-            "error": "Session not loaded yet",
-            "hint": (
-                f"POST /api/session/load?year={year}"
-                f"&round={round_num}&session={ses_type} first, "
-                f"then poll /api/session/status/{{job_id}}"
-            ),
-        }), 202
+            "error": "Session not loaded yet.",
+            "status": "not_loaded",
+            "hint": "POST /api/session/load with this year/round/session, poll "
+                    "/api/session/status/<job_id> until ready, then retry.",
+        }), 409
 
     try:
         laps = session.laps
@@ -108,7 +106,7 @@ def strategy():
 
         # Iterate drivers in finishing-order-ish (by driver number is fine)
         for drv in laps["Driver"].unique():
-            drv_laps = laps.pick_driver(drv).sort_values("LapNumber")
+            drv_laps = laps.pick_drivers(drv).sort_values("LapNumber")
 
             if drv_laps.empty:
                 continue
@@ -195,13 +193,15 @@ def strategy():
         # Sort drivers by final classified position if available, else alphabetically
         try:
             results = session.results
-            order = {row["Abbreviation"]: row["Position"] for _, row in results.iterrows()}
-            drivers_payload.sort(
-                key=lambda d: order.get(d["driver"], 999) if order.get(d["driver"]) is not None else 999
-            )
+            order = {
+                row["Abbreviation"]: (float(row["Position"]) if pd.notna(row["Position"]) else 999)
+                for _, row in results.iterrows()
+            }
+            drivers_payload.sort(key=lambda d: (order.get(d["driver"], 999), d["driver"]))
         except Exception:
             drivers_payload.sort(key=lambda d: d["driver"])
 
+        source = getattr(session, "data_source", "FastF1")
         return jsonify({
             "year":              year,
             "round":             round_num,
@@ -209,7 +209,15 @@ def strategy():
             "total_laps":        total_laps,
             "compound_colours":  COMPOUND_COLOURS,
             "drivers":           drivers_payload,
+            "dataSource":        source,
+            "provenance":        provenance(DataStatus.HISTORICAL, f"{source} lap data"),
+            "notes": [
+                f"Stints come from {source} lap data. A new stint starts after a pit stop "
+                "(or a tyre change under a red flag).",
+                "UNKNOWN means the provider did not report a compound for those laps.",
+            ],
         })
 
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    except Exception:
+        log.exception("Strategy build failed for %s round %s %s", year, round_num, ses_type)
+        return jsonify({"error": "Could not build the tyre strategy for this session."}), 500

@@ -1,105 +1,34 @@
-import numpy as np
+"""
+Tyre wear *estimate* — a transparent heuristic, not a model fitted to data.
 
-class BayesianTyreDegradationModel:
-    """
-    A simplified Bayesian State-Space model for tyre degradation estimation.
-    Uses an Unscented Kalman Filter approach (simplified) to estimate hidden tyre wear
-    states based on observed telemetry (speed, lateral G, longitudinal G).
-    """
-    
-    # Base wear coefficients by compound
-    COMPOUND_COEFS = {
-        'SOFT': 0.045,
-        'MEDIUM': 0.025,
-        'HARD': 0.015,
-        'INTERMEDIATE': 0.05,
-        'WET': 0.035,
-        'UNKNOWN': 0.03
-    }
+The previous file described a "Bayesian state-space model / Unscented
+Kalman Filter", but in use it only ever received the compound and the number
+of laps, so its output was a fixed function of those two inputs. It is
+replaced by that function, stated plainly:
 
-    def __init__(self, track_abrasion=1.0, base_temp=30.0):
-        self.track_abrasion = track_abrasion
-        self.base_temp = base_temp
-        
-        # State: [Wear Level (0-100), Current Temp]
-        self.state_mean = np.array([0.0, base_temp])
-        self.state_cov = np.eye(2) * 1.0
+    wear % ≈ laps on the tyre × per-lap rate for the compound × track factor
 
-        # Process noise covariance
-        self.Q = np.array([[0.1, 0.0],
-                           [0.0, 2.0]])
-        
-        # Observation noise covariance
-        self.R = np.array([[5.0]])
+The per-lap rates are illustrative values chosen so softer compounds wear
+faster. They are NOT measured or calibrated against real tyre data, and the
+replay labels the value as an estimate. Real wear depends on track, fuel
+load, temperature, driving style and set-up, none of which are modelled.
+"""
 
-    def predict_step(self, speed, braking, cornering, compound):
-        """
-        Predict the next state based on inputs.
-        """
-        base_wear_rate = self.COMPOUND_COEFS.get(compound, 0.03)
-        
-        # Non-linear wear function
-        energy = (speed / 300.0)**2 + (braking / 100.0)**2 + (cornering)**2
-        wear_increment = base_wear_rate * self.track_abrasion * (1.0 + 0.5 * energy)
-        
-        # Temp dynamics
-        target_temp = self.base_temp + (energy * 50.0)
-        temp_delta = (target_temp - self.state_mean[1]) * 0.1
-        
-        # Update mean
-        self.state_mean[0] += wear_increment
-        self.state_mean[1] += temp_delta
-        
-        # Expand covariance
-        self.state_cov = self.state_cov + self.Q
+ILLUSTRATIVE_WEAR_PCT_PER_LAP = {
+    "SOFT": 3.0,
+    "MEDIUM": 2.0,
+    "HARD": 1.3,
+    "INTERMEDIATE": 2.5,
+    "WET": 2.0,
+    "UNKNOWN": 2.0,
+}
 
-    def update_step(self, observed_grip):
-        """
-        Update the state estimate based on an observation (e.g. inferred grip from slip angle).
-        For this simplified model, we use a basic Kalman gain.
-        """
-        # H matrix (mapping state to observation)
-        # Assume observed grip is inversely proportional to wear
-        H = np.array([[-0.5, 0.0]])
-        
-        # Innovation
-        predicted_obs = 100.0 - (self.state_mean[0] * 0.5)
-        y = observed_grip - predicted_obs
-        
-        # Innovation covariance
-        S = H.dot(self.state_cov).dot(H.T) + self.R
-        
-        # Kalman gain
-        K = self.state_cov.dot(H.T).dot(np.linalg.inv(S))
-        
-        # Update state
-        self.state_mean = self.state_mean + K.dot(y).flatten()
-        self.state_cov = self.state_cov - K.dot(H).dot(self.state_cov)
-        
-        # Constrain wear to 0-100
-        self.state_mean[0] = max(0.0, min(100.0, self.state_mean[0]))
+METHOD = "heuristic"  # one of: measured | heuristic | statistical-model
 
-    def estimate_health(self):
-        """Returns the estimated tyre health (100 is new, 0 is dead)."""
-        return 100.0 - self.state_mean[0]
 
-    def reset(self):
-        """Reset state for a new tyre."""
-        self.state_mean = np.array([0.0, self.base_temp])
-        self.state_cov = np.eye(2) * 1.0
-
-def calculate_tyre_health(compound, laps_run, track_abrasion=1.0):
-    """
-    A utility function to quickly estimate tyre health over a stint without running
-    the full filter over time-series data.
-    """
-    model = BayesianTyreDegradationModel(track_abrasion=track_abrasion)
-    
-    # Simulate laps
-    for _ in range(int(laps_run)):
-        # Simulate average lap dynamics
-        # speed (km/h), braking (%), cornering (g)
-        for _ in range(20): # 20 mini-steps per lap
-            model.predict_step(200, 20, 2.0, compound)
-            
-    return max(0.0, model.estimate_health())
+def estimate_tyre_wear_pct(compound, laps_on_tyre, track_factor=1.0):
+    """Estimated wear in percent (0-100) for a tyre of this compound and age."""
+    if laps_on_tyre is None or laps_on_tyre < 0:
+        return None
+    rate = ILLUSTRATIVE_WEAR_PCT_PER_LAP.get(str(compound).upper(), ILLUSTRATIVE_WEAR_PCT_PER_LAP["UNKNOWN"])
+    return round(min(100.0, max(0.0, laps_on_tyre * rate * track_factor)), 1)

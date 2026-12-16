@@ -1,0 +1,441 @@
+year,round,date,event,driver,team,grid,position,points,status
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,PER,Red Bull,2.0,2.0,18.0,2
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,ALO,Aston Martin,5.0,3.0,15.0,3
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,SAI,Ferrari,4.0,4.0,12.0,4
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,HAM,Mercedes,7.0,5.0,10.0,5
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,STR,Aston Martin,8.0,6.0,8.0,6
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,RUS,Mercedes,6.0,7.0,6.0,7
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,BOT,Alfa Romeo,12.0,8.0,4.0,8
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,GAS,Alpine,20.0,9.0,2.0,9
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,ALB,Williams,15.0,10.0,1.0,10
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,TSU,AlphaTauri,14.0,11.0,0.0,11
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,SAR,Williams,16.0,12.0,0.0,12
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,MAG,Haas,17.0,13.0,0.0,13
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,DEV,AlphaTauri,19.0,14.0,0.0,14
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,HUL,Haas,10.0,15.0,0.0,15
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,ZHO,Alfa Romeo,13.0,16.0,0.0,16
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,NOR,McLaren,11.0,17.0,0.0,17
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,OCO,Alpine,9.0,,0.0,Withdrew
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,LEC,Ferrari,3.0,,0.0,Engine
+2023,1,2023-03-05T12:00:00Z,Bahrain Grand Prix,PIA,McLaren,18.0,,0.0,Electrical
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,PER,Red Bull,1.0,1.0,25.0,1
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,VER,Red Bull,15.0,2.0,19.0,2
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,ALO,Aston Martin,2.0,3.0,15.0,3
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,RUS,Mercedes,3.0,4.0,12.0,4
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,HAM,Mercedes,7.0,5.0,10.0,5
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,SAI,Ferrari,4.0,6.0,8.0,6
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,LEC,Ferrari,12.0,7.0,6.0,7
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,OCO,Alpine,6.0,8.0,4.0,8
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,GAS,Alpine,9.0,9.0,2.0,9
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,MAG,Haas,13.0,10.0,1.0,10
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,TSU,AlphaTauri,16.0,11.0,0.0,11
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,HUL,Haas,10.0,12.0,0.0,12
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,ZHO,Alfa Romeo,11.0,13.0,0.0,13
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,DEV,AlphaTauri,18.0,14.0,0.0,14
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,PIA,McLaren,8.0,15.0,0.0,15
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,SAR,Williams,20.0,16.0,0.0,16
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,NOR,McLaren,19.0,17.0,0.0,17
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,BOT,Alfa Romeo,14.0,18.0,0.0,18
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,ALB,Williams,17.0,,0.0,Brakes
+2023,2,2023-03-19T12:00:00Z,Saudi Arabian Grand Prix,STR,Aston Martin,5.0,,0.0,Engine
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,HAM,Mercedes,3.0,2.0,18.0,2
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,ALO,Aston Martin,4.0,3.0,15.0,3
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,STR,Aston Martin,6.0,4.0,12.0,4
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,PER,Red Bull,0.0,5.0,11.0,5
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,NOR,McLaren,13.0,6.0,8.0,6
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,HUL,Haas,10.0,7.0,6.0,7
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,PIA,McLaren,16.0,8.0,4.0,8
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,ZHO,Alfa Romeo,17.0,9.0,2.0,9
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,TSU,AlphaTauri,12.0,10.0,1.0,10
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,BOT,Alfa Romeo,0.0,11.0,0.0,11
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,SAI,Ferrari,5.0,12.0,0.0,12
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,GAS,Alpine,9.0,13.0,0.0,Collision
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,OCO,Alpine,11.0,14.0,0.0,Collision
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,DEV,AlphaTauri,15.0,15.0,0.0,Collision
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,SAR,Williams,18.0,16.0,0.0,Collision
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,MAG,Haas,14.0,17.0,0.0,Accident
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,RUS,Mercedes,2.0,,0.0,Engine
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,ALB,Williams,8.0,,0.0,Accident
+2023,3,2023-04-02T12:00:00Z,Australian Grand Prix,LEC,Ferrari,7.0,,0.0,Collision
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,PER,Red Bull,3.0,1.0,25.0,1
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,VER,Red Bull,2.0,2.0,18.0,2
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,LEC,Ferrari,1.0,3.0,15.0,3
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,ALO,Aston Martin,6.0,4.0,12.0,4
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,SAI,Ferrari,4.0,5.0,10.0,5
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,HAM,Mercedes,5.0,6.0,8.0,6
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,STR,Aston Martin,9.0,7.0,6.0,7
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,RUS,Mercedes,11.0,8.0,5.0,8
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,NOR,McLaren,7.0,9.0,2.0,9
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,TSU,AlphaTauri,8.0,10.0,1.0,10
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,PIA,McLaren,10.0,11.0,0.0,11
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,ALB,Williams,12.0,12.0,0.0,12
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,MAG,Haas,16.0,13.0,0.0,13
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,GAS,Alpine,17.0,14.0,0.0,14
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,OCO,Alpine,0.0,15.0,0.0,15
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,SAR,Williams,14.0,16.0,0.0,16
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,HUL,Haas,0.0,17.0,0.0,17
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,BOT,Alfa Romeo,13.0,18.0,0.0,18
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,ZHO,Alfa Romeo,15.0,,0.0,Overheating
+2023,4,2023-04-30T12:00:00Z,Azerbaijan Grand Prix,DEV,AlphaTauri,18.0,,0.0,Accident
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,VER,Red Bull,9.0,1.0,26.0,1
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,PER,Red Bull,1.0,2.0,18.0,2
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,ALO,Aston Martin,2.0,3.0,15.0,3
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,RUS,Mercedes,6.0,4.0,12.0,4
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,SAI,Ferrari,3.0,5.0,10.0,5
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,HAM,Mercedes,13.0,6.0,8.0,6
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,LEC,Ferrari,7.0,7.0,6.0,7
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,GAS,Alpine,5.0,8.0,4.0,8
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,OCO,Alpine,8.0,9.0,2.0,9
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,MAG,Haas,4.0,10.0,1.0,10
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,TSU,AlphaTauri,17.0,11.0,0.0,11
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,STR,Aston Martin,18.0,12.0,0.0,12
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,BOT,Alfa Romeo,10.0,13.0,0.0,13
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,ALB,Williams,11.0,14.0,0.0,14
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,HUL,Haas,12.0,15.0,0.0,15
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,ZHO,Alfa Romeo,14.0,16.0,0.0,16
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,NOR,McLaren,16.0,17.0,0.0,17
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,DEV,AlphaTauri,15.0,18.0,0.0,18
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,PIA,McLaren,19.0,19.0,0.0,19
+2023,5,2023-05-07T12:00:00Z,Miami Grand Prix,SAR,Williams,20.0,20.0,0.0,20
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,ALO,Aston Martin,2.0,2.0,18.0,2
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,OCO,Alpine,3.0,3.0,15.0,3
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,HAM,Mercedes,5.0,4.0,13.0,4
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,RUS,Mercedes,8.0,5.0,10.0,5
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,LEC,Ferrari,6.0,6.0,8.0,6
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,GAS,Alpine,7.0,7.0,6.0,7
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,SAI,Ferrari,4.0,8.0,4.0,8
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,NOR,McLaren,10.0,9.0,2.0,9
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,PIA,McLaren,11.0,10.0,1.0,10
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,BOT,Alfa Romeo,15.0,11.0,0.0,11
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,DEV,AlphaTauri,12.0,12.0,0.0,12
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,ZHO,Alfa Romeo,19.0,13.0,0.0,13
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,ALB,Williams,13.0,14.0,0.0,14
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,TSU,AlphaTauri,9.0,15.0,0.0,15
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,PER,Red Bull,20.0,16.0,0.0,16
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,HUL,Haas,18.0,17.0,0.0,17
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,SAR,Williams,16.0,18.0,0.0,18
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,MAG,Haas,17.0,19.0,0.0,Accident damage
+2023,6,2023-05-28T12:00:00Z,Monaco Grand Prix,STR,Aston Martin,14.0,,0.0,Accident damage
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,HAM,Mercedes,4.0,2.0,18.0,2
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,RUS,Mercedes,12.0,3.0,15.0,3
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,PER,Red Bull,11.0,4.0,12.0,4
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,SAI,Ferrari,2.0,5.0,10.0,5
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,STR,Aston Martin,5.0,6.0,8.0,6
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,ALO,Aston Martin,8.0,7.0,6.0,7
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,OCO,Alpine,6.0,8.0,4.0,8
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,ZHO,Alfa Romeo,13.0,9.0,2.0,9
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,GAS,Alpine,10.0,10.0,1.0,10
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,LEC,Ferrari,0.0,11.0,0.0,11
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,TSU,AlphaTauri,15.0,12.0,0.0,12
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,PIA,McLaren,9.0,13.0,0.0,13
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,DEV,AlphaTauri,14.0,14.0,0.0,14
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,HUL,Haas,7.0,15.0,0.0,15
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,ALB,Williams,18.0,16.0,0.0,16
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,NOR,McLaren,3.0,17.0,0.0,17
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,MAG,Haas,17.0,18.0,0.0,18
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,BOT,Alfa Romeo,16.0,19.0,0.0,19
+2023,7,2023-06-04T12:00:00Z,Spanish Grand Prix,SAR,Williams,0.0,20.0,0.0,20
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,ALO,Aston Martin,2.0,2.0,18.0,2
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,HAM,Mercedes,3.0,3.0,15.0,3
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,LEC,Ferrari,10.0,4.0,12.0,4
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,SAI,Ferrari,11.0,5.0,10.0,5
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,PER,Red Bull,12.0,6.0,9.0,6
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,ALB,Williams,9.0,7.0,6.0,7
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,OCO,Alpine,6.0,8.0,4.0,8
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,STR,Aston Martin,16.0,9.0,2.0,9
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,BOT,Alfa Romeo,14.0,10.0,1.0,10
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,PIA,McLaren,8.0,11.0,0.0,11
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,GAS,Alpine,15.0,12.0,0.0,12
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,NOR,McLaren,7.0,13.0,0.0,13
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,TSU,AlphaTauri,19.0,14.0,0.0,14
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,HUL,Haas,5.0,15.0,0.0,15
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,ZHO,Alfa Romeo,20.0,16.0,0.0,16
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,MAG,Haas,13.0,17.0,0.0,17
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,DEV,AlphaTauri,17.0,18.0,0.0,18
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,RUS,Mercedes,4.0,,0.0,Brakes
+2023,8,2023-06-18T12:00:00Z,Canadian Grand Prix,SAR,Williams,18.0,,0.0,Oil leak
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,LEC,Ferrari,2.0,2.0,18.0,2
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,PER,Red Bull,15.0,3.0,15.0,3
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,NOR,McLaren,4.0,4.0,12.0,4
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,ALO,Aston Martin,7.0,5.0,10.0,5
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,SAI,Ferrari,3.0,6.0,8.0,6
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,RUS,Mercedes,11.0,7.0,6.0,7
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,HAM,Mercedes,5.0,8.0,4.0,8
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,STR,Aston Martin,6.0,9.0,2.0,9
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,GAS,Alpine,9.0,10.0,1.0,10
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,ALB,Williams,10.0,11.0,0.0,11
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,ZHO,Alfa Romeo,17.0,12.0,0.0,12
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,SAR,Williams,18.0,13.0,0.0,13
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,OCO,Alpine,12.0,14.0,0.0,14
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,BOT,Alfa Romeo,0.0,15.0,0.0,15
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,PIA,McLaren,13.0,16.0,0.0,16
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,DEV,AlphaTauri,0.0,17.0,0.0,17
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,MAG,Haas,0.0,18.0,0.0,18
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,TSU,AlphaTauri,16.0,19.0,0.0,19
+2023,9,2023-07-02T12:00:00Z,Austrian Grand Prix,HUL,Haas,8.0,,0.0,Engine
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,HAM,Mercedes,7.0,3.0,15.0,3
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,PIA,McLaren,3.0,4.0,12.0,4
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,RUS,Mercedes,6.0,5.0,10.0,5
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,PER,Red Bull,15.0,6.0,8.0,6
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,ALO,Aston Martin,9.0,7.0,6.0,7
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,ALB,Williams,8.0,8.0,4.0,8
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,LEC,Ferrari,4.0,9.0,2.0,9
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,SAI,Ferrari,5.0,10.0,1.0,10
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,SAR,Williams,14.0,11.0,0.0,11
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,BOT,Alfa Romeo,20.0,12.0,0.0,12
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,HUL,Haas,11.0,13.0,0.0,13
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,STR,Aston Martin,12.0,14.0,0.0,14
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,ZHO,Alfa Romeo,17.0,15.0,0.0,15
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,TSU,AlphaTauri,16.0,16.0,0.0,16
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,DEV,AlphaTauri,18.0,17.0,0.0,17
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,GAS,Alpine,10.0,18.0,0.0,Collision
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,MAG,Haas,19.0,,0.0,Engine
+2023,10,2023-07-09T12:00:00Z,British Grand Prix,OCO,Alpine,13.0,,0.0,Oil leak
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,VER,Red Bull,2.0,1.0,26.0,1
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,NOR,McLaren,3.0,2.0,18.0,2
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,PER,Red Bull,9.0,3.0,15.0,3
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,HAM,Mercedes,1.0,4.0,12.0,4
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,PIA,McLaren,4.0,5.0,10.0,5
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,RUS,Mercedes,18.0,6.0,8.0,6
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,LEC,Ferrari,6.0,7.0,6.0,7
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,SAI,Ferrari,11.0,8.0,4.0,8
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,ALO,Aston Martin,8.0,9.0,2.0,9
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,STR,Aston Martin,14.0,10.0,1.0,10
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,ALB,Williams,16.0,11.0,0.0,11
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,BOT,Alfa Romeo,7.0,12.0,0.0,12
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,RIC,AlphaTauri,13.0,13.0,0.0,13
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,HUL,Haas,10.0,14.0,0.0,14
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,TSU,AlphaTauri,17.0,15.0,0.0,15
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,ZHO,Alfa Romeo,5.0,16.0,0.0,16
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,MAG,Haas,19.0,17.0,0.0,17
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,SAR,Williams,20.0,18.0,0.0,Withdrew
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,OCO,Alpine,12.0,,0.0,Collision
+2023,11,2023-07-23T12:00:00Z,Hungarian Grand Prix,GAS,Alpine,15.0,,0.0,Collision
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,VER,Red Bull,6.0,1.0,25.0,1
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,PER,Red Bull,2.0,2.0,18.0,2
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,LEC,Ferrari,1.0,3.0,15.0,3
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,HAM,Mercedes,3.0,4.0,13.0,4
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,ALO,Aston Martin,9.0,5.0,10.0,5
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,RUS,Mercedes,8.0,6.0,8.0,6
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,NOR,McLaren,7.0,7.0,6.0,7
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,OCO,Alpine,14.0,8.0,4.0,8
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,STR,Aston Martin,10.0,9.0,2.0,9
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,TSU,AlphaTauri,11.0,10.0,1.0,10
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,GAS,Alpine,12.0,11.0,0.0,11
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,BOT,Alfa Romeo,13.0,12.0,0.0,12
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,ZHO,Alfa Romeo,17.0,13.0,0.0,13
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,ALB,Williams,15.0,14.0,0.0,14
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,MAG,Haas,16.0,15.0,0.0,15
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,RIC,AlphaTauri,19.0,16.0,0.0,16
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,SAR,Williams,18.0,17.0,0.0,17
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,HUL,Haas,0.0,18.0,0.0,18
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,SAI,Ferrari,4.0,,0.0,Collision damage
+2023,12,2023-07-30T12:00:00Z,Belgian Grand Prix,PIA,McLaren,5.0,,0.0,Collision damage
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,ALO,Aston Martin,5.0,2.0,19.0,2
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,GAS,Alpine,12.0,3.0,15.0,3
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,PER,Red Bull,7.0,4.0,12.0,4
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,SAI,Ferrari,6.0,5.0,10.0,5
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,HAM,Mercedes,13.0,6.0,8.0,6
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,NOR,McLaren,2.0,7.0,6.0,7
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,ALB,Williams,4.0,8.0,4.0,8
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,PIA,McLaren,8.0,9.0,2.0,9
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,OCO,Alpine,16.0,10.0,1.0,10
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,STR,Aston Martin,11.0,11.0,0.0,11
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,HUL,Haas,14.0,12.0,0.0,12
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,LAW,AlphaTauri,19.0,13.0,0.0,13
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,BOT,Alfa Romeo,18.0,14.0,0.0,14
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,TSU,AlphaTauri,17.0,15.0,0.0,15
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,MAG,Haas,0.0,16.0,0.0,16
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,RUS,Mercedes,3.0,17.0,0.0,17
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,ZHO,Alfa Romeo,15.0,,0.0,Accident
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,LEC,Ferrari,9.0,,0.0,Undertray
+2023,13,2023-08-27T12:00:00Z,Dutch Grand Prix,SAR,Williams,10.0,,0.0,Hydraulics
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,VER,Red Bull,2.0,1.0,25.0,1
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,PER,Red Bull,5.0,2.0,18.0,2
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,SAI,Ferrari,1.0,3.0,15.0,3
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,LEC,Ferrari,3.0,4.0,12.0,4
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,RUS,Mercedes,4.0,5.0,10.0,5
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,HAM,Mercedes,8.0,6.0,8.0,6
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,ALB,Williams,6.0,7.0,6.0,7
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,NOR,McLaren,9.0,8.0,4.0,8
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,ALO,Aston Martin,10.0,9.0,2.0,9
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,BOT,Alfa Romeo,14.0,10.0,1.0,10
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,LAW,AlphaTauri,12.0,11.0,0.0,11
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,PIA,McLaren,7.0,12.0,0.0,12
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,SAR,Williams,15.0,13.0,0.0,13
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,ZHO,Alfa Romeo,16.0,14.0,0.0,14
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,GAS,Alpine,17.0,15.0,0.0,15
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,STR,Aston Martin,20.0,16.0,0.0,16
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,HUL,Haas,13.0,17.0,0.0,17
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,MAG,Haas,19.0,18.0,0.0,18
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,OCO,Alpine,18.0,,0.0,Steering
+2023,14,2023-09-03T12:00:00Z,Italian Grand Prix,TSU,AlphaTauri,,,0.0,Engine
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,SAI,Ferrari,1.0,1.0,25.0,1
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,NOR,McLaren,4.0,2.0,18.0,2
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,HAM,Mercedes,5.0,3.0,16.0,3
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,LEC,Ferrari,3.0,4.0,12.0,4
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,VER,Red Bull,11.0,5.0,10.0,5
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,GAS,Alpine,12.0,6.0,8.0,6
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,PIA,McLaren,17.0,7.0,6.0,7
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,PER,Red Bull,13.0,8.0,4.0,8
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,LAW,AlphaTauri,10.0,9.0,2.0,9
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,MAG,Haas,6.0,10.0,1.0,10
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,ALB,Williams,14.0,11.0,0.0,11
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,ZHO,Alfa Romeo,0.0,12.0,0.0,12
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,HUL,Haas,9.0,13.0,0.0,13
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,SAR,Williams,18.0,14.0,0.0,14
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,ALO,Aston Martin,7.0,15.0,0.0,15
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,RUS,Mercedes,2.0,16.0,0.0,Accident
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,BOT,Alfa Romeo,16.0,,0.0,Hydraulics
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,OCO,Alpine,8.0,,0.0,Gearbox
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,TSU,AlphaTauri,15.0,,0.0,Collision damage
+2023,15,2023-09-17T12:00:00Z,Singapore Grand Prix,STR,Aston Martin,,,0.0,Accident in qualifying
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,NOR,McLaren,3.0,2.0,18.0,2
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,PIA,McLaren,2.0,3.0,15.0,3
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,LEC,Ferrari,4.0,4.0,12.0,4
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,HAM,Mercedes,7.0,5.0,10.0,5
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,SAI,Ferrari,6.0,6.0,8.0,6
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,RUS,Mercedes,8.0,7.0,6.0,7
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,ALO,Aston Martin,10.0,8.0,4.0,8
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,OCO,Alpine,14.0,9.0,2.0,9
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,GAS,Alpine,12.0,10.0,1.0,10
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,LAW,AlphaTauri,11.0,11.0,0.0,11
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,TSU,AlphaTauri,9.0,12.0,0.0,12
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,ZHO,Alfa Romeo,19.0,13.0,0.0,13
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,HUL,Haas,18.0,14.0,0.0,14
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,MAG,Haas,15.0,15.0,0.0,15
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,ALB,Williams,13.0,,0.0,Undertray
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,SAR,Williams,20.0,,0.0,Undertray
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,STR,Aston Martin,17.0,,0.0,Rear wing
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,PER,Red Bull,5.0,,0.0,Withdrew
+2023,16,2023-09-24T12:00:00Z,Japanese Grand Prix,BOT,Alfa Romeo,16.0,,0.0,Undertray
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,PIA,McLaren,6.0,2.0,18.0,2
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,NOR,McLaren,10.0,3.0,15.0,3
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,RUS,Mercedes,2.0,4.0,12.0,4
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,LEC,Ferrari,5.0,5.0,10.0,5
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,ALO,Aston Martin,4.0,6.0,8.0,6
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,OCO,Alpine,8.0,7.0,6.0,7
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,BOT,Alfa Romeo,9.0,8.0,4.0,8
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,ZHO,Alfa Romeo,19.0,9.0,2.0,9
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,PER,Red Bull,20.0,10.0,1.0,10
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,STR,Aston Martin,16.0,11.0,0.0,11
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,GAS,Alpine,7.0,12.0,0.0,12
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,ALB,Williams,13.0,13.0,0.0,13
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,MAG,Haas,18.0,14.0,0.0,14
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,TSU,AlphaTauri,11.0,15.0,0.0,15
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,HUL,Haas,12.0,16.0,0.0,16
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,LAW,AlphaTauri,17.0,17.0,0.0,17
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,SAR,Williams,15.0,,0.0,Unwell
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,HAM,Mercedes,3.0,,0.0,Collision
+2023,17,2023-10-08T12:00:00Z,Qatar Grand Prix,SAI,Ferrari,,,0.0,Fuel leak
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,VER,Red Bull,6.0,1.0,25.0,1
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,NOR,McLaren,2.0,2.0,18.0,2
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,SAI,Ferrari,4.0,3.0,15.0,3
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,PER,Red Bull,9.0,4.0,12.0,4
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,RUS,Mercedes,5.0,5.0,10.0,5
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,GAS,Alpine,7.0,6.0,8.0,6
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,STR,Aston Martin,0.0,7.0,6.0,7
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,TSU,AlphaTauri,11.0,8.0,5.0,8
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,ALB,Williams,15.0,9.0,2.0,9
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,SAR,Williams,16.0,10.0,1.0,10
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,HUL,Haas,0.0,11.0,0.0,11
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,BOT,Alfa Romeo,13.0,12.0,0.0,12
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,ZHO,Alfa Romeo,12.0,13.0,0.0,13
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,MAG,Haas,0.0,14.0,0.0,14
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,RIC,AlphaTauri,14.0,15.0,0.0,15
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,ALO,Aston Martin,0.0,,0.0,Undertray
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,PIA,McLaren,10.0,,0.0,Collision damage
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,OCO,Alpine,8.0,,0.0,Collision damage
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,HAM,Mercedes,3.0,,0.0,Illegal skid block wear
+2023,18,2023-10-22T12:00:00Z,United States Grand Prix,LEC,Ferrari,1.0,,0.0,Illegal skid block wear
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,VER,Red Bull,3.0,1.0,25.0,1
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,HAM,Mercedes,6.0,2.0,19.0,2
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,LEC,Ferrari,1.0,3.0,15.0,3
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,SAI,Ferrari,2.0,4.0,12.0,4
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,NOR,McLaren,17.0,5.0,10.0,5
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,RUS,Mercedes,8.0,6.0,8.0,6
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,RIC,AlphaTauri,4.0,7.0,6.0,7
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,PIA,McLaren,7.0,8.0,4.0,8
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,ALB,Williams,14.0,9.0,2.0,9
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,OCO,Alpine,15.0,10.0,1.0,10
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,GAS,Alpine,11.0,11.0,0.0,11
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,TSU,AlphaTauri,18.0,12.0,0.0,12
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,HUL,Haas,12.0,13.0,0.0,13
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,ZHO,Alfa Romeo,10.0,14.0,0.0,14
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,BOT,Alfa Romeo,9.0,15.0,0.0,15
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,SAR,Williams,19.0,16.0,0.0,Fuel pump
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,STR,Aston Martin,0.0,17.0,0.0,Collision damage
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,ALO,Aston Martin,13.0,,0.0,Collision damage
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,MAG,Haas,16.0,,0.0,Suspension
+2023,19,2023-10-29T12:00:00Z,Mexican Grand Prix,PER,Red Bull,5.0,,0.0,Collision damage
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,NOR,McLaren,6.0,2.0,19.0,2
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,ALO,Aston Martin,4.0,3.0,15.0,3
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,PER,Red Bull,9.0,4.0,12.0,4
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,STR,Aston Martin,3.0,5.0,10.0,5
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,SAI,Ferrari,7.0,6.0,8.0,6
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,GAS,Alpine,15.0,7.0,6.0,7
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,HAM,Mercedes,5.0,8.0,4.0,8
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,TSU,AlphaTauri,16.0,9.0,2.0,9
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,OCO,Alpine,14.0,10.0,1.0,10
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,SAR,Williams,19.0,11.0,0.0,11
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,HUL,Haas,11.0,12.0,0.0,12
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,RIC,AlphaTauri,17.0,13.0,0.0,13
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,PIA,McLaren,10.0,14.0,0.0,14
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,RUS,Mercedes,8.0,,0.0,Overheating
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,BOT,Alfa Romeo,18.0,,0.0,Hydraulics
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,ZHO,Alfa Romeo,20.0,,0.0,Engine
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,MAG,Haas,12.0,,0.0,Collision
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,ALB,Williams,13.0,,0.0,Collision
+2023,20,2023-11-05T12:00:00Z,São Paulo Grand Prix,LEC,Ferrari,2.0,,0.0,Hydraulics
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,VER,Red Bull,2.0,1.0,25.0,1
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,LEC,Ferrari,1.0,2.0,18.0,2
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,PER,Red Bull,11.0,3.0,15.0,3
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,OCO,Alpine,16.0,4.0,12.0,4
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,STR,Aston Martin,19.0,5.0,10.0,5
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,SAI,Ferrari,12.0,6.0,8.0,6
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,HAM,Mercedes,10.0,7.0,6.0,7
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,RUS,Mercedes,3.0,8.0,4.0,8
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,ALO,Aston Martin,9.0,9.0,2.0,9
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,PIA,McLaren,18.0,10.0,2.0,10
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,GAS,Alpine,4.0,11.0,0.0,11
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,ALB,Williams,5.0,12.0,0.0,12
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,MAG,Haas,8.0,13.0,0.0,13
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,RIC,AlphaTauri,14.0,14.0,0.0,14
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,ZHO,Alfa Romeo,17.0,15.0,0.0,15
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,SAR,Williams,6.0,16.0,0.0,16
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,BOT,Alfa Romeo,7.0,17.0,0.0,17
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,TSU,AlphaTauri,20.0,18.0,0.0,Gearbox
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,HUL,Haas,13.0,19.0,0.0,Engine
+2023,21,2023-11-19T12:00:00Z,Las Vegas Grand Prix,NOR,McLaren,15.0,,0.0,Accident
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,VER,Red Bull,1.0,1.0,26.0,1
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,LEC,Ferrari,2.0,2.0,18.0,2
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,RUS,Mercedes,4.0,3.0,15.0,3
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,PER,Red Bull,9.0,4.0,12.0,4
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,NOR,McLaren,5.0,5.0,10.0,5
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,PIA,McLaren,3.0,6.0,8.0,6
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,ALO,Aston Martin,7.0,7.0,6.0,7
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,TSU,AlphaTauri,6.0,8.0,4.0,8
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,HAM,Mercedes,11.0,9.0,2.0,9
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,STR,Aston Martin,13.0,10.0,1.0,10
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,RIC,AlphaTauri,15.0,11.0,0.0,11
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,OCO,Alpine,12.0,12.0,0.0,12
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,GAS,Alpine,10.0,13.0,0.0,13
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,ALB,Williams,14.0,14.0,0.0,14
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,HUL,Haas,8.0,15.0,0.0,15
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,SAR,Williams,20.0,16.0,0.0,16
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,ZHO,Alfa Romeo,19.0,17.0,0.0,17
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,SAI,Ferrari,16.0,18.0,0.0,Engine
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,BOT,Alfa Romeo,18.0,19.0,0.0,19
+2023,22,2023-11-26T12:00:00Z,Abu Dhabi Grand Prix,MAG,Haas,17.0,20.0,0.0,20

@@ -1,0 +1,341 @@
+year,round,date,event,driver,team,grid,position,points,status
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,BOT,Mercedes,1.0,1.0,25.0,1
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,LEC,Ferrari,7.0,2.0,18.0,2
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,NOR,McLaren,3.0,3.0,16.0,3
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,HAM,Mercedes,5.0,4.0,12.0,4
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,SAI,McLaren,8.0,5.0,10.0,5
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,PER,Racing Point,6.0,6.0,8.0,6
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,GAS,AlphaTauri,12.0,7.0,6.0,7
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,OCO,Renault,14.0,8.0,4.0,8
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,GIO,Alfa Romeo,18.0,9.0,2.0,9
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,VET,Ferrari,11.0,10.0,1.0,10
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,LAT,Williams,20.0,11.0,0.0,11
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,KVY,AlphaTauri,13.0,12.0,0.0,Suspension
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,ALB,Red Bull,4.0,13.0,0.0,Electronics
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,RAI,Alfa Romeo,19.0,,0.0,Wheel
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,RUS,Williams,17.0,,0.0,Fuel pressure
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,GRO,Haas,15.0,,0.0,Brakes
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,MAG,Haas,16.0,,0.0,Brakes
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,STR,Racing Point,9.0,,0.0,Engine
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,RIC,Renault,10.0,,0.0,Overheating
+2020,1,2020-07-05T12:00:00Z,Austrian Grand Prix,VER,Red Bull,2.0,,0.0,Electronics
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,HAM,Mercedes,1.0,1.0,25.0,1
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,BOT,Mercedes,4.0,2.0,18.0,2
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,VER,Red Bull,2.0,3.0,15.0,3
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,ALB,Red Bull,6.0,4.0,12.0,4
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,NOR,McLaren,9.0,5.0,10.0,5
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,PER,Racing Point,17.0,6.0,8.0,6
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,STR,Racing Point,13.0,7.0,6.0,7
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,RIC,Renault,8.0,8.0,4.0,8
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,SAI,McLaren,3.0,9.0,3.0,9
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,KVY,AlphaTauri,14.0,10.0,1.0,10
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,RAI,Alfa Romeo,16.0,11.0,0.0,11
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,MAG,Haas,15.0,12.0,0.0,12
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,GRO,Haas,0.0,13.0,0.0,13
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,GIO,Alfa Romeo,19.0,14.0,0.0,14
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,GAS,AlphaTauri,7.0,15.0,0.0,15
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,RUS,Williams,12.0,16.0,0.0,16
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,LAT,Williams,18.0,17.0,0.0,17
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,OCO,Renault,5.0,,0.0,Overheating
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,LEC,Ferrari,11.0,,0.0,Collision damage
+2020,2,2020-07-12T12:00:00Z,Styrian Grand Prix,VET,Ferrari,10.0,,0.0,Collision damage
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,HAM,Mercedes,1.0,1.0,26.0,1
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,VER,Red Bull,7.0,2.0,18.0,2
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,BOT,Mercedes,2.0,3.0,15.0,3
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,STR,Racing Point,3.0,4.0,12.0,4
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,ALB,Red Bull,13.0,5.0,10.0,5
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,VET,Ferrari,5.0,6.0,8.0,6
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,PER,Racing Point,4.0,7.0,6.0,7
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,RIC,Renault,11.0,8.0,4.0,8
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,SAI,McLaren,9.0,9.0,2.0,9
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,MAG,Haas,0.0,10.0,1.0,10
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,LEC,Ferrari,6.0,11.0,0.0,11
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,KVY,AlphaTauri,17.0,12.0,0.0,12
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,NOR,McLaren,8.0,13.0,0.0,13
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,OCO,Renault,14.0,14.0,0.0,14
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,RAI,Alfa Romeo,20.0,15.0,0.0,15
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,GRO,Haas,0.0,16.0,0.0,16
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,GIO,Alfa Romeo,19.0,17.0,0.0,17
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,RUS,Williams,12.0,18.0,0.0,18
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,LAT,Williams,15.0,19.0,0.0,19
+2020,3,2020-07-19T12:00:00Z,Hungarian Grand Prix,GAS,AlphaTauri,10.0,,0.0,Gearbox
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,HAM,Mercedes,1.0,1.0,25.0,1
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,VER,Red Bull,3.0,2.0,19.0,2
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,LEC,Ferrari,4.0,3.0,15.0,3
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,RIC,Renault,8.0,4.0,12.0,4
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,NOR,McLaren,5.0,5.0,10.0,5
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,OCO,Renault,9.0,6.0,8.0,6
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,GAS,AlphaTauri,11.0,7.0,6.0,7
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,ALB,Red Bull,12.0,8.0,4.0,8
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,STR,Racing Point,6.0,9.0,2.0,9
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,VET,Ferrari,10.0,10.0,1.0,10
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,BOT,Mercedes,2.0,11.0,0.0,11
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,RUS,Williams,20.0,12.0,0.0,12
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,SAI,McLaren,7.0,13.0,0.0,13
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,GIO,Alfa Romeo,15.0,14.0,0.0,14
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,LAT,Williams,18.0,15.0,0.0,15
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,GRO,Haas,17.0,16.0,0.0,16
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,RAI,Alfa Romeo,16.0,17.0,0.0,17
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,KVY,AlphaTauri,19.0,,0.0,Puncture
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,MAG,Haas,14.0,,0.0,Collision
+2020,4,2020-08-02T12:00:00Z,British Grand Prix,HUL,Racing Point,13.0,,0.0,Clutch
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,VER,Red Bull,4.0,1.0,25.0,1
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,HAM,Mercedes,2.0,2.0,19.0,2
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,BOT,Mercedes,1.0,3.0,15.0,3
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,LEC,Ferrari,8.0,4.0,12.0,4
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,ALB,Red Bull,9.0,5.0,10.0,5
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,STR,Racing Point,6.0,6.0,8.0,6
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,HUL,Racing Point,3.0,7.0,6.0,7
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,OCO,Renault,14.0,8.0,4.0,8
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,NOR,McLaren,10.0,9.0,2.0,9
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,KVY,AlphaTauri,16.0,10.0,1.0,10
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,GAS,AlphaTauri,7.0,11.0,0.0,11
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,VET,Ferrari,11.0,12.0,0.0,12
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,SAI,McLaren,12.0,13.0,0.0,13
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,RIC,Renault,5.0,14.0,0.0,14
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,RAI,Alfa Romeo,20.0,15.0,0.0,15
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,GRO,Haas,13.0,16.0,0.0,16
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,GIO,Alfa Romeo,19.0,17.0,0.0,17
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,RUS,Williams,15.0,18.0,0.0,18
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,LAT,Williams,18.0,19.0,0.0,19
+2020,5,2020-08-09T12:00:00Z,70th Anniversary Grand Prix,MAG,Haas,17.0,,0.0,Tyre shortage
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,HAM,Mercedes,1.0,1.0,25.0,1
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,VER,Red Bull,3.0,2.0,18.0,2
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,BOT,Mercedes,2.0,3.0,16.0,3
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,STR,Racing Point,5.0,4.0,12.0,4
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,PER,Racing Point,4.0,5.0,10.0,5
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,SAI,McLaren,7.0,6.0,8.0,6
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,VET,Ferrari,11.0,7.0,6.0,7
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,ALB,Red Bull,6.0,8.0,4.0,8
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,GAS,AlphaTauri,10.0,9.0,2.0,9
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,NOR,McLaren,8.0,10.0,1.0,10
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,RIC,Renault,13.0,11.0,0.0,11
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,KVY,AlphaTauri,12.0,12.0,0.0,12
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,OCO,Renault,15.0,13.0,0.0,13
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,RAI,Alfa Romeo,14.0,14.0,0.0,14
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,MAG,Haas,16.0,15.0,0.0,15
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,GIO,Alfa Romeo,20.0,16.0,0.0,16
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,RUS,Williams,18.0,17.0,0.0,17
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,LAT,Williams,19.0,18.0,0.0,18
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,GRO,Haas,17.0,19.0,0.0,19
+2020,6,2020-08-16T12:00:00Z,Spanish Grand Prix,LEC,Ferrari,9.0,,0.0,Electrical
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,HAM,Mercedes,1.0,1.0,25.0,1
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,BOT,Mercedes,2.0,2.0,18.0,2
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,VER,Red Bull,3.0,3.0,15.0,3
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,RIC,Renault,4.0,4.0,13.0,4
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,OCO,Renault,6.0,5.0,10.0,5
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,ALB,Red Bull,5.0,6.0,8.0,6
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,NOR,McLaren,10.0,7.0,6.0,7
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,GAS,AlphaTauri,12.0,8.0,4.0,8
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,STR,Racing Point,9.0,9.0,2.0,9
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,PER,Racing Point,8.0,10.0,1.0,10
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,KVY,AlphaTauri,11.0,11.0,0.0,11
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,RAI,Alfa Romeo,16.0,12.0,0.0,12
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,VET,Ferrari,14.0,13.0,0.0,13
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,LEC,Ferrari,13.0,14.0,0.0,14
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,GRO,Haas,17.0,15.0,0.0,15
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,LAT,Williams,19.0,16.0,0.0,16
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,MAG,Haas,20.0,17.0,0.0,17
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,GIO,Alfa Romeo,18.0,,0.0,Accident
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,RUS,Williams,15.0,,0.0,Collision
+2020,7,2020-08-30T12:00:00Z,Belgian Grand Prix,SAI,McLaren,,,0.0,Power unit
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,GAS,AlphaTauri,10.0,1.0,25.0,1
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,SAI,McLaren,3.0,2.0,18.0,2
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,STR,Racing Point,8.0,3.0,15.0,3
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,NOR,McLaren,6.0,4.0,12.0,4
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,BOT,Mercedes,2.0,5.0,10.0,5
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,RIC,Renault,7.0,6.0,8.0,6
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,HAM,Mercedes,1.0,7.0,7.0,7
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,OCO,Renault,12.0,8.0,4.0,8
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,KVY,AlphaTauri,11.0,9.0,2.0,9
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,PER,Racing Point,4.0,10.0,1.0,10
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,LAT,Williams,20.0,11.0,0.0,11
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,GRO,Haas,16.0,12.0,0.0,12
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,RAI,Alfa Romeo,14.0,13.0,0.0,13
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,RUS,Williams,19.0,14.0,0.0,14
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,ALB,Red Bull,9.0,15.0,0.0,15
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,GIO,Alfa Romeo,18.0,16.0,0.0,16
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,VER,Red Bull,5.0,,0.0,Power unit
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,LEC,Ferrari,13.0,,0.0,Accident
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,MAG,Haas,15.0,,0.0,Power unit
+2020,8,2020-09-06T12:00:00Z,Italian Grand Prix,VET,Ferrari,17.0,,0.0,Brakes
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,HAM,Mercedes,1.0,1.0,26.0,1
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,BOT,Mercedes,2.0,2.0,18.0,2
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,ALB,Red Bull,4.0,3.0,15.0,3
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,RIC,Renault,8.0,4.0,12.0,4
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,PER,Racing Point,7.0,5.0,10.0,5
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,NOR,McLaren,11.0,6.0,8.0,6
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,KVY,AlphaTauri,12.0,7.0,6.0,7
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,LEC,Ferrari,5.0,8.0,4.0,8
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,RAI,Alfa Romeo,13.0,9.0,2.0,9
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,VET,Ferrari,14.0,10.0,1.0,10
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,RUS,Williams,18.0,11.0,0.0,11
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,GRO,Haas,15.0,12.0,0.0,12
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,STR,Racing Point,6.0,,0.0,Accident
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,OCO,Renault,10.0,,0.0,Brakes
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,LAT,Williams,19.0,,0.0,Collision damage
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,MAG,Haas,20.0,,0.0,Collision
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,GIO,Alfa Romeo,17.0,,0.0,Collision
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,SAI,McLaren,9.0,,0.0,Collision
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,VER,Red Bull,3.0,,0.0,Collision
+2020,9,2020-09-13T12:00:00Z,Tuscan Grand Prix,GAS,AlphaTauri,16.0,,0.0,Collision
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,BOT,Mercedes,3.0,1.0,26.0,1
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,VER,Red Bull,2.0,2.0,18.0,2
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,HAM,Mercedes,1.0,3.0,15.0,3
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,PER,Racing Point,4.0,4.0,12.0,4
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,RIC,Renault,5.0,5.0,10.0,5
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,LEC,Ferrari,10.0,6.0,8.0,6
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,OCO,Renault,7.0,7.0,6.0,7
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,KVY,AlphaTauri,11.0,8.0,4.0,8
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,GAS,AlphaTauri,9.0,9.0,2.0,9
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,ALB,Red Bull,15.0,10.0,1.0,10
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,GIO,Alfa Romeo,17.0,11.0,0.0,11
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,MAG,Haas,18.0,12.0,0.0,12
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,VET,Ferrari,14.0,13.0,0.0,13
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,RAI,Alfa Romeo,19.0,14.0,0.0,14
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,NOR,McLaren,8.0,15.0,0.0,15
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,LAT,Williams,20.0,16.0,0.0,16
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,GRO,Haas,16.0,17.0,0.0,17
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,RUS,Williams,13.0,18.0,0.0,18
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,SAI,McLaren,6.0,,0.0,Accident
+2020,10,2020-09-27T12:00:00Z,Russian Grand Prix,STR,Racing Point,12.0,,0.0,Collision
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,HAM,Mercedes,2.0,1.0,25.0,1
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,VER,Red Bull,3.0,2.0,19.0,2
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,RIC,Renault,6.0,3.0,15.0,3
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,PER,Racing Point,9.0,4.0,12.0,4
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,SAI,McLaren,10.0,5.0,10.0,5
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,GAS,AlphaTauri,12.0,6.0,8.0,6
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,LEC,Ferrari,4.0,7.0,6.0,7
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,HUL,Racing Point,20.0,8.0,4.0,8
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,GRO,Haas,16.0,9.0,2.0,9
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,GIO,Alfa Romeo,14.0,10.0,1.0,10
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,VET,Ferrari,11.0,11.0,0.0,11
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,RAI,Alfa Romeo,19.0,12.0,0.0,12
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,MAG,Haas,15.0,13.0,0.0,13
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,LAT,Williams,18.0,14.0,0.0,14
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,KVY,AlphaTauri,13.0,15.0,0.0,15
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,NOR,McLaren,8.0,,0.0,Power unit
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,ALB,Red Bull,5.0,,0.0,Radiator
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,OCO,Renault,7.0,,0.0,Hydraulics
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,BOT,Mercedes,1.0,,0.0,Power unit
+2020,11,2020-10-11T12:00:00Z,Eifel Grand Prix,RUS,Williams,17.0,,0.0,Collision
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,HAM,Mercedes,1.0,1.0,26.0,1
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,BOT,Mercedes,2.0,2.0,18.0,2
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,VER,Red Bull,3.0,3.0,15.0,3
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,LEC,Ferrari,4.0,4.0,12.0,4
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,GAS,AlphaTauri,9.0,5.0,10.0,5
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,SAI,McLaren,7.0,6.0,8.0,6
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,PER,Racing Point,5.0,7.0,6.0,7
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,OCO,Renault,11.0,8.0,4.0,8
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,RIC,Renault,10.0,9.0,2.0,9
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,VET,Ferrari,15.0,10.0,1.0,10
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,RAI,Alfa Romeo,16.0,11.0,0.0,11
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,ALB,Red Bull,6.0,12.0,0.0,12
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,NOR,McLaren,8.0,13.0,0.0,13
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,RUS,Williams,14.0,14.0,0.0,14
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,GIO,Alfa Romeo,17.0,15.0,0.0,15
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,MAG,Haas,19.0,16.0,0.0,16
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,GRO,Haas,18.0,17.0,0.0,17
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,LAT,Williams,20.0,18.0,0.0,18
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,KVY,AlphaTauri,13.0,19.0,0.0,19
+2020,12,2020-10-25T12:00:00Z,Portuguese Grand Prix,STR,Racing Point,12.0,,0.0,Collision damage
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,HAM,Mercedes,2.0,1.0,26.0,1
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,BOT,Mercedes,1.0,2.0,18.0,2
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,RIC,Renault,5.0,3.0,15.0,3
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,KVY,AlphaTauri,8.0,4.0,12.0,4
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,LEC,Ferrari,7.0,5.0,10.0,5
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,PER,Racing Point,11.0,6.0,8.0,6
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,SAI,McLaren,10.0,7.0,6.0,7
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,NOR,McLaren,9.0,8.0,4.0,8
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,RAI,Alfa Romeo,18.0,9.0,2.0,9
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,GIO,Alfa Romeo,20.0,10.0,1.0,10
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,LAT,Williams,19.0,11.0,0.0,11
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,VET,Ferrari,14.0,12.0,0.0,12
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,STR,Racing Point,15.0,13.0,0.0,13
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,GRO,Haas,16.0,14.0,0.0,14
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,ALB,Red Bull,6.0,15.0,0.0,15
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,RUS,Williams,13.0,,0.0,Accident
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,VER,Red Bull,3.0,,0.0,Puncture
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,MAG,Haas,17.0,,0.0,Gearbox
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,OCO,Renault,12.0,,0.0,Gearbox
+2020,13,2020-11-01T12:00:00Z,Emilia Romagna Grand Prix,GAS,AlphaTauri,4.0,,0.0,Coolant leak
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,HAM,Mercedes,6.0,1.0,25.0,1
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,PER,Racing Point,3.0,2.0,18.0,2
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,VET,Ferrari,11.0,3.0,15.0,3
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,LEC,Ferrari,12.0,4.0,12.0,4
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,SAI,McLaren,15.0,5.0,10.0,5
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,VER,Red Bull,2.0,6.0,8.0,6
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,ALB,Red Bull,4.0,7.0,6.0,7
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,NOR,McLaren,14.0,8.0,5.0,8
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,STR,Racing Point,1.0,9.0,2.0,9
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,RIC,Renault,5.0,10.0,1.0,10
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,OCO,Renault,7.0,11.0,0.0,11
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,KVY,AlphaTauri,16.0,12.0,0.0,12
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,GAS,AlphaTauri,19.0,13.0,0.0,13
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,BOT,Mercedes,9.0,14.0,0.0,14
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,RAI,Alfa Romeo,8.0,15.0,0.0,15
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,RUS,Williams,0.0,16.0,0.0,16
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,MAG,Haas,13.0,17.0,0.0,Withdrew
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,GRO,Haas,17.0,,0.0,Collision damage
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,LAT,Williams,0.0,,0.0,Collision damage
+2020,14,2020-11-15T12:00:00Z,Turkish Grand Prix,GIO,Alfa Romeo,10.0,,0.0,Gearbox
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,HAM,Mercedes,1.0,1.0,25.0,1
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,VER,Red Bull,3.0,2.0,19.0,2
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,ALB,Red Bull,4.0,3.0,15.0,3
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,NOR,McLaren,9.0,4.0,12.0,4
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,SAI,McLaren,15.0,5.0,10.0,5
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,GAS,AlphaTauri,8.0,6.0,8.0,6
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,RIC,Renault,6.0,7.0,6.0,7
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,BOT,Mercedes,2.0,8.0,4.0,8
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,OCO,Renault,7.0,9.0,2.0,9
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,LEC,Ferrari,12.0,10.0,1.0,10
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,KVY,AlphaTauri,10.0,11.0,0.0,11
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,RUS,Williams,14.0,12.0,0.0,12
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,VET,Ferrari,11.0,13.0,0.0,13
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,LAT,Williams,20.0,14.0,0.0,14
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,RAI,Alfa Romeo,17.0,15.0,0.0,15
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,GIO,Alfa Romeo,16.0,16.0,0.0,16
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,MAG,Haas,18.0,17.0,0.0,17
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,PER,Racing Point,5.0,18.0,0.0,Power unit
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,STR,Racing Point,13.0,,0.0,Collision
+2020,15,2020-11-29T12:00:00Z,Bahrain Grand Prix,GRO,Haas,19.0,,0.0,Collision
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,PER,Racing Point,5.0,1.0,25.0,1
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,OCO,Renault,11.0,2.0,18.0,2
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,STR,Racing Point,10.0,3.0,15.0,3
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,SAI,McLaren,8.0,4.0,12.0,4
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,RIC,Renault,7.0,5.0,10.0,5
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,ALB,Red Bull,12.0,6.0,8.0,6
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,KVY,AlphaTauri,6.0,7.0,6.0,7
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,BOT,Mercedes,1.0,8.0,4.0,8
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,RUS,Mercedes,2.0,9.0,3.0,9
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,NOR,McLaren,19.0,10.0,1.0,10
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,GAS,AlphaTauri,9.0,11.0,0.0,11
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,VET,Ferrari,13.0,12.0,0.0,12
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,GIO,Alfa Romeo,14.0,13.0,0.0,13
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,RAI,Alfa Romeo,18.0,14.0,0.0,14
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,MAG,Haas,15.0,15.0,0.0,15
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,AIT,Williams,17.0,16.0,0.0,16
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,FIT,Haas,20.0,17.0,0.0,17
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,LAT,Williams,16.0,,0.0,Oil leak
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,VER,Red Bull,3.0,,0.0,Collision
+2020,16,2020-12-06T12:00:00Z,Sakhir Grand Prix,LEC,Ferrari,4.0,,0.0,Collision
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,VER,Red Bull,1.0,1.0,25.0,1
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,BOT,Mercedes,2.0,2.0,18.0,2
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,HAM,Mercedes,3.0,3.0,15.0,3
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,ALB,Red Bull,5.0,4.0,12.0,4
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,NOR,McLaren,4.0,5.0,10.0,5
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,SAI,McLaren,6.0,6.0,8.0,6
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,RIC,Renault,11.0,7.0,7.0,7
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,GAS,AlphaTauri,9.0,8.0,4.0,8
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,OCO,Renault,10.0,9.0,2.0,9
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,STR,Racing Point,8.0,10.0,1.0,10
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,KVY,AlphaTauri,7.0,11.0,0.0,11
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,RAI,Alfa Romeo,15.0,12.0,0.0,12
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,LEC,Ferrari,12.0,13.0,0.0,13
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,VET,Ferrari,13.0,14.0,0.0,14
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,RUS,Williams,16.0,15.0,0.0,15
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,GIO,Alfa Romeo,14.0,16.0,0.0,16
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,LAT,Williams,18.0,17.0,0.0,17
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,MAG,Haas,20.0,18.0,0.0,18
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,FIT,Haas,17.0,19.0,0.0,19
+2020,17,2020-12-13T12:00:00Z,Abu Dhabi Grand Prix,PER,Racing Point,19.0,,0.0,Power unit

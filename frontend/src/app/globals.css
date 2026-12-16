@@ -5,9 +5,9 @@
 /* ═══════════════════════════════════════════════ */
 
 :root {
-  --bg-primary: #0a0a12;
-  --bg-secondary: #12121e;
-  --bg-card: rgba(20, 20, 35, 0.6);
+  --bg-primary: #0c1015;
+  --bg-secondary: #141a21;
+  --bg-card: #171d24;
   --bg-card-hover: rgba(30, 30, 48, 0.7);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glass-strong: rgba(255, 255, 255, 0.15);
@@ -15,7 +15,7 @@
 
   --text-primary: #f0f0f5;
   --text-secondary: #9a9ab0;
-  --text-muted: #5e5e75;
+  --text-muted: #8c8ca3; /* 5.6:1 on the card background (was #5e5e75, 3:1) */
 
   --f1-red: #e10600;
   --f1-red-glow: rgba(225, 6, 0, 0.35);
@@ -33,24 +33,98 @@
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Self-hosted fonts (see layout.jsx) */
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-titillium: 'Titillium Web', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Tokens used by the Strategy and Radar pages. They were referenced but
+     never defined, so those pages rendered with transparent cards. */
+  --color-background-primary: var(--bg-card);
+  --color-background-secondary: var(--bg-secondary);
+  --color-background-danger: rgba(225, 6, 0, 0.12);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: #8c8ca3;
+  --color-text-danger: #ff8a85;
+  --color-border-secondary: var(--border-glass-strong);
+  --color-border-tertiary: var(--border-glass);
+  --color-border-danger: rgba(225, 6, 0, 0.5);
+  --border-radius-md: var(--radius-sm);
+  --border-radius-lg: var(--radius);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  ACCESSIBILITY                                  */
+/* ═══════════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--f1-red);
+  color: #fff;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.indeterminate-bar {
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(90deg, #e10600 0%, #0067ad 100%);
+  animation: indeterminate 1.2s ease-in-out infinite;
+}
+@keyframes indeterminate {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+.radar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .radar-grid {
+    grid-template-columns: 1fr 300px;
+  }
 }
 
 /* ═══════════════════════════════════════════════ */
 /*  BASE STYLES                                    */
 /* ═══════════════════════════════════════════════ */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* Tailwind preflight supplies the reset beneath the spacing utilities. */
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Outfit', 'Titillium Web', system-ui, sans-serif;
+  font-family: var(--font-outfit);
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -185,3 +259,41 @@ body {
 .pred-rank-gold { color: #ffd700; }
 .pred-rank-silver { color: #c0c0c0; }
 .pred-rank-bronze { color: #cd7f32; }
+
+
+.race-hero {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: clamp(20px, 4vw, 60px); padding: clamp(22px, 4vw, 48px); margin: 24px 0;
+  background: linear-gradient(112deg, #202831, #11171e 68%); border: 1px solid #323b45; border-radius: 18px;
+}
+.race-hero h1, .analysis-header h1 { font-family: var(--font-titillium); font-weight: 900; line-height: 1; letter-spacing: -.045em; }
+.race-hero h1 { font-size: clamp(3.2rem, 5.5vw, 5rem); }
+.race-hero-copy p { color: #c4ccd4; max-width: 38ch; margin: 16px 0 22px; }
+.race-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.race-hero-actions a {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 42px;
+  padding: 8px 15px; border-radius: 7px; border: 1px solid #586470;
+  color: white; font-weight: 600; font-size: .9rem;
+}
+.race-hero-actions a:first-child { background: #c83026; border-color: #e54a3e; }
+.race-hero-actions a:hover { filter: brightness(1.18); }
+.circuit-plate {
+  min-width: 0; padding: 12px 14px 9px; border-radius: 9px; border: 1px solid #39434e;
+  background-color: #192127;
+  background-image: linear-gradient(#8295a318 1px, transparent 1px), linear-gradient(90deg,#8295a318 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.circuit-plate img { width: 100%; height: auto; }
+.circuit-plate figcaption {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px;
+  border-top: 1px solid #3a444c; padding-top: 8px; color: #e0e6ec; font: 600 .71rem/1.4 var(--font-mono);
+}
+.circuit-plate figcaption span:last-child { color: #aebac4; }
+.analysis-header { border-left: 4px solid #f05444; margin: 26px 0 22px; padding-left: 16px; }
+.analysis-header h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.analysis-header p { color: #b7c1cc; margin-top: 7px; }
+#main input[type=number] { padding: 7px 10px; border: 1px solid #55616d; border-radius: 6px; background: #121820; color: white; }
+@media (max-width: 680px) {
+  .race-hero { grid-template-columns: 1fr; margin: 16px 0; }
+  .circuit-plate img { max-height: 155px; object-fit: contain; }
+}

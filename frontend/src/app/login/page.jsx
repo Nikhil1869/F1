@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import GlassCard from '@/components/ui/GlassCard';
@@ -13,6 +14,17 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  // null = still checking; false = this deployment has accounts turned off.
+  const [accountsEnabled, setAccountsEnabled] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/me', { credentials: 'include' })
+      .then((r) => r.json())
+      .then((d) => { if (active) setAccountsEnabled(d.accountsEnabled !== false); })
+      .catch(() => { if (active) setAccountsEnabled(false); });
+    return () => { active = false; };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,22 +63,32 @@ export default function LoginPage() {
             <p className="text-sm text-[#9a9ab0]">{isRegister ? 'Create your account' : 'Sign in to continue'}</p>
           </div>
 
+          {accountsEnabled === false && (
+            <div role="status" className="rounded-md border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-[#d0d0de]">
+              <p className="font-semibold text-white mb-1">Accounts are turned off on this public demo.</p>
+              <p>This deployment has no durable database, so it does not store accounts. Every analysis works without signing in.</p>
+              <Link href="/" className="mt-3 inline-block text-[#ff6b63] underline">Go to the dashboard</Link>
+            </div>
+          )}
+
+          {accountsEnabled && (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold mb-1.5">Username</label>
-              <input value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3}
+              <label htmlFor="login-username" className="block text-xs text-[#b4b4c8] uppercase tracking-wide font-semibold mb-1.5">Username</label>
+              <input id="login-username" name="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3}
                 className="w-full bg-[#12121e] border border-white/[0.08] rounded-md px-4 py-3 text-sm text-white outline-none focus:border-[#e10600] focus:shadow-[0_0_10px_rgba(225,6,0,0.35)] transition-all"
                 placeholder="Enter username" />
             </div>
             <div>
-              <label className="block text-xs text-[#9a9ab0] uppercase tracking-wide font-semibold mb-1.5">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={4}
+              <label htmlFor="login-password" className="block text-xs text-[#b4b4c8] uppercase tracking-wide font-semibold mb-1.5">Password</label>
+              <input id="login-password" name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'}
+                value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} maxLength={128}
                 className="w-full bg-[#12121e] border border-white/[0.08] rounded-md px-4 py-3 text-sm text-white outline-none focus:border-[#e10600] focus:shadow-[0_0_10px_rgba(225,6,0,0.35)] transition-all"
                 placeholder="Enter password" />
             </div>
 
             {error && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+              <motion.div role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 className="bg-[rgba(225,6,0,0.1)] border border-[rgba(225,6,0,0.3)] rounded-md px-4 py-2.5 text-sm text-[#e10600]">
                 {error}
               </motion.div>
@@ -76,13 +98,16 @@ export default function LoginPage() {
               {loading ? '⏳ Please wait...' : isRegister ? '🚀 Create Account' : '🔐 Sign In'}
             </Button>
           </form>
+          )}
 
+          {accountsEnabled && (
           <div className="text-center mt-6">
             <button onClick={() => { setIsRegister(!isRegister); setError(''); }}
               className="text-sm text-[#9a9ab0] hover:text-[#e10600] transition-colors bg-transparent border-none cursor-pointer">
               {isRegister ? 'Already have an account? Sign in' : "Don't have an account? Register"}
             </button>
           </div>
+          )}
         </GlassCard>
       </motion.div>
     </div>

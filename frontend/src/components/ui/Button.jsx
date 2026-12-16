@@ -31,9 +31,9 @@ export function Select({ children, className = '', ...props }) {
     <select
       className={`
         bg-[#12121e] text-[#f0f0f5] border border-white/[0.08] rounded-md
-        px-3 py-2 text-sm font-semibold cursor-pointer
+        min-h-10 px-3 py-2 text-sm font-semibold cursor-pointer
         transition-all duration-200
-        hover:border-[#e10600] focus:border-[#e10600] focus:outline-none
+        hover:border-[#e10600] focus:border-[#e10600]
         ${className}
       `}
       style={{ fontFamily: 'var(--font-outfit)' }}

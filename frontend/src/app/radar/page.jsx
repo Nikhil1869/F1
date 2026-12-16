@@ -1,8 +1,11 @@
 "use client";
 
+import PageHeader from "@/components/ui/PageHeader";
 import { useState, useEffect } from "react";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip, Legend } from "recharts";
 import { TEAM_COLORS, DRIVERS } from "@/lib/constants";
+import { getH2HDrivers, getRadar } from "@/lib/api";
+import { readableTextColor } from '@/lib/color';
 
 
 
@@ -28,25 +31,44 @@ export default function RadarPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [driverList, setDriverList] = useState(DRIVERS);
+  const maxYear = new Date().getUTCFullYear();
+  const validYear = Number.isInteger(year) && year >= 2018 && year <= maxYear;
+
+  // Driver list for the chosen season (falls back to a static list).
+  useEffect(() => {
+    if (!validYear) return undefined;
+    let active = true;
+    getH2HDrivers(year)
+      .then((res) => {
+        const codes = (res.drivers || []).map((d) => d.driver);
+        if (active && codes.length) {
+          setDriverList(codes);
+          setDriver((current) => codes.includes(current) ? current : codes[0]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [year, validYear]);
 
   useEffect(() => {
     let active = true;
 
     async function fetchRadar() {
+      if (!validYear) {
+        setLoading(false);
+        setData(null);
+        setError(`Season must be between 2018 and ${maxYear}.`);
+        return;
+      }
       setLoading(true);
       setError(null);
       setData(null);
 
       try {
-        const params = new URLSearchParams({ year, driver });
-        const res = await fetch(`/api/radar?${params}`);
-        if (!res.ok) {
-          const text = await res.text();
-          throw new Error(text || `API error ${res.status}`);
-        }
-        const json = await res.json();
-        if (json.error) throw new Error(json.error);
-
+        const json = await getRadar(year, driver);
         if (active) {
           setData(json);
         }
@@ -62,7 +84,7 @@ export default function RadarPage() {
     return () => {
       active = false;
     };
-  }, [year, driver]);
+  }, [year, driver, validYear, maxYear]);
 
   // Try to use team color for the driver, fallback to a nice energetic color
   const driverColor = data?.team ? TEAM_COLORS[data.team] : "#E10600";
@@ -70,9 +92,7 @@ export default function RadarPage() {
 
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "1.5rem 1.25rem 3rem" }}>
-      <h1 style={{ fontSize: "24px", fontWeight: 700, marginBottom: "1.5rem", color: "var(--color-text-primary)" }}>
-        Driver Radar Chart
-      </h1>
+      <PageHeader title="Driver radar" subtitle="Compare a driver’s season with the grid across five performance measures." />
 
       {/* Controls */}
       <GlassCard style={{ marginBottom: "1.5rem" }}>
@@ -85,7 +105,8 @@ export default function RadarPage() {
               type="number"
               value={year}
               min={2018}
-              max={2025}
+              max={maxYear}
+              aria-label="Season"
               onChange={(e) => setYear(Number(e.target.value))}
               style={{
                 width: "100px",
@@ -106,6 +127,7 @@ export default function RadarPage() {
             </label>
             <select
               value={driver}
+              aria-label="Driver"
               onChange={(e) => setDriver(e.target.value)}
               style={{
                 width: "120px",
@@ -118,7 +140,7 @@ export default function RadarPage() {
                 color: "var(--color-text-primary)"
               }}
             >
-              {DRIVERS.map((d) => (
+              {(driverList.includes(driver) ? driverList : [driver, ...driverList]).map((d) => (
                 <option key={d} value={d}>{d}</option>
               ))}
             </select>
@@ -142,7 +164,7 @@ export default function RadarPage() {
 
       {/* Chart */}
       {data && !loading && (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: "1.5rem", alignItems: "start" }}>
+        <div className="radar-grid">
           <GlassCard style={{ height: "500px", display: "flex", flexDirection: "column" }}>
             <h2 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
               Performance Profile
@@ -203,7 +225,7 @@ export default function RadarPage() {
                 <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-secondary)", marginBottom: "8px" }}>
                   Overall Rating
                 </div>
-                <div style={{ fontSize: "48px", fontWeight: 800, color: driverColor, lineHeight: 1 }}>
+                <div style={{ fontSize: "48px", fontWeight: 800, color: readableTextColor(driverColor), lineHeight: 1 }}>
                   {data.overall}
                 </div>
               </div>
@@ -218,7 +240,7 @@ export default function RadarPage() {
                   <div key={metric.subject} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: "13px", color: "var(--color-text-primary)" }}>{metric.subject}</span>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <span style={{ fontSize: "13px", fontWeight: 600, color: driverColor }}>{metric.driverScore}</span>
+                      <span style={{ fontSize: "13px", fontWeight: 600, color: readableTextColor(driverColor) }}>{metric.driverScore}</span>
                       <span style={{ fontSize: "11px", color: "var(--color-text-tertiary)", width: "30px", textAlign: "right" }}>({metric.gridScore})</span>
                     </div>
                   </div>
@@ -227,6 +249,26 @@ export default function RadarPage() {
             </GlassCard>
           </div>
         </div>
+      )}
+
+      {data?.axisNotes && !loading && (
+        <GlassCard style={{ marginTop: "1.5rem" }}>
+          <h2 style={{ fontSize: "13px", fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: "0.75rem" }}>
+            How these scores are calculated
+          </h2>
+          <p style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginBottom: "0.75rem" }}>
+            Simple indices computed from {data.racesCounted} race results in {data.year} — not official ratings.
+            Source: {data.dataSource}.
+          </p>
+          <dl style={{ display: "grid", gap: "8px", fontSize: "12px" }}>
+            {Object.entries(data.axisNotes).map(([axis, note]) => (
+              <div key={axis}>
+                <dt style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>{axis}</dt>
+                <dd style={{ color: "var(--color-text-secondary)" }}>{note}</dd>
+              </div>
+            ))}
+          </dl>
+        </GlassCard>
       )}
     </div>
   );

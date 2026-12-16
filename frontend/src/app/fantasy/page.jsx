@@ -1,5 +1,7 @@
 'use client';
 
+import { ErrorState } from '@/components/ui/AsyncState';
+
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
@@ -17,9 +19,14 @@ export default function FantasyPage() {
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [driversLoading, setDriversLoading] = useState(true);
+  const [meta, setMeta] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    getFantasyDrivers().then((res) => setDrivers(res.drivers || [])).catch(console.error).finally(() => setDriversLoading(false));
+    getFantasyDrivers()
+      .then((res) => { setDrivers(res.drivers || []); setMeta(res); })
+      .catch((e) => setError(e))
+      .finally(() => setDriversLoading(false));
   }, []);
 
   const toggleDriver = (drv) => {
@@ -33,8 +40,9 @@ export default function FantasyPage() {
 
   const simulate = async () => {
     setLoading(true);
+    setError(null);
     try { setResults(await simulateFantasy(Array.from(picks))); }
-    catch (e) { console.error(e); }
+    catch (e) { setError(e); }
     finally { setLoading(false); }
   };
 
@@ -42,7 +50,14 @@ export default function FantasyPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-5 pb-16">
-      <PageHeader title="Fantasy —" gradient="F1 Mini-Game" subtitle="Pick your 5 drivers and see how they score based on ML predictions" />
+      <PageHeader title="Fantasy —" gradient="F1 Mini-Game" subtitle="Pick 5 drivers and see how they score in a simulated race" />
+      <p className="text-xs text-[#8c8ca3] mb-4">
+        {meta?.disclaimer || 'Independent simulation — not the official F1 Fantasy game.'}
+        {meta?.season ? ` Driver pool: ${meta.season} season.` : ''}
+      </p>
+      {error && (
+        <ErrorState error={error} onRetry={undefined} />
+      )}
 
       {/* Draft Grid */}
       <GlassCard className="mb-5">
@@ -54,13 +69,14 @@ export default function FantasyPage() {
             {drivers.map((d) => {
               const selected = picks.has(d.driver);
               return (
-                <motion.div key={d.driver} whileTap={{ scale: 0.95 }} onClick={() => toggleDriver(d.driver)}
+                <motion.button type="button" aria-pressed={selected} key={d.driver} whileTap={{ scale: 0.95 }} onClick={() => toggleDriver(d.driver)}
                   className={`relative p-3.5 rounded-[10px] text-center cursor-pointer transition-all duration-200 border ${
                     selected ? 'bg-[rgba(225,6,0,0.15)] border-[#e10600] shadow-[0_0_12px_rgba(225,6,0,0.3)]' : 'bg-[#12121e] border-white/[0.08] hover:border-white/[0.15]'}`}>
                   {selected && <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#e10600]" />}
                   <div className="font-bold text-sm">{d.driver}</div>
-                  <div className="text-[0.65rem] text-[#5e5e75] uppercase">{d.team}</div>
-                </motion.div>
+                  <div className="text-[0.65rem] text-[#8c8ca3] uppercase">{d.team}</div>
+                  {d.assumedGrid != null && <div className="text-[0.6rem] text-[#8c8ca3]">assumed grid P{d.assumedGrid}</div>}
+                </motion.button>
               );
             })}
           </div>
@@ -112,7 +128,7 @@ export default function FantasyPage() {
                       dataKey="value" cx="50%" cy="50%" innerRadius={60} outerRadius={100}>
                       <Cell fill={F1_RED} /><Cell fill="rgba(255,255,255,0.08)" />
                     </Pie>
-                    <Tooltip /><motion.text />
+                    <Tooltip />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
@@ -143,7 +159,7 @@ export default function FantasyPage() {
             {results.userTeam.map((p, i) => (
               <div key={i} className="flex items-center gap-3 py-3 border-b border-white/[0.06] last:border-0">
                 <div className="text-lg font-black w-7 text-center text-[#e10600]">P{p.predictedPosition}</div>
-                <div className="flex-1"><div className="font-bold text-sm uppercase">{p.driver}</div><div className="text-[0.7rem] text-[#5e5e75] uppercase">{p.team}</div></div>
+                <div className="flex-1"><div className="font-bold text-sm uppercase">{p.driver}</div><div className="text-[0.7rem] text-[#8c8ca3] uppercase">{p.team}</div></div>
                 <div className="font-bold tabular-nums">{p.points} pts</div>
               </div>
             ))}

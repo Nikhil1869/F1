@@ -6,8 +6,8 @@ The local archive covers 275 completed Grands Prix from 2014 through 2026. It ex
 
 Open [Race Replay](http://127.0.0.1:3000/replay) with the local app running, choose a season, then select a round. The picker identifies the source for each race.
 
-- **Telemetry** opens a locally cached FastF1 replay. The player interpolates positions between samples. Telemetry can include speed, gear and pedal readings.
-- **Lap timing** starts paused at 10×. Press Play, select a speed or drag the timeline. Each marker moves at uniform progress between recorded crossings on a reference map. Cars can overlap, especially at the start. Locations, apparent passes and running order are estimates. The leaderboard shows the last completed lap time. The final classification uses recorded results.
+- **Full telemetry replay** opens a locally cached FastF1 replay. The player interpolates positions between samples. Telemetry can include speed, gear and pedal readings.
+- **Historical timing replay** starts paused at 10×. Press Play, select a speed or drag the timeline. Each marker moves at uniform progress between recorded crossings on a reference map. Cars can overlap, especially at the start. Locations, apparent passes and running order are estimates. The leaderboard shows the last completed lap time. The final classification uses recorded results.
 - **Request full telemetry** tries the provider for seasons from 2018 onward. Provider availability varies. If the request fails, choose **Play with recorded lap times**. Selecting a different season resets the request.
 
 While the page has focus outside a control, Space toggles playback, Left and Right seek five seconds, Page Up and Page Down move between laps, and R restarts. Keys 1–4 select the displayed playback speeds.

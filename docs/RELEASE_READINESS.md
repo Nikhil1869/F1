@@ -1,8 +1,46 @@
 # Release verification · 16 December 2026
 
-**RELEASE HOLD — BLOCKING ISSUES REMAIN**
+**RELEASE HOLD — VERIFIED BLOCKERS REMAIN**
 
-Local candidate for review on **nikhil/f1-production-ready**. The owner requested $0 spending and an explicit public deployment hold. No merge, paid resource, public deployment, production URL or production database. A hosted build alone cannot establish production readiness.
+The requested deployment is limited to $0. Neither a public frontend nor a public API has been created. Neon, Render and Vercel require authentication. No production database, billing plan or external replay storage was created. Only the candidate branch is in scope.
+
+## Latest deployment checks
+
+| Area | Evidence |
+|---|---|
+| Backend | `python -m pytest -q` passed 251 tests. The [live smoke report](verification/live_20261216_1646.json) recorded 14/14 expected statuses including asynchronous acceptance. The run did not supply an independent reference database. |
+| UI | Lint and all 56 frontend unit tests passed. `npm run build` generated all 17 static pages. The fixture-based production build ran 53 Playwright tests successfully with three platform skips. No public browser test is implied. |
+| Replay integrity | A clean export of the staged code restored the pinned archive. `python -m scripts.release.check_replays --local` checked all 275 races over 13 seasons, all 14 measured segments and 16,500 laps. `node frontend/e2e/check-archive-frames.mjs` verified all 3,163,093 timing samples. Seven races default to full telemetry and 268 use historical timing with estimated positions. |
+| Portability | Runtime data is excluded from Git. The private ZIP is 10,046,783 bytes, installed archive 14,458,979 bytes and original disposable cache 65,128,274 bytes. A source-only checkout requires the operator-owned bundle. The build rejects wrong digests, missing files or a partial season. No public distribution rights have been established for the complete archive. |
+| Persistence | Empty disposable PostgreSQL 17 passed Alembic upgrade, downgrade, upgrade, schema check, concurrent registration, account isolation, rejected draft replacement and recovery of both a saved event and team across a PostgreSQL restart and a new application process. Database size was 8,402,611 bytes with 139,264 bytes in application tables and indexes. No local user data was exported. |
+| Security | Dependency checks, Python static checks, Bandit and staged secret scanning passed. No production credentials are stored in the repository. |
+
+## Resource measurements
+
+`python -m scripts.perf.free_profile` used Flask's test client, one model process, no prewarming and a 10 ms RSS sampler. A local Windows Job Object limited private committed memory to 512 MiB. RSS differs from committed memory and Linux cgroup accounting. Times are individual local observations with filesystem caches, not provider latency percentiles.
+
+| Operation | Peak RSS in MiB | Elapsed |
+|---|---:|---:|
+| Startup then idle | 190.7 | 13.06 s to import and initialize |
+| Readiness with accounts disabled | 192.6 | 319 ms |
+| Process health | 192.6 | 2.4 ms |
+| First model simulation | 203.3 | 2.15 s |
+| Warm model simulation | 203.9 | 1.91 s |
+| Historical timing | 202.8 | 14.6 ms |
+| First packed replay chunk | 202.8 | 6.1 ms |
+| Warm packed replay chunk | 202.8 | 5.2 ms |
+| Four concurrent packed replay requests | 202.9 | 22.9 ms total |
+| Italian GP reconstruction from existing provider inputs | 334.6 | 85.64 s for 1,825 frames |
+
+The original four-request path peaked at 302.6 MiB. Precompressing standard chunks avoids parsing and serializing a race on every cold replay request. A separate qualifying telemetry comparison peaked at 219.1 MiB. The hosted Linux check is limited to startup, inference and concurrency without private racing data. Live remote acquisition, combined peak load, forced provider cold starts, cloud storage, production cookies, hosted persistence and end-to-end quota behavior remain unverified.
+
+## Public release requirements
+
+Obtain provider access and publication rights, place the cleared immutable bundle in durable free storage, then follow [the ordered deployment and rollback guide](DEPLOYMENT.md). The project cannot publish a verified link until the public checks pass. [Hosted CI](https://github.com/Nikhil1869/F1/actions/workflows/ci.yml) must correspond to the exact candidate head.
+
+## Prior engineering work
+
+The evidence below documents the earlier baseline. The latest measurements above supersede its counts, account behavior and deployment plan.
 
 ## Executive findings
 
@@ -46,7 +84,3 @@ An 820-pixel-wide Chromium check used the real local model and historical data. 
 | ee2b6ff | Documentation and live evidence. [Hosted run](https://github.com/Nikhil1869/F1/actions/runs/49743796384) succeeded on all five jobs. |
 
 Use `git rev-parse HEAD` for the exact revision containing this report and `git log --oneline 4008248..HEAD` for all commits including documentation. [Hosted runs](https://github.com/Nikhil1869/F1/actions) must match the exact revision. The final handoff records the SHA and hosted outcome after push. There is no deployed SHA.
-
-## Remaining release blockers and limits
-
-No public launch is authorized. Rehearse the [deployment, monitoring and rollback procedure](DEPLOYMENT.md) only after a new authorization, access and validated capacity. Confirm durable managed PostgreSQL, production cookies, real proxy identity, recovery across deployment, authenticated metrics, provider availability and public browser journeys. Protect the branch with required checks. Optional live LLM access was not exercised. No claim is made for every historic session, every network condition, prolonged load or a complete accessibility audit. A free host has inadequate demonstrated headroom. FastF1, OpenF1, F1DB and authentication coverage can differ by event. The dashboard marks the historical ranking cutoff separately from the latest result.

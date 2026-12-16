@@ -2,7 +2,7 @@
 
 Explore a Grand Prix from the classification down to a corner. Race timing, telemetry and season data come from different providers, with different clocks and coverage. F1 Data Lab puts them on comparable axes, explains estimates and lets a reader retrace a claim to its source.
 
-**Release candidate · local use only.** Public deployment is on hold. [Verification and limitations](docs/RELEASE_READINESS.md)
+**Release hold.** Public URLs are unverified. The target stack is Vercel Hobby, Render Free and Neon Free. [Verification and limitations](docs/RELEASE_READINESS.md)
 
 ![Dashboard on the local production build](docs/screenshots/dashboard.png)
 ![Italian GP on the replay canvas](docs/screenshots/replay.png)
@@ -13,7 +13,7 @@ Explore a Grand Prix from the classification down to a corner. Race timing, tele
 - Compare two laps on synchronized distance charts. Inspect sectors, stints, pit windows, strategy, head-to-head results and radar indices. A missing metric stays blank.
 - Follow the calendar, replay a race on Canvas, select a car and seek by lap. Running order between timing samples is estimated. Final classification uses the provider's positions when available.
 - [Prepare all 275 Grand Prix replays for 2014–2026](docs/REPLAY_ARCHIVE.md) for local playback. Cached telemetry takes priority. Other races use recorded lap times to estimate locations.
-- Try the optional 100-credit fantasy challenge, examine the experimental podium model or ask “Who won 2023 round 1?” without an AI key. Sign in from the replay picker to bookmark an event.
+- Try the optional 100-credit fantasy challenge, examine the experimental podium model or ask “Who won 2023 round 1?” without an AI key. Sign in from the replay picker to bookmark an event and save or restore your five-driver fantasy team.
 
 ## Run on Windows
 
@@ -44,6 +44,12 @@ flowchart LR
 ```
 
 [Architecture](docs/ARCHITECTURE.md) · [API](docs/API_REFERENCE.md) · [Audit](docs/INITIAL_AUDIT.md) · [Security](docs/SECURITY.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Model evaluation](docs/ML_EVALUATION.md)
+
+## Deployment status
+
+The local archive contains **275 Grands Prix** across 2014–2026. Seven use full telemetry and 268 default to historical timing with estimated car positions. The archive requires separate preparation or an integrity-checked bundle. It is excluded from Git pending public distribution clearance. [Deployment instructions and free-tier limits](docs/DEPLOYMENT.md) cover signed-in provider setup, wake-up delays, quotas, recovery and release checks.
+
+The local release run passed 251 backend checks and 53 desktop/mobile browser tests with three skips. A clean source snapshot with the private bundle passed all 275 replay API checks. These are local results. [Candidate CI](https://github.com/Nikhil1869/F1/actions/workflows/ci.yml?query=branch%3Anikhil%2Ff1-production-ready) checks the pushed revision separately.
 
 ## Verify and operate
 

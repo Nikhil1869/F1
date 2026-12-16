@@ -1,0 +1,47 @@
+# Live racing-data verification. Manual only: it calls the real FastF1 /
+# OpenF1 / Jolpica services (politely, one run at a time) and compares the
+# app's results with F1DB. Kept out of the deterministic CI on purpose.
+name: live-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      with_replay:
+        description: "Also build race replays (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-data
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: Download independent reference (F1DB, CC BY 4.0)
+        run: python -m verification.f1db download --dest .f1db
+      - name: Release verification suite
+        env:
+          RATELIMIT_ENABLED: "false"
+        run: |
+          extra=""
+          if [ "${{ inputs.with_replay }}" = "true" ]; then extra="--with-replay"; fi
+          python scripts/verify_live.py --suite release --reference .f1db $extra
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-verification
+          path: docs/verification/

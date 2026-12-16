@@ -1,13 +1,54 @@
+# Render Blueprint for the Flask API. Nothing is created or deployed until
+# you apply this blueprint from the Render dashboard.
+#
+# Cost: `plan: free` is required. If `plan` is omitted Render uses the paid
+# `0.5c-512mb` plan for a new web service (Blueprint spec, checked 2026-12-02).
+# Without a payment method on the Render workspace, exceeding a free limit
+# suspends the service instead of charging (render.com/docs/free).
 services:
   - type: web
-    name: f1-data-lab
-    env: python
+    name: f1-data-lab-api
+    runtime: python
+    plan: free                      # 0.1 CPU, 512 MB; spins down after 15 idle minutes
+    branch: nikhil/f1-production-ready
+    autoDeployTrigger: "off"          # manual only, public launch is on hold
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: gunicorn -c gunicorn.conf.py app:app
+    healthCheckPath: /ready
     envVars:
-      - key: FLASK_ENV
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
         value: production
+      - key: SECRET_KEY
+        generateValue: true          # long random value created by Render
+      - key: METRICS_TOKEN
+        generateValue: true          # GET /api/metrics needs "Authorization: Bearer <token>"
+      - key: ORIGIN_SECRET
+        sync: false                  # use the same value on Vercel, see docs/DEPLOYMENT.md
+      - key: REQUIRE_ORIGIN_SECRET
+        value: "true"
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"                   # Render's proxy; Vercel's hop is trusted only with ORIGIN_SECRET
+      - key: ACCOUNTS_ENABLED
+        value: "false"               # read-only demo: no durable database on the free plan
+      - key: LOG_FORMAT
+        value: json
+      - key: LLM_API_KEY
+        sync: false                  # optional; set in the dashboard, never in git
       - key: OPENF1_BASE_URL
         value: https://api.openf1.org/v1
       - key: DATA_SOURCE_PREFER
         value: auto
+      # Free preview only. Cold telemetry can exceed this budget.
+      # For durable accounts use managed PostgreSQL and migrate before serving.
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: F1LAB_SESSION_CACHE_MAX
+        value: "1"
+      - key: F1LAB_MAX_LOAD_WORKERS
+        value: "1"
+      - key: F1LAB_MAX_PENDING_JOBS
+        value: "4"
+      - key: F1LAB_MAX_REPLAY_JOBS
+        value: "1"

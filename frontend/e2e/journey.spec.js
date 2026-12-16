@@ -2,6 +2,37 @@ import { expect, test } from '@playwright/test';
 
 const mobile = (testInfo) => testInfo.project.name === 'mobile';
 
+test('register, bookmark a race, remove the bookmark and sign out', async ({ page }) => {
+  await page.goto('/login');
+  await page.getByRole('button', { name: /Register/ }).click();
+  await page.locator('#login-username').fill('demo' + Date.now());
+  await page.locator('#login-password').fill('test-' + Date.now());
+  await page.getByRole('button', { name: /Create Account/ }).click();
+  await expect(page).toHaveURL('/');
+  await page.goto('/replay');
+  await page.locator('#replay-season').selectOption('2025');
+  await page.getByRole('button', { name: /Alpha/ }).click();
+  await page.getByRole('button', { name: 'Bookmark race' }).click();
+  await expect(page.getByRole('button', { name: 'Remove bookmark' })).toBeVisible();
+  await page.reload();
+  await page.locator('#replay-season').selectOption('2025');
+  await expect(page.getByText(/Saved races.*Alpha/)).toBeVisible();
+  await page.getByRole('button', { name: /Alpha/ }).click();
+  await page.getByRole('button', { name: 'Remove bookmark' }).click();
+  await expect(page.getByRole('button', { name: 'Bookmark race' })).toBeVisible();
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.locator('#login-username')).toBeVisible();
+});
+
+test('source a historical podium without an AI provider', async ({ page }) => {
+  await page.goto('/engineer');
+  await page.getByRole('button', { name: 'Who won 2023 round 1?' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(page.getByText(/P1 VER, P2 PER, P3 ALO/)).toBeVisible();
+  await expect(page.getByText(/F1DB · Grand Prix/)).toBeVisible();
+});
+
 async function openNav(page, testInfo) {
   if (mobile(testInfo)) await page.getByRole('button', { name: 'Open menu' }).click();
 }

@@ -6,7 +6,7 @@ import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getReplayChunk, getReplaySessions } from '@/lib/api';
+import { fetchJSON, getReplayChunk, getReplaySessions } from '@/lib/api';
 import { seasonOptions } from '@/lib/constants';
 import { clampFrame, framesFor, frameForLap, makeProjector, runningOrder } from '@/lib/replayMath';
 import { Select } from '@/components/ui/Button';
@@ -20,9 +20,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * Poll chunk 0 until the server has prepared the replay (HTTP 202 while
  * preparing). Returns the first chunk, or null if the request became stale.
  */
-async function waitForFirstChunk(year, round, retry, isStale, onProgress) {
+async function waitForFirstChunk(year, round, retry, isStale, onProgress, signal) {
   const started = Date.now();
-  let first = await getReplayChunk({ year, round, chunk: 0, sampleRate: SAMPLE_RATE, retry });
+  let first = await getReplayChunk({ year, round, chunk: 0, sampleRate: SAMPLE_RATE, signal, retry });
   while (first.pending) {
     if (isStale()) return null;
     const elapsed = Date.now() - started;
@@ -32,15 +32,35 @@ async function waitForFirstChunk(year, round, retry, isStale, onProgress) {
     onProgress(`${first.message || 'Preparing telemetry…'} (${Math.round(elapsed / 1000)}s)`);
     await sleep(first.retryAfterMs || 3000);
     if (isStale()) return null;
-    first = await getReplayChunk({ year, round, chunk: 0, sampleRate: SAMPLE_RATE });
+    first = await getReplayChunk({ year, round, chunk: 0, sampleRate: SAMPLE_RATE, signal });
   }
   return isStale() ? null : first;
 }
 
 export default function ReplayPage() {
   const [year, setYear] = useState(2024);
-  const races = useApi(`replay-races|${year}`, () => getReplaySessions(year));
+  const races = useApi(`replay-races|${year}`, (signal) => getReplaySessions(year, signal));
   const events = races.data?.events || [];
+  const account = useApi('replay-user', (signal) => fetchJSON('/api/auth/me', { signal }));
+  const [revision, setRevision] = useState(0);
+  const saved = useApi(account.data?.authenticated ? `saved|${revision}` : null,
+    (signal) => fetchJSON('/api/replays/list', { signal }));
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const toggleSaved = async (name, id) => {
+    if (saving) return;
+    setSaving(true);
+    setSaveError('');
+    try {
+      if (id) await fetchJSON(`/api/replays/delete/${id}`, { method: 'DELETE' });
+      else await fetchJSON('/api/replays/save', { method: 'POST', body: JSON.stringify({ year, eventName: name }) });
+      setRevision((n) => n + 1);
+    } catch (error) {
+      setSaveError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  };
   const [modalOpen, setModalOpen] = useState(true);
   const [replayData, setReplayData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -48,6 +68,8 @@ export default function ReplayPage() {
   const [loadError, setLoadError] = useState(null);
   const [chunksLoaded, setChunksLoaded] = useState({ loaded: 0, total: 0 });
   const loadToken = useRef(0);
+  const active = useRef(null);
+  const race = useRef(null);
 
   // Playback state
   const [frameIdx, setFrameIdx] = useState(0);
@@ -58,7 +80,7 @@ export default function ReplayPage() {
   const canvasRef = useRef(null);
 
   // Invalidate outstanding work when navigating away during replay preparation.
-  useEffect(() => () => { loadToken.current += 1; }, []);
+  useEffect(() => () => { active.current?.abort(); loadToken.current += 1; }, []);
 
   /**
    * Replays are prepared asynchronously on the server: poll chunk 0 (HTTP
@@ -66,6 +88,12 @@ export default function ReplayPage() {
    * then stream the remaining chunks in the background.
    */
   const selectRace = async (round, retry = false) => {
+    active.current?.abort();
+    active.current = new AbortController();
+    const { signal } = active.current;
+    race.current = round;
+    let received = false;
+    setSelectedDriver('');
     const token = ++loadToken.current;
     const stale = () => token !== loadToken.current;
     setModalOpen(false);
@@ -74,19 +102,24 @@ export default function ReplayPage() {
     setPlaying(false);
     setLoadingText('Preparing telemetry…');
     try {
-      const first = await waitForFirstChunk(year, round, retry, stale, setLoadingText);
+      const first = await waitForFirstChunk(year, round, retry, stale, setLoadingText, signal);
       if (!first) return;
       if (stale()) return;
-      let frames = first.frames || [];
+      if (!first.frames?.length) throw new Error('No telemetry frames available for this session.');
+      received = true;
+      let frames = first.frames;
       setReplayData({ ...first, frames });
       setFrameIdx(0);
       setChunksLoaded({ loaded: 1, total: first.totalChunks || 1 });
       setLoading(false);
 
       for (let chunk = 1; chunk < (first.totalChunks || 1); chunk += 1) {
-        const next = await getReplayChunk({ year, round, chunk, sampleRate: SAMPLE_RATE });
+        const next = await getReplayChunk({ year, round, chunk, sampleRate: SAMPLE_RATE, signal });
         if (stale()) return;
-        frames = frames.concat(next.frames || []);
+        if (!next.frames?.length || (next.startFrame != null && next.startFrame !== frames.length)) {
+          throw new Error('Missing replay segment.');
+        }
+        frames = frames.concat(next.frames);
         const snapshot = frames;
         setReplayData((prev) => (prev ? { ...prev, frames: snapshot } : prev));
         setChunksLoaded({ loaded: chunk + 1, total: first.totalChunks });
@@ -94,8 +127,10 @@ export default function ReplayPage() {
     } catch (e) {
       if (stale()) return;
       setLoadError(e);
-      setReplayData(null);
-      setModalOpen(true);
+      if (!received) {
+        setReplayData(null);
+        setModalOpen(true);
+      }
       setLoading(false);
     }
   };
@@ -238,18 +273,19 @@ export default function ReplayPage() {
   // Playback loop
   useEffect(() => {
     if (!playing || !replayData) return;
+    const buffered = chunksLoaded.loaded < chunksLoaded.total && !loadError;
     const totalFrames = replayData.frames?.length || 0;
     const interval = (replayData.dt || 0.5) * 1000 / speed;
 
     playRef.current = setInterval(() => {
       setFrameIdx((prev) => {
-        if (prev >= totalFrames - 1) { setPlaying(false); return prev; }
+        if (prev >= totalFrames - 2) { if (!buffered) setPlaying(false); return Math.max(0, totalFrames - 1); }
         return prev + 1;
       });
     }, interval);
 
     return () => clearInterval(playRef.current);
-  }, [playing, speed, replayData]);
+  }, [playing, speed, replayData, chunksLoaded, loadError]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -280,14 +316,33 @@ export default function ReplayPage() {
 
   // Build leaderboard from frame
   // dist is cumulative race distance; retired cars are listed last as OUT.
-  const leaderboard = frame ? runningOrder(frame.drivers, replayData.drivers) : [];
+  const classified = Boolean(frame && frameIdx === totalFrames - 1 && !loadError &&
+    chunksLoaded.loaded === chunksLoaded.total && currentLap === totalLaps &&
+    Object.values(replayData.drivers || {}).some((d) => d.position === 1));
+  const leaderboard = frame ? runningOrder(frame.drivers, replayData.drivers, classified) : [];
 
   return (
     <div className="h-[calc(100vh-4rem)] flex flex-col overflow-hidden bg-[#0a0a12]">
+      {!modalOpen && !replayData && !loading && (
+        <button className="m-auto rounded bg-red-700 px-6 py-3 font-bold" onClick={() => setModalOpen(true)}>Choose a race</button>
+      )}
+      {replayData && account.data?.authenticated && <div className="flex gap-3 bg-slate-900 px-4 py-1 text-xs">
+        <button disabled={saving || saved.loading || !!saved.error} onClick={() => toggleSaved(replayData.eventName,
+          saved.data?.replays?.find((r) => r.year === year && r.eventName === replayData.eventName)?.id)}>
+          {saved.data?.replays?.some((r) => r.year === year && r.eventName === replayData.eventName) ? 'Remove bookmark' : 'Bookmark race'}
+        </button>
+        {(saveError || saved.error) && <span role="alert">{saveError || saved.error.message}</span>}
+      </div>}
+      {replayData && loadError && (
+        <div role="alert" className="bg-amber-950 px-4 py-2 text-sm">
+          Partial replay. Later frames could not load.{' '}
+          <button className="underline" onClick={() => selectRace(race.current, true)}>Retry race</button>
+        </div>
+      )}
       {/* Top Bar */}
       {replayData && (
         <div className="h-12 border-b border-white/[0.06] flex items-center justify-between px-4 shrink-0" style={{ background: 'rgba(12,12,20,0.95)', backdropFilter: 'blur(12px)' }}>
-          <button onClick={() => { loadToken.current += 1; setReplayData(null); setModalOpen(true); setPlaying(false); }}
+          <button onClick={() => { active.current?.abort(); loadToken.current += 1; setReplayData(null); setModalOpen(true); setPlaying(false); }}
             className="text-sm text-[#9a9ab0] hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-2">
             ← Back
           </button>
@@ -316,12 +371,19 @@ export default function ReplayPage() {
               <h2 id="replay-picker-title" className="text-2xl font-black mb-1">🏁 Select a Race</h2>
               <p className="text-sm text-[#9a9ab0] mb-3">Choose a Grand Prix to replay</p>
               <Link href="/" className="inline-block mb-4 text-sm text-white underline">Back to dashboard</Link>
+              <div className="mb-4 text-xs text-slate-300">
+                <Link href="/login" className="underline">{account.data?.authenticated ? 'Manage account' : 'Sign in to bookmark races'}</Link>
+              </div>
               <div className="flex items-center gap-3 mb-5">
                 <label htmlFor="replay-season" className="text-xs text-[#9a9ab0] uppercase font-semibold">Season:</label>
                 <Select id="replay-season" value={year} onChange={(e) => { setYear(+e.target.value); setLoadError(null); }}>
                   {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
                 </Select>
               </div>
+              {account.data?.authenticated && <p className="mb-3 text-xs text-slate-300">
+                Saved races · {saved.data?.replays?.filter((r) => r.year === year).map((r) => r.eventName).join(', ') || 'None this season'}
+              </p>}
+              {(saveError || saved.error) && <p role="alert">{saveError || saved.error.message}</p>}
               {loadError && (
                 <ErrorState error={loadError} onRetry={undefined} />
               )}
@@ -353,7 +415,7 @@ export default function ReplayPage() {
           <div className="w-12 h-12 border-4 border-white/[0.08] border-t-[#e10600] rounded-full" style={{ animation: 'spin 0.7s linear infinite' }} />
           <p className="text-sm text-[#9a9ab0] uppercase tracking-wide font-semibold">{loadingText}</p>
           <button type="button" className="text-sm text-white underline" onClick={() => {
-            loadToken.current += 1; setLoading(false); setModalOpen(true);
+            active.current?.abort(); loadToken.current += 1; setLoading(false); setModalOpen(true);
           }}>Choose another race</button>
         </div>
       )}
@@ -364,17 +426,17 @@ export default function ReplayPage() {
           {/* Leaderboard — below the track on phones, left column from md up */}
           <aside aria-label="Running order" className="order-last md:order-none w-full md:w-56 max-h-56 md:max-h-none border-t md:border-t-0 md:border-r border-white/[0.06] overflow-y-auto shrink-0" style={{ background: 'rgba(12,12,20,0.8)' }}>
             <div className="p-3 border-b border-white/[0.06]">
-              <h3 className="text-[0.65rem] font-bold uppercase tracking-[2px] text-[#9a9ab0]">Running order (estimated)</h3>
+              <h3 className="text-[0.65rem] font-bold uppercase tracking-[2px] text-[#9a9ab0]">{classified ? 'Final classification' : 'Running order (estimated)'}</h3>
             </div>
             <div>
               {leaderboard.map((d, i) => (
                 <button type="button" key={d.code} onClick={() => setSelectedDriver(d.code === selectedDriver ? '' : d.code)}
                   aria-pressed={d.code === selectedDriver}
                   className={`w-full text-left flex items-center gap-2 px-3 py-2 cursor-pointer transition-all text-xs border-b border-white/[0.03] ${d.code === selectedDriver ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'}`}>
-                  <span className="w-5 text-center font-black text-[#9a9ab0]">{i + 1}</span>
+                  <span className="w-5 text-center font-black text-[#9a9ab0]">{classified ? d.info.position : i + 1}</span>
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ background: d.info?.teamColor || '#fff' }} />
                   <span className="font-bold flex-1">{d.code}</span>
-                  {d.retired ? (
+                  {classified ? <span>{d.info?.isRetired ? 'OUT' : 'P' + d.info.position}</span> : d.retired ? (
                     <span className="text-[10px] font-bold text-[#ffb3b0] border border-[#e10600]/50 rounded px-1">OUT</span>
                   ) : d.inPit ? (
                     <span className="text-[10px] font-bold text-[#f3d9a0] border border-[#e0b04a]/50 rounded px-1">PIT</span>

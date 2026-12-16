@@ -27,7 +27,9 @@ def _frontend_api_paths():
                         if ":path" in match:  # route matcher patterns (src/proxy.js), not API calls
                             continue
                         # Replace template placeholders like ${jobId} with a sample value.
-                        path = re.sub(r"\$\{[^}]+\}", "2024-1-R-light", match)
+                        # Replay primary keys use Flask's int converter. Background jobs use strings.
+                        sample = "1" if match.startswith("/api/replays/delete/") else "2024-1-R-light"
+                        path = re.sub(r"\$\{[^}]+\}", sample, match)
                         found.add(path)
     return sorted(found)
 

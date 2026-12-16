@@ -266,7 +266,7 @@ body {
   gap: clamp(20px, 4vw, 60px); padding: clamp(22px, 4vw, 48px); margin: 24px 0;
   background: linear-gradient(112deg, #202831, #11171e 68%); border: 1px solid #323b45; border-radius: 18px;
 }
-.race-hero h1, .analysis-header h1 { font-family: var(--font-titillium); font-weight: 900; line-height: 1; letter-spacing: -.045em; }
+.race-hero h1, .analysis-header h1 { font-family: var(--font-titillium); font-weight: 900; line-height: 1; letter-spacing: -.012em; }
 .race-hero h1 { font-size: clamp(3.2rem, 5.5vw, 5rem); }
 .race-hero-copy p { color: #c4ccd4; max-width: 38ch; margin: 16px 0 22px; }
 .race-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }

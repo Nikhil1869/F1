@@ -35,8 +35,14 @@ export function fitTransform(points, width, height, pad = 40) {
  * Running order for one frame: cars still racing by cumulative distance
  * (lap breaks ties), then retired cars ("OUT") by how far they got.
  */
-export function runningOrder(frameDrivers = {}, driverInfo = {}) {
+export function runningOrder(frameDrivers = {}, driverInfo = {}, classified = false) {
   const rows = Object.entries(frameDrivers).map(([code, d]) => ({ code, ...d, info: driverInfo[code] }));
+  if (classified) {
+    return Object.entries(driverInfo)
+      .filter(([, info]) => Number.isInteger(info.position) && info.position > 0)
+      .map(([code, info]) => ({ code, ...frameDrivers[code], info }))
+      .sort((a, b) => a.info.position - b.info.position);
+  }
   const byProgress = (a, b) => (b.dist - a.dist) || (b.lap - a.lap) || a.code.localeCompare(b.code);
   const racing = rows.filter((r) => !r.retired).sort(byProgress);
   const out = rows.filter((r) => r.retired).sort(byProgress);

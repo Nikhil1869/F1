@@ -19,7 +19,9 @@ const executablePath = process.env.CHROME_PATH || undefined;
 const FIXTURE_API = 'http://127.0.0.1:5055';
 // Exercises the production proxy path: Next.js adds it, the API checks it.
 const ORIGIN_SECRET = 'e2e-origin-secret-'.padEnd(64, 'x');
-const frontendCommand = process.env.E2E_SKIP_BUILD
+const frontendCommand = process.env.E2E_DEV
+  ? 'npx next dev -p 3100 -H 127.0.0.1'
+  : process.env.E2E_SKIP_BUILD
   ? 'npx next start -p 3100 -H 127.0.0.1'
   : 'npx next build && npx next start -p 3100 -H 127.0.0.1';
 
@@ -53,7 +55,7 @@ export default defineConfig({
       command: frontendCommand,
       url: 'http://127.0.0.1:3100',
       reuseExistingServer: false,
-      timeout: 240_000,
+      timeout: 480_000,
       env: { BACKEND_URL: FIXTURE_API, NEXT_DIST_DIR: '.next-e2e', NEXT_TELEMETRY_DISABLED: '1', ORIGIN_SECRET },
     },
   ],

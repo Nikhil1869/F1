@@ -16,6 +16,9 @@ import { CardGridSkeleton, ListSkeleton } from '@/components/ui/Skeleton';
 export default function FantasyPage() {
   const [drivers, setDrivers] = useState([]);
   const [picks, setPicks] = useState(new Set());
+  const [budgetMode, setBudgetMode] = useState(false);
+  const spent = drivers.reduce((total, d) => total + (picks.has(d.driver) ? d.cost || 0 : 0), 0);
+  const over = budgetMode && spent > meta?.budget;
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [driversLoading, setDriversLoading] = useState(true);
@@ -30,6 +33,8 @@ export default function FantasyPage() {
   }, []);
 
   const toggleDriver = (drv) => {
+    if (loading) return;
+    setResults(null);
     setPicks((prev) => {
       const next = new Set(prev);
       if (next.has(drv)) next.delete(drv);
@@ -41,7 +46,7 @@ export default function FantasyPage() {
   const simulate = async () => {
     setLoading(true);
     setError(null);
-    try { setResults(await simulateFantasy(Array.from(picks))); }
+    try { setResults(await simulateFantasy(Array.from(picks), budgetMode)); }
     catch (e) { setError(e); }
     finally { setLoading(false); }
   };
@@ -55,6 +60,14 @@ export default function FantasyPage() {
         {meta?.disclaimer || 'Independent simulation — not the official F1 Fantasy game.'}
         {meta?.season ? ` Driver pool: ${meta.season} season.` : ''}
       </p>
+      {meta?.budget && <label className="mb-5 flex flex-wrap items-center gap-3 text-sm">
+        <input type="checkbox" checked={budgetMode} disabled={loading}
+          onChange={(event) => { setBudgetMode(event.target.checked); setResults(null); }} />
+        100-credit challenge
+        {budgetMode && <span aria-live="polite" className={over ? 'text-red-300' : 'text-cyan-300'}>
+          {spent} / {meta.budget} credits · 30 minus assumed grid slot, minimum 10
+        </span>}
+      </label>}
       {error && (
         <ErrorState error={error} onRetry={undefined} />
       )}
@@ -73,7 +86,7 @@ export default function FantasyPage() {
                   className={`relative p-3.5 rounded-[10px] text-center cursor-pointer transition-all duration-200 border ${
                     selected ? 'bg-[rgba(225,6,0,0.15)] border-[#e10600] shadow-[0_0_12px_rgba(225,6,0,0.3)]' : 'bg-[#12121e] border-white/[0.08] hover:border-white/[0.15]'}`}>
                   {selected && <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#e10600]" />}
-                  <div className="font-bold text-sm">{d.driver}</div>
+                  <div className="font-bold text-sm">{d.driver}{budgetMode && ` · ${d.cost} cr`}</div>
                   <div className="text-[0.65rem] text-[#8c8ca3] uppercase">{d.team}</div>
                   {d.assumedGrid != null && <div className="text-[0.6rem] text-[#8c8ca3]">assumed grid P{d.assumedGrid}</div>}
                 </motion.button>
@@ -83,7 +96,7 @@ export default function FantasyPage() {
         )}
         <div className="flex items-center justify-between">
           <span className="text-sm text-[#9a9ab0]">Selected: {picks.size} / 5</span>
-          <Button size="lg" onClick={simulate} disabled={picks.size !== 5 || loading}>
+          <Button size="lg" onClick={simulate} disabled={picks.size !== 5 || loading || over}>
             {loading ? '⏳ Simulating...' : '🎲 Simulate Race'}
           </Button>
         </div>

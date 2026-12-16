@@ -66,3 +66,10 @@ describe('seeking helpers', () => {
     expect(framesFor(1, 0.5)).toBe(2);
   });
 });
+
+it('uses the published finish only at the end, including missing late samples', () => {
+  const cars = { TSU: { dist: 120 }, VER: { dist: 110 } };
+  const info = { VER: { position: 1 }, PER: { position: 2 }, TSU: { position: 11 } };
+  expect(runningOrder(cars, info)[0].code).toBe('TSU');
+  expect(runningOrder(cars, info, true).map((d) => d.code)).toEqual(['VER', 'PER', 'TSU']);
+});

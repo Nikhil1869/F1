@@ -51,7 +51,7 @@ function ChannelChart({ rows, channel, refName, cmpName, height = 220 }) {
         {channel.label}{channel.unit ? ` (${channel.unit})` : ''}
       </h3>
       <ResponsiveContainer width="100%" height={height}>
-        <LineChart data={rows} margin={{ left: -10, right: 8 }}>
+        <LineChart syncId="distance" data={rows} margin={{ left: -10, right: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
           <XAxis dataKey="dist" type="number" domain={['dataMin', 'dataMax']} tick={{ fill: '#9a9ab0', fontSize: 11 }}
             tickFormatter={(v) => `${Math.round(v / 100) / 10}k`} label={{ value: 'Distance (m)', position: 'insideBottomRight', offset: -4, fill: '#8c8ca3', fontSize: 10 }} />
@@ -92,10 +92,17 @@ function TelemetryLab() {
   const [picked, setPicked] = useState([fromUrl.d1, fromUrl.d2]);
   const [laps, setLaps] = useState([fromUrl.lap1, fromUrl.lap2]);
   const [requested, setRequested] = useState(isComplete(fromUrl) ? fromUrl : null);
+  const [warmSession, setWarmSession] = useState(null);
+  const resetComparison = (resetLaps = false) => {
+    if (requested) setWarmSession(`drivers|${requested.year}|${requested.round}|${requested.session}`);
+    setRequested(null);
+    if (resetLaps) setLaps(['fastest', 'fastest']);
+    router.replace(pathname, { scroll: false });
+  };
   const [showAll, setShowAll] = useState(false);
 
   // Level 1: Grand Prix list for the season
-  const eventsReq = useApi(`events|${year}`, () => getEvents(year));
+  const eventsReq = useApi(`events|${year}`, (signal) => getEvents(year, signal));
   const events = useMemo(() => eventsReq.data?.events || [], [eventsReq.data]);
   const roundValue = events.length ? reconcileRound(events, round) : null;
   const event = events.find((e) => e.round === roundValue);
@@ -105,7 +112,7 @@ function TelemetryLab() {
 
   // Level 3: drivers who took part in that session
   const driversKey = roundValue && sessionValue ? `drivers|${year}|${roundValue}|${sessionValue}` : null;
-  const driversReq = useApi(driversKey, () => getSessionDrivers(year, roundValue, sessionValue));
+  const driversReq = useApi(driversKey, (signal) => getSessionDrivers(year, roundValue, sessionValue, signal));
   const drivers = useMemo(() => driversReq.data?.drivers || [], [driversReq.data]);
   const [d1, d2] = drivers.length ? reconcileDrivers(drivers, picked) : [null, null];
 
@@ -114,14 +121,15 @@ function TelemetryLab() {
 
   // Level 4: the comparison itself (explicit button — it can be slow on a cold cache)
   const telKey = requested ? `tel|${selectionToQuery(requested)}` : null;
-  const telReq = useApi(telKey, () => getTelemetry({ ...requested }));
+  const telReq = useApi(telKey, (signal) => getTelemetry({ ...requested }, signal));
   const data = telReq.data;
 
   // Lap lists only once the session is warm (after a successful comparison)
-  const lapsKey1 = data && d1 ? `laps|${year}|${roundValue}|${sessionValue}|${d1}` : null;
-  const lapsKey2 = data && d2 ? `laps|${year}|${roundValue}|${sessionValue}|${d2}` : null;
-  const laps1 = useApi(lapsKey1, () => getSessionLaps(year, roundValue, sessionValue, d1));
-  const laps2 = useApi(lapsKey2, () => getSessionLaps(year, roundValue, sessionValue, d2));
+  const warm = data || (driversKey && driversKey === warmSession);
+  const lapsKey1 = warm && d1 ? `laps|${year}|${roundValue}|${sessionValue}|${d1}` : null;
+  const lapsKey2 = warm && d2 ? `laps|${year}|${roundValue}|${sessionValue}|${d2}` : null;
+  const laps1 = useApi(lapsKey1, (signal) => getSessionLaps(year, roundValue, sessionValue, d1, signal));
+  const laps2 = useApi(lapsKey2, (signal) => getSessionLaps(year, roundValue, sessionValue, d2, signal));
 
   const rows = useMemo(() => buildRows(data), [data]);
   const visible = CHANNELS.filter((c) => hasChannel(rows, c.key) && (showAll || c.key === 'speed' || c.key === 'throttle'));
@@ -139,12 +147,12 @@ function TelemetryLab() {
       <GlassCard className="mb-5">
         <form className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 items-end" onSubmit={(e) => { e.preventDefault(); compare(); }}>
           <Field label="Season">
-            <Select value={year} onChange={(e) => { setYear(Number(e.target.value)); setRound(null); }}>
+            <Select value={year} onChange={(e) => { resetComparison(true); setYear(Number(e.target.value)); setRound(null); }}>
               {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
             </Select>
           </Field>
           <Field label="Grand Prix">
-            <Select value={roundValue ?? ''} disabled={!events.length} onChange={(e) => setRound(Number(e.target.value))}>
+            <Select value={roundValue ?? ''} disabled={!events.length} onChange={(e) => { resetComparison(true); setRound(Number(e.target.value)); }}>
               {!events.length && <option value="">{eventsReq.loading ? 'Loading…' : 'No races'}</option>}
               {events.map((e) => {
                 const done = e.sessions.some((s) => s.status === 'completed');
@@ -153,27 +161,27 @@ function TelemetryLab() {
             </Select>
           </Field>
           <Field label="Session">
-            <Select value={sessionValue ?? ''} disabled={!event} onChange={(e) => setSession(e.target.value)}>
+            <Select value={sessionValue ?? ''} disabled={!event} onChange={(e) => { resetComparison(true); setSession(e.target.value); }}>
               {sessionOptions(event).map((s) => (
                 <option key={s.id} value={s.id} disabled={s.disabled}>{s.name}{s.reason ? ` (${s.reason.toLowerCase()})` : ''}</option>
               ))}
             </Select>
           </Field>
           <Field label="Driver A">
-            <Select value={d1 ?? ''} disabled={!drivers.length} onChange={(e) => { setPicked([e.target.value, d2]); setLaps(['fastest', laps[1]]); }}>
+            <Select value={d1 ?? ''} disabled={!drivers.length} onChange={(e) => { resetComparison(); setPicked([e.target.value, d2]); setLaps(['fastest', laps[1]]); }}>
               {drivers.map((d) => <option key={d.driver} value={d.driver}>{d.driver} · {d.team}</option>)}
             </Select>
           </Field>
           <Field label="Lap A">
-            <LapSelect id="lap-a" value={laps[0]} laps={laps1.data?.laps} onChange={(v) => setLaps([v, laps[1]])} />
+            <LapSelect id="lap-a" value={laps[0]} laps={laps1.data?.laps} onChange={(v) => { resetComparison(); setLaps([v, laps[1]]); }} />
           </Field>
           <Field label="Driver B">
-            <Select value={d2 ?? ''} disabled={!drivers.length} onChange={(e) => { setPicked([d1, e.target.value]); setLaps([laps[0], 'fastest']); }}>
+            <Select value={d2 ?? ''} disabled={!drivers.length} onChange={(e) => { resetComparison(); setPicked([d1, e.target.value]); setLaps([laps[0], 'fastest']); }}>
               {drivers.map((d) => <option key={d.driver} value={d.driver}>{d.driver} · {d.team}</option>)}
             </Select>
           </Field>
           <Field label="Lap B">
-            <LapSelect id="lap-b" value={laps[1]} laps={laps2.data?.laps} onChange={(v) => setLaps([laps[0], v])} />
+            <LapSelect id="lap-b" value={laps[1]} laps={laps2.data?.laps} onChange={(v) => { resetComparison(); setLaps([laps[0], v]); }} />
           </Field>
           <div className="col-span-2 md:col-span-4 lg:col-span-7 flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={!ready || telReq.loading}>{telReq.loading ? 'Loading telemetry…' : 'Compare laps'}</Button>
@@ -218,7 +226,7 @@ function TelemetryLab() {
             <h3 className="text-xs font-bold text-[#9a9ab0] uppercase tracking-[1.5px] mb-1">Gap along the lap (s)</h3>
             <p className="text-[11px] text-[#8c8ca3] mb-3">{data.deltaNote}</p>
             <ResponsiveContainer width="100%" height={180}>
-              <LineChart data={rows} margin={{ left: -10, right: 8 }}>
+              <LineChart syncId="distance" data={rows} margin={{ left: -10, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                 <XAxis dataKey="dist" type="number" domain={['dataMin', 'dataMax']} tick={{ fill: '#9a9ab0', fontSize: 11 }} tickFormatter={(v) => `${Math.round(v / 100) / 10}k`} />
                 <YAxis tick={{ fill: '#9a9ab0', fontSize: 11 }} />

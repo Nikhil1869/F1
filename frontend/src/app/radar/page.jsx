@@ -171,7 +171,7 @@ export default function RadarPage() {
             </h2>
             <div style={{ flex: 1, minHeight: 0 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data.data}>
+                <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data.data.filter((m) => m.driverScore != null && m.gridScore != null)}>
                   <PolarGrid stroke="var(--color-border-secondary)" />
                   <PolarAngleAxis 
                     dataKey="subject" 
@@ -226,7 +226,7 @@ export default function RadarPage() {
                   Overall Rating
                 </div>
                 <div style={{ fontSize: "48px", fontWeight: 800, color: readableTextColor(driverColor), lineHeight: 1 }}>
-                  {data.overall}
+                  {data.overall ?? '—'}
                 </div>
               </div>
             </GlassCard>
@@ -240,8 +240,8 @@ export default function RadarPage() {
                   <div key={metric.subject} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: "13px", color: "var(--color-text-primary)" }}>{metric.subject}</span>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <span style={{ fontSize: "13px", fontWeight: 600, color: readableTextColor(driverColor) }}>{metric.driverScore}</span>
-                      <span style={{ fontSize: "11px", color: "var(--color-text-tertiary)", width: "30px", textAlign: "right" }}>({metric.gridScore})</span>
+                      <span style={{ fontSize: "13px", fontWeight: 600, color: readableTextColor(driverColor) }}>{metric.driverScore ?? '—'}</span>
+                      <span style={{ fontSize: "11px", color: "var(--color-text-tertiary)", width: "30px", textAlign: "right" }}>({metric.gridScore ?? '—'})</span>
                     </div>
                   </div>
                 ))}
@@ -258,7 +258,7 @@ export default function RadarPage() {
           </h2>
           <p style={{ fontSize: "12px", color: "var(--color-text-tertiary)", marginBottom: "0.75rem" }}>
             Simple indices computed from {data.racesCounted} race results in {data.year} — not official ratings.
-            Source: {data.dataSource}.
+            Missing axes (—) are excluded. The grid includes all drivers with data on each axis. Source: {data.dataSource}.
           </p>
           <dl style={{ display: "grid", gap: "8px", fontSize: "12px" }}>
             {Object.entries(data.axisNotes).map(([axis, note]) => (

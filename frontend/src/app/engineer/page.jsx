@@ -55,7 +55,7 @@ export default function EngineerPage() {
     setSending(true);
     try {
       const res = await sendChat(msg);
-      setMessages((prev) => [...prev, { text: res.reply, isUser: false, unverified: res.source === 'llm' }]);
+      setMessages((prev) => [...prev, { text: res.reply, isUser: false, unverified: res.source === 'llm', source: res.source }]);
       speak(res.reply);
     } catch (err) {
       setMessages((prev) => [...prev, { text: `⚠️ ${err.message}`, isUser: false }]);
@@ -75,10 +75,15 @@ export default function EngineerPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-5 pb-16">
-      <PageHeader title="Part 5 —" gradient="AI Race Engineer" subtitle="An AI persona for F1 questions. Answers are AI-generated and not verified data." />
+      <PageHeader title="Part 5 —" gradient="AI Race Engineer" subtitle="Explore race concepts and historical podiums. AI-generated answers are unverified." />
+      <div className="flex flex-wrap gap-2 mb-4">
+        {['Who won 2023 round 1?', 'What is an undercut?', 'How do I read telemetry?'].map((question) => (
+          <button key={question} onClick={() => setInput(question)} className="rounded-md border border-white/20 px-3 py-2 text-xs hover:border-cyan-300">{question}</button>
+        ))}
+      </div>
       <GlassCard hover={false} className="flex flex-col h-[520px]">
         {/* Messages */}
-        <div ref={messagesRef} className="flex-1 overflow-y-auto pr-2 mb-4 space-y-4">
+        <div role="log" aria-label="Race engineer messages" ref={messagesRef} className="flex-1 overflow-y-auto pr-2 mb-4 space-y-4">
           {messages.map((m, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               className={`flex gap-3 ${m.isUser ? 'flex-row-reverse' : ''}`}>
@@ -88,6 +93,8 @@ export default function EngineerPage() {
               <div className={`max-w-[75%] px-4 py-3 rounded-[14px] text-sm leading-relaxed ${m.isUser ? 'bg-[rgba(225,6,0,0.1)] border border-[rgba(225,6,0,0.5)]' : 'bg-[#12121e] border border-white/[0.08]'}`}
               >
                 <SafeText text={m.text} />
+                {m.source && !['fallback', 'llm', 'error'].includes(m.source) &&
+                  <div className="mt-2 text-xs text-cyan-300">{m.source}</div>}
                 {m.unverified && (
                   <div className="mt-2 text-[10px] uppercase tracking-wide text-[#8c8ca3]">AI-generated · not verified data</div>
                 )}

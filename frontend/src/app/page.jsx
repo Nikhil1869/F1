@@ -7,7 +7,8 @@ import { motion } from 'framer-motion';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
-import { getTeamPoints } from '@/lib/api';
+import { useApi } from '@/hooks/useApi';
+import { getEvents, getTeamPoints } from '@/lib/api';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CHART_COLORS, TEAM_COLORS } from '@/lib/constants';
@@ -32,6 +33,10 @@ function CustomTooltip({ active, payload, label }) {
 
 export default function DashboardPage() {
   const [data, setData] = useState(null);
+  const year = new Date().getUTCFullYear();
+  const schedule = useApi(`schedule|${year}`, (signal) => getEvents(year, signal));
+  const next = schedule.data?.events?.find((event) => event.sessions?.some((s) => s.id === 'R' && s.status === 'upcoming'));
+  const [team, setTeam] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -66,7 +71,7 @@ export default function DashboardPage() {
       )}
       {data && (
         <p className="mb-4 text-xs text-[#8c8ca3]">
-          Latest completed Grand Prix: {data.year} round {data.round}. Points: {data.pointsMethod}. Source: {data.dataSource}.
+          Latest completed Grand Prix: {data.year} round {data.round}. Points: {data.pointsMethod}. Source: {data.dataSource}. {data.generatedAt && `Processed ${new Date(data.generatedAt).toLocaleString()}`}
         </p>
       )}
 
@@ -78,6 +83,31 @@ export default function DashboardPage() {
         <motion.div variants={fadeUp}><MetricCard label="Race winner" value={data.drivers?.find(d => d.Position === 1)?.Abbreviation || "—"} /></motion.div>
       </motion.div>
 
+      <section aria-label="Season briefing" className="mb-6 grid gap-3 md:grid-cols-2">
+        <Link href="/season" className="rounded-xl border border-white/10 bg-[#10131c] p-4 hover:border-cyan-300">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">{data.year} · Grand Prix points</h2>
+          <div className="my-2 flex flex-wrap gap-5 font-bold tabular-nums">
+            {Object.entries(data.gpLeaders?.points || {}).sort((a, b) => b[1] - a[1]).map(([name, points]) => <span key={name}>{name} {points}</span>)}
+          </div>
+          <span className="text-xs text-slate-300">{data.gpLeaders && `F1DB through R${data.gpLeaders.through} · Excludes sprints. `}Season standings →</span>
+        </Link>
+        <Link href="/calendar" className="rounded-xl border border-white/10 bg-[#10131c] p-4 hover:border-cyan-300">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">{year} · Next Grand Prix</h2>
+          <div className="my-2 font-bold">{schedule.loading ? 'Checking schedule…' : schedule.error ? 'Schedule unavailable' : next?.name || 'No further races listed'}</div>
+          <span className="text-xs text-slate-300">Race calendar →</span>
+        </Link>
+      </section>
+      <details className="mb-5 rounded-xl border border-white/10 px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Learn · How do drivers contribute to team points?</summary>
+        <p className="my-3 text-slate-300">Choose a constructor to compare its race total with the contributions from top-ten finishers. Season totals can also include sprints.</p>
+        <select aria-label="Explore team points" className="rounded bg-slate-800 p-2" value={team} onChange={(event) => setTeam(event.target.value)}>
+          <option value="">Choose a constructor</option>
+          {teamData.map((entry) => <option key={entry.name}>{entry.name}</option>)}
+        </select>
+        {team && <p aria-live="polite" className="mt-3 text-cyan-300">
+          {data.drivers.filter((d) => d.TeamName === team).map((d) => `${d.Abbreviation} ${d.Points}`).join(' + ') || 'No top-ten finisher'} · {team} total {teamData.find((d) => d.name === team)?.points} pts
+        </p>}
+      </details>
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <GlassCard accent>

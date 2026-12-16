@@ -15,16 +15,29 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   // null = still checking; false = this deployment has accounts turned off.
+  const [user, setUser] = useState(null);
   const [accountsEnabled, setAccountsEnabled] = useState(null);
 
   useEffect(() => {
     let active = true;
     fetch('/api/auth/me', { credentials: 'include' })
       .then((r) => r.json())
-      .then((d) => { if (active) setAccountsEnabled(d.accountsEnabled !== false); })
+      .then((d) => { if (active) { setAccountsEnabled(d.accountsEnabled !== false); setUser(d.user || null); } })
       .catch(() => { if (active) setAccountsEnabled(false); });
     return () => { active = false; };
   }, []);
+
+  if (user) return (
+    <div className="mx-auto max-w-md px-5 py-12 text-center">
+      <h1 className="mb-6 text-xl font-bold">Signed in as {user.username}</h1>
+      <button className="rounded-md bg-red-700 px-5 py-3" onClick={async () => {
+        const response = await fetch('/api/auth/logout', { method: 'POST' }).catch(() => null);
+        if (response?.ok) { setUser(null); setPassword(''); setError(''); }
+        else setError('Sign out failed. Please retry.');
+      }}>Sign out</button>
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();

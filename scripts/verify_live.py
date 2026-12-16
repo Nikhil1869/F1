@@ -199,4 +199,7 @@ def main():
 
 
 if __name__ == "__main__":
+    from services.fastf1_service import prevent_terminal_prompts
+
+    prevent_terminal_prompts()
     sys.exit(main())

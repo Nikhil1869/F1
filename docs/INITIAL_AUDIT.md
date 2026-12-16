@@ -21,5 +21,6 @@ The supplied Downloads folder had no Git metadata. A separate clean clone of Nik
 | A15 medium | RC ml artifact registry, replace artifact and adjacent metadata | trusted model only → adjacent digest alone cannot establish provenance | independent release pin and tamper test |
 | A16 medium | RC routes/chat_routes.py 102, Bandit B113 | bounded provider call → scanner flagged timeout expression | inspect effective timeout, verify provider timeout test |
 | A17 medium | RC frontend/src/app/page.jsx, fantasy and replay screens, open dashboard and build team | visible source context and constraints → limited teaching, budget and recovery affordances | interactive data example, scoring and keyboard journeys |
+| A18 high | RC app.py CLI and scripts/verify_live.py CLI, run smoke with an interactive terminal and no F1 credentials | unattended checks → FastF1 requested email on fallback | provide a noninteractive CLI stream, assert no prompts and repeat smoke |
 
 Historical RC reports describe their own runs. They do not verify this Git branch or a public deployment.

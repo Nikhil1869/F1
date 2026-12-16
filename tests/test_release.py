@@ -3,6 +3,18 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 
+def test_noninteractive_provider_for_cli(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from services.fastf1_service import prevent_terminal_prompts
+
+    monkeypatch.setattr(sys, "stdin", SimpleNamespace(isatty=lambda: True))
+    prevent_terminal_prompts()
+    assert not sys.stdin.isatty()
+    assert sys.stdin.read() == ""
+
+
 def test_probe_aliases_are_safe_under_contention(flask_app):
     def get(path):
         with flask_app.test_client() as c:

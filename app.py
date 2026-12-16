@@ -397,4 +397,7 @@ app = create_app()
 if __name__ == "__main__":
     if app.config["IS_PRODUCTION"]:
         raise SystemExit("Use gunicorn -c gunicorn.conf.py app:app in production.")
+    from services.fastf1_service import prevent_terminal_prompts
+
+    prevent_terminal_prompts()
     app.run(host="127.0.0.1", port=5000, debug=app.config["DEBUG"], threaded=True)

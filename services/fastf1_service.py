@@ -190,6 +190,15 @@ def _classification(year, round_num, session_type):
     return SimpleNamespace(results=results, event={"EventName": response.description.iloc[0]["raceName"]})
 
 
+def prevent_terminal_prompts():
+    """A CLI serving requests must never wait for interactive provider login."""
+    import io
+    import sys
+
+    if sys.stdin is None or sys.stdin.isatty():
+        sys.stdin = io.StringIO()
+
+
 def _session_loader(year, round_num, session_type, level):
     """Download/parse one session. Isolated so tests can replace it."""
     if level == "results" and session_type in {"R", "Q", "S"} and not os.getenv("F1_USERNAME"):

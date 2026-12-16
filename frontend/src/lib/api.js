@@ -31,6 +31,10 @@ const FRIENDLY = {
 
 async function request(url, opts = {}) {
   let res;
+  const notify = (event) => {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(event));
+  };
+  const slow = setTimeout(() => notify('api-slow'), 7000);
   try {
     res = await fetch(url, {
       credentials: 'same-origin',
@@ -39,6 +43,9 @@ async function request(url, opts = {}) {
     });
   } catch {
     throw new ApiError('Could not reach the server. Check your connection and try again.', 0, null);
+  } finally {
+    clearTimeout(slow);
+    notify('api-response');
   }
   let body = null;
   try {

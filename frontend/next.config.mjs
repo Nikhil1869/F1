@@ -11,8 +11,8 @@
  */
 const BACKEND_URL = (process.env.BACKEND_URL || 'http://127.0.0.1:5000').replace(/\/+$/, '');
 
-if (process.env.VERCEL && !process.env.BACKEND_URL) {
-  throw new Error('BACKEND_URL must be set for Vercel builds (URL of the Flask API).');
+if (process.env.VERCEL && (!process.env.ORIGIN_SECRET || !/^https:\/\/[a-z0-9.-]+$/i.test(BACKEND_URL))) {
+  throw new Error('Set ORIGIN_SECRET and a valid HTTPS API origin on Vercel.');
 }
 
 const isDev = process.env.NODE_ENV !== 'production';
@@ -39,6 +39,9 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const securityHeaders = [
+  ...(/^[a-f0-9]{40}$/.test(process.env.VERCEL_GIT_COMMIT_SHA || '')
+    ? [{ key: 'X-Frontend-Commit', value: process.env.VERCEL_GIT_COMMIT_SHA }]
+    : []),
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

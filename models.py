@@ -20,6 +20,12 @@ class User(UserMixin, db.Model):
         return check_password_hash(self.password_hash, password)
 
 
+class FantasyTeam(db.Model):
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), primary_key=True)
+    drivers = db.Column(db.JSON, nullable=False)
+    budget_mode = db.Column(db.Boolean, nullable=False)
+
+
 class SavedReplay(db.Model):
     __table_args__ = (
         db.Index("ix_replays_owner_created", "user_id", "created_at"),

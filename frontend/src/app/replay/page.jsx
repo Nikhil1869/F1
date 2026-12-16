@@ -439,7 +439,7 @@ export default function ReplayPage() {
                     <div>
                       <div className="font-bold text-sm">{ev.name}</div>
                       {ev.hasLapReplay && <div className="text-xs text-cyan-300">
-                        R{ev.round} · {ev.totalLaps} {ev.totalLaps === 1 ? 'lap' : 'laps'} · {ev.hasTelemetry ? 'Telemetry' : requestTelemetry ? 'Request telemetry' : 'Lap timing'}
+                        R{ev.round} · {ev.totalLaps} {ev.totalLaps === 1 ? 'lap' : 'laps'} · {ev.hasTelemetry ? 'Full telemetry replay' : requestTelemetry ? 'Request telemetry' : 'Historical timing replay (estimated positions)'}
                       </div>}
                       <div className="text-xs text-[#8c8ca3]">{ev.country} · {ev.date?.split(' ')[0]}</div>
                     </div>
@@ -513,9 +513,10 @@ export default function ReplayPage() {
               </div>
             )}
 
+            {!replayData.timingOnly && <div className="px-3 py-1 text-xs text-cyan-200">Full telemetry replay</div>}
             {replayData.timingOnly && (
               <div className="flex flex-wrap justify-between gap-1 border-b border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-cyan-200">
-                <strong>Lap timing · estimated locations</strong>
+                <strong>Historical timing replay · estimated car positions</strong>
                 {Object.values(frame.drivers).some((d) => d.longInterval) && <span>Long lap interval · may include a stoppage</span>}
                 <span>Last completed lap (s) · {Math.floor(frame.t / 60)}m {Math.floor(frame.t % 60)}s elapsed</span>
               </div>

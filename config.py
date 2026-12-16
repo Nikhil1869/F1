@@ -122,6 +122,9 @@ def database_uri(value):
         if url.drivername == "sqlite":
             return value
         if url.drivername in {"postgres", "postgresql", "postgresql+psycopg"} and url.database:
+            if (url.host or "").lower().endswith((".neon.tech", ".neon.build")):
+                url = url.update_query_dict({"sslmode": "verify-full", "sslrootcert": "system",
+                                             "connect_timeout": "10", "channel_binding": "require"})
             return url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)
     except (ArgumentError, ValueError):
         pass
@@ -147,6 +150,9 @@ class Config:
         "DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "f1lab.db")
     ))
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    if SQLALCHEMY_DATABASE_URI.startswith("postgresql+"):
+        SQLALCHEMY_ENGINE_OPTIONS.update(pool_size=2, max_overflow=2, pool_timeout=10,
+                                         pool_recycle=240, connect_args={"prepare_threshold": None})
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Accounts exist only for saved replays. On free hosting the disk is

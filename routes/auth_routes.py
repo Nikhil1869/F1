@@ -173,3 +173,25 @@ def delete_replay(replay_id):
     db.session.delete(replay)
     db.session.commit()
     return jsonify({"status": "deleted"})
+
+
+@auth_bp.route("/api/fantasy/team", methods=["GET", "PUT"])
+@login_required
+def fantasy_team():
+    from models import FantasyTeam
+    from routes.fantasy_routes import ModelUnavailable, _context, _unavailable, validate_team
+
+    if request.method == "PUT":
+        try:
+            entries = _context()[3]
+        except ModelUnavailable as exc:
+            return _unavailable(exc)
+        picks, capped, _, _ = validate_team(request.get_json(silent=True), entries)
+        db.session.merge(FantasyTeam(user_id=current_user.id, drivers=picks, budget_mode=capped))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            return jsonify(error="Another save finished first. Please retry."), 409
+    team = db.session.get(FantasyTeam, current_user.id)
+    return jsonify(team={"drivers": team.drivers, "budgetMode": team.budget_mode} if team else None)

@@ -37,13 +37,13 @@ try {
       const winner = Object.keys(data.drivers).find((code) => data.drivers[code].position === 1);
       const event = dialog.getByRole('button').filter({ hasText: 'R' + round + ' ·' });
       await expect(event).toContainText(name);
-      const telemetry = (await event.innerText()).includes('Telemetry');
+      const telemetry = (await event.innerText()).includes('Full telemetry replay');
       await event.click();
       await slider.waitFor({ timeout: 45000 });
       await expect(canvas).toHaveAttribute('aria-label', /lap 1 of /);
       await expect(page.getByText(/Loading \d+\/\d+/)).toHaveCount(0, { timeout: 60000 });
       if (telemetry) measured++;
-      else await expect(page.getByText('Lap timing · estimated locations')).toBeVisible();
+      else await expect(page.getByText('Historical timing replay · estimated car positions')).toBeVisible();
       const last = Number(await slider.getAttribute('max'));
       expect(last).toBeGreaterThan(1);
       if (round === 1) {

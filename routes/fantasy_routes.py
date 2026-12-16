@@ -113,24 +113,7 @@ def simulate():
     except ModelUnavailable as exc:
         return _unavailable(exc)
 
-    pool = {e["driver"] for e in entries}
-    picks = data.get("drivers")
-    if not isinstance(picks, list):
-        raise ValidationError("'drivers' must be a list of driver codes.", "drivers")
-    picks = [str(p).strip().upper() for p in picks]
-    if len(picks) != TEAM_SIZE or len(set(picks)) != TEAM_SIZE:
-        raise ValidationError(f"Select exactly {TEAM_SIZE} different drivers.", "drivers")
-    unknown = [p for p in picks if p not in pool]
-    if unknown:
-        raise ValidationError(f"Not on the latest grid: {', '.join(unknown)}.", "drivers")
-
-    capped = data.get("budgetMode", False)
-    if not isinstance(capped, bool):
-        raise ValidationError("budgetMode must be a boolean.", "budgetMode")
-    prices = {entry["driver"]: _cost(entry["grid"]) for entry in entries}
-    spent = sum(prices[code] for code in picks)
-    if capped and spent > BUDGET:
-        raise ValidationError("Your team exceeds 100 credits.", "drivers")
+    picks, capped, prices, spent = validate_team(data, entries)
     sim_date = (last_date + timedelta(days=7)).to_pydatetime() if last_date is not None else datetime.now(timezone.utc)
     scored = ml_predict.score_entries(history, entries, season + 1, 99, "Simulated Grand Prix", sim_date, model)
     grid = []
@@ -151,3 +134,27 @@ def simulate():
         "provenance": provenance(DataStatus.SIMULATED, f"Fantasy simulation (model {meta['modelVersion']})",
                                  notes=["Grid slots are each driver's recent average — an assumption."]),
     })
+
+
+def validate_team(data, entries):
+    if not isinstance(data, dict):
+        raise ValidationError("Expected a team object.", "drivers")
+    pool = {e["driver"] for e in entries}
+    picks = data.get("drivers")
+    if not isinstance(picks, list):
+        raise ValidationError("'drivers' must be a list of driver codes.", "drivers")
+    picks = [str(p).strip().upper() for p in picks]
+    if len(picks) != TEAM_SIZE or len(set(picks)) != TEAM_SIZE:
+        raise ValidationError(f"Select exactly {TEAM_SIZE} different drivers.", "drivers")
+    unknown = [p for p in picks if p not in pool]
+    if unknown:
+        raise ValidationError(f"Not on the latest grid: {', '.join(unknown)}.", "drivers")
+
+    capped = data.get("budgetMode", False)
+    if not isinstance(capped, bool):
+        raise ValidationError("budgetMode must be a boolean.", "budgetMode")
+    prices = {entry["driver"]: _cost(entry["grid"]) for entry in entries}
+    spent = sum(prices[code] for code in picks)
+    if capped and spent > BUDGET:
+        raise ValidationError("Your team exceeds 100 credits.", "drivers")
+    return picks, capped, prices, spent

@@ -632,6 +632,28 @@ def _process_single_driver(args):
 ARCHIVE_START = 2014
 
 
+def _packed_path(key, chunk):
+    return os.path.join(PRECOMPUTED_DIR, "packed", f"{key}-{chunk}.json.gz")
+
+
+def _packed_response(key, chunk):
+    if not os.path.isfile(_packed_path(key, 0)):
+        return None
+    if chunk > 1:
+        return jsonify(error="Chunk does not exist."), 404
+    try:
+        with open(_packed_path(key, chunk), "rb") as stream:
+            body = stream.read()
+        encoded = request.accept_encodings["gzip"] > 0
+        response = Response(body if encoded else gzip.decompress(body), mimetype="application/json")
+        if encoded:
+            response.headers["Content-Encoding"] = "gzip"
+        response.vary.add("Accept-Encoding")
+        return response
+    except (OSError, EOFError):
+        return jsonify(error="Replay segment unavailable. Choose the timing replay."), 503
+
+
 def _archive_file(year, round_num=None):
     stem = str(year) if round_num is None else f"{year}-{round_num}"
     return os.path.join(PRECOMPUTED_DIR, "lap_replays", stem + ".json")
@@ -657,6 +679,7 @@ def timed_laps():
             or data.get("round") != round_num or not data.get("track") or not data.get("drivers")
             or not data.get("timingSource") or not data.get("totalLaps")):
         return jsonify({"error": "Lap timing is unavailable for this race."}), 404
+    data["fidelity"] = "historical_timing_estimated_positions"
     data["provenance"] = provenance(
         DataStatus.ESTIMATED, data["timingSource"],
         notes=["Car locations are interpolated from lap times on a reference circuit outline."])
@@ -674,7 +697,8 @@ def available_sessions():
                 continue
             rnd = event["round"]
             available = os.path.isfile(_archive_file(year, rnd))
-            measured = any(os.path.isfile(path(year, rnd, "R", DEFAULT_SAMPLE_RATE))
+            packed = os.path.isfile(_packed_path(_replay_key(year, rnd, "R", DEFAULT_SAMPLE_RATE), 0))
+            measured = packed or any(os.path.isfile(path(year, rnd, "R", DEFAULT_SAMPLE_RATE))
                            for path in (_cache_path, _precomputed_path))
             events.append({**event, "hasLapReplay": available, "hasTelemetry": measured})
         if events:
@@ -1004,8 +1028,12 @@ def replay_telemetry():
                            MIN_REPLAY_CHUNK_SIZE, MAX_REPLAY_CHUNK_SIZE)
     chunk_index = parse_int(request.args, "chunk", 0, 0, 10_000)
 
-    data = _load_replay_cache(year, round_num, session_type, sample_rate)
     job_key = _replay_key(year, round_num, session_type, sample_rate)
+    if chunk_size == DEFAULT_REPLAY_CHUNK_SIZE:
+        packed = _packed_response(job_key, chunk_index)
+        if packed is not None:
+            return packed
+    data = _load_replay_cache(year, round_num, session_type, sample_rate)
 
     if data is None:
         job = _get_job(job_key)
@@ -1033,6 +1061,7 @@ def replay_telemetry():
     end_idx = min(start_idx + chunk_size, total_frames)
     payload = {
         "status": "ready",
+        "fidelity": "full_telemetry",
         "chunkIndex": chunk_index,
         "totalChunks": total_chunks,
         "chunkSize": chunk_size,

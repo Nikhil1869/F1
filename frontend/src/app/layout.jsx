@@ -9,6 +9,7 @@ import '@fontsource/titillium-web/600.css';
 import '@fontsource/titillium-web/700.css';
 import '@fontsource/titillium-web/900.css';
 import './globals.css';
+import StartupNotice from '@/components/StartupNotice';
 import Navbar from '@/components/layout/Navbar';
 import MotionProvider from '@/components/MotionProvider';
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
         <a href="#main" className="skip-link">Skip to content</a>
         <MotionProvider>
           <Navbar />
+          <StartupNotice />
           <main id="main" className="pt-16">{children}</main>
         </MotionProvider>
         <footer className="max-w-6xl mx-auto px-5 py-8 text-xs text-[#8c8ca3] border-t border-white/[0.06]">

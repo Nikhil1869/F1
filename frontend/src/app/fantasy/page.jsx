@@ -1,11 +1,12 @@
 'use client';
 
+import { useApi } from '@/hooks/useApi';
 import { ErrorState } from '@/components/ui/AsyncState';
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
-import { getFantasyDrivers, simulateFantasy } from '@/lib/api';
+import { fetchJSON, getFantasyDrivers, simulateFantasy } from '@/lib/api';
 import { F1_RED, CYAN } from '@/lib/constants';
 import GlassCard from '@/components/ui/GlassCard';
 import MetricCard from '@/components/ui/MetricCard';
@@ -15,6 +16,8 @@ import { CardGridSkeleton, ListSkeleton } from '@/components/ui/Skeleton';
 
 export default function FantasyPage() {
   const [drivers, setDrivers] = useState([]);
+  const account = useApi('fantasy-user', (signal) => fetchJSON('/api/auth/me', { signal }));
+  const [draftMessage, setDraftMessage] = useState('');
   const [picks, setPicks] = useState(new Set());
   const [budgetMode, setBudgetMode] = useState(false);
   const [results, setResults] = useState(null);
@@ -32,8 +35,31 @@ export default function FantasyPage() {
       .finally(() => setDriversLoading(false));
   }, []);
 
+  const draft = async (save) => {
+    setLoading(true);
+    setError(null);
+    setDraftMessage('');
+    try {
+      const { team } = await fetchJSON('/api/fantasy/team', save ? {
+        method: 'PUT', body: JSON.stringify({ drivers: Array.from(picks), budgetMode }),
+      } : {});
+      if (!team) return setDraftMessage('No saved team yet.');
+      if (!save) {
+        if (!team.drivers.every((code) => drivers.some((d) => d.driver === code))) {
+          return setDraftMessage('Your saved team includes a driver who is no longer on this grid.');
+        }
+        setPicks(new Set(team.drivers));
+        setBudgetMode(team.budgetMode);
+        setResults(null);
+      }
+      setDraftMessage(save ? 'Team saved.' : 'Team restored.');
+    } catch (e) { setError(e); }
+    finally { setLoading(false); }
+  };
+
   const toggleDriver = (drv) => {
     if (loading) return;
+    setDraftMessage('');
     setResults(null);
     setPicks((prev) => {
       const next = new Set(prev);
@@ -60,9 +86,16 @@ export default function FantasyPage() {
         {meta?.disclaimer || 'Independent simulation — not the official F1 Fantasy game.'}
         {meta?.season ? ` Driver pool: ${meta.season} season.` : ''}
       </p>
+      {account.data?.authenticated && (
+        <div className="mb-4 flex gap-4 text-sm items-center flex-wrap">
+          <button type="button" className="underline disabled:opacity-50" disabled={loading || picks.size !== 5 || over} onClick={() => draft(true)}>Save team</button>
+          <button type="button" className="underline disabled:opacity-50" disabled={loading || !drivers.length} onClick={() => draft(false)}>Restore team</button>
+          <span role="status">{draftMessage}</span>
+        </div>
+      )}
       {meta?.budget && <label className="mb-5 flex flex-wrap items-center gap-3 text-sm">
         <input type="checkbox" checked={budgetMode} disabled={loading}
-          onChange={(event) => { setBudgetMode(event.target.checked); setResults(null); }} />
+          onChange={(event) => { setDraftMessage(''); setBudgetMode(event.target.checked); setResults(null); }} />
         100-credit challenge
         {budgetMode && <span aria-live="polite" className={over ? 'text-red-300' : 'text-cyan-300'}>
           {spent} / {meta.budget} credits · 30 minus assumed grid slot, minimum 10

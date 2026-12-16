@@ -11,6 +11,9 @@ precomputed
 cache
 output
 tmp_f1_replay
+frontend
+docs
+tests
 frontend/node_modules
 frontend/.next
 frontend/out

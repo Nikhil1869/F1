@@ -253,6 +253,7 @@ def _register_ops_routes(app):
             try:
                 db.session.execute(text('SELECT id FROM "user" LIMIT 0'))
                 db.session.execute(text("SELECT user_id FROM saved_replay LIMIT 0"))
+                db.session.execute(text("SELECT user_id FROM fantasy_team LIMIT 0"))
                 checks["database"] = {"ok": True, "critical": True}
             except Exception as exc:
                 checks["database"] = {"ok": False, "critical": True, "error": type(exc).__name__}

@@ -1,131 +1,60 @@
-# F1 Data Lab 
+# F1 Data Lab
 
-A modern Formula 1 analytics platform featuring real-time race data, telemetry replay, driver comparisons, ML predictions, and fantasy league tools — powered by a Flask API backend and a Next.js frontend.
+Explore a Grand Prix from the classification down to a corner. Race timing, telemetry and season data come from different providers, with different clocks and coverage. F1 Data Lab puts them on comparable axes, explains estimates and lets a reader retrace a claim to its source.
 
-## Features
+**Release candidate · local use only.** Public deployment is on hold. [Verification and limitations](docs/RELEASE_READINESS.md)
 
-| Page | Description |
-|---|---|
-| **Dashboard** | Season overview, upcoming race, latest results |
-| **Race Replay** | Canvas-based race replay with sampled telemetry data |
-| **Telemetry** | Detailed speed / throttle / brake / gear traces |
-| **Lap Times** | Lap-by-lap analysis with compound visualisation |
-| **Head-to-Head** | Side-by-side driver comparison across a season |
-| **Strategy** | Pit-stop strategy Gantt chart and tyre analysis |
-| **Radar** | Multi-metric driver radar charts |
-| **Predictions** | ML race-result predictions (scikit-learn / XGBoost) |
-| **Calendar** | Season calendar with weather data |
-| **Fantasy** | Fantasy team builder with projected points |
-| **AI Chat** | Ask questions about race data via LLM integration |
+![Dashboard on the local production build](docs/screenshots/dashboard.png)
+![Italian GP on the replay canvas](docs/screenshots/replay.png)
 
-## Tech Stack
+## Explore
 
-- **Backend**: Flask, Flask-Login, Flask-SQLAlchemy, Flask-SocketIO
-- **Data**: [OpenF1](https://openf1.org) (fast session/results), [FastF1](https://docs.fastf1.dev) (detailed telemetry)
-- **ML**: scikit-learn, XGBoost
-- **Frontend**: Next.js 16, React 19, Recharts, Framer Motion, Tailwind CSS 4
-- **Deployment**: Docker, Render / Railway ready
+- Select a constructor on the dashboard to see the top-ten drivers contributing to its total. The historical points panel excludes sprints. Open Season for full standings.
+- Compare two laps on synchronized distance charts. Inspect sectors, stints, pit windows, strategy, head-to-head results and radar indices. A missing metric stays blank.
+- Follow the calendar, replay a race on Canvas, select a car and seek by lap. Running order between timing samples is estimated. Final classification uses the provider's positions when available.
+- Try the optional 100-credit fantasy challenge, examine the experimental podium model or ask “Who won 2023 round 1?” without an AI key. Sign in from the replay picker to bookmark an event.
 
-## Quick Start
+## Run on Windows
 
-### Prerequisites
+Use Python 3.11 with the Windows launcher and Node 24.16.0 with npm. Next.js itself supports earlier versions. The installed jsdom requires Node 22.22.2+, 24.15+ or 26+ within its published ranges. No Docker service is required.
 
-- Python 3.9+
-- Node.js 18+ (for the frontend)
-
-### Backend
-
-```bash
-# Create virtual environment
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS / Linux
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set up environment
-cp .env.example .env
-# Edit .env with your SECRET_KEY and optional LLM_API_KEY
-
-# Run the Flask server
-python app.py
+```powershell
+git clone --branch nikhil/f1-production-ready https://github.com/Nikhil1869/F1.git F1-production-ready
+Set-Location F1-production-ready
+.\scripts\setup.ps1
+.\scripts\start.ps1
 ```
 
-The API will be available at `http://localhost:5000`.
+Open [the site](http://127.0.0.1:3000) and [API readiness](http://127.0.0.1:5000/ready). Use `./scripts/start.ps1 -ProductionBuild` for a local optimized frontend. Flask still runs in development mode. Stop with Ctrl+C. For separate terminals use `.\.venv\Scripts\python.exe app.py` and `npm.cmd --prefix frontend run dev -- -H 127.0.0.1 -p 3000`.
 
-### Frontend
+Defaults use local SQLite and a random development session key. See [.env.example](.env.example) for optional overrides. Keep secrets outside Git. Frontend settings belong in frontend/.env.local or the hosting dashboard. A first race load can take several minutes. The first-party proxy uses the backend URL set at build time.
 
-```bash
-cd frontend
-npm install
-npm run dev
+## Design
+
+```mermaid
+flowchart LR
+    Browser --> Next[Next.js / React / Recharts / Canvas]
+    Next -->|same-origin API| Flask[Flask / Gunicorn]
+    Flask --> Jobs[Bounded jobs and caches]
+    Jobs --> F1[FastF1 and OpenF1]
+    Flask --> ML[scikit-learn / F1DB]
+    Flask --> DB[(SQLite locally / PostgreSQL hosted)]
+    Flask --> Chat[Optional LLM]
 ```
 
-The frontend dev server runs at `http://localhost:3000` and proxies API calls to the Flask backend.
+[Architecture](docs/ARCHITECTURE.md) · [API](docs/API_REFERENCE.md) · [Audit](docs/INITIAL_AUDIT.md) · [Security](docs/SECURITY.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Model evaluation](docs/ML_EVALUATION.md)
 
-### Docker
+## Verify and operate
 
-```bash
-docker compose up --build
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend test -- --maxWorkers=1
+npm.cmd --prefix frontend run build
 ```
 
-### Backfill Season Data
+[Browser and integration testing](docs/TESTING.md) · [Deployment and rollback](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
 
-```bash
-python backfill.py 2024
-```
+## Sources and rights
 
-## Environment Variables
-
-| Variable | Default | Description |
-|---|---|---|
-| `FLASK_APP` | `app.py` | Flask entry point |
-| `FLASK_ENV` | `development` | Environment mode |
-| `SECRET_KEY` | `dev-secret-key` | Flask session secret |
-| `LLM_API_KEY` | *(empty)* | API key for AI chat feature |
-| `OPENF1_BASE_URL` | `https://api.openf1.org/v1` | OpenF1 API base URL |
-| `OPENF1_TIMEOUT` | `10` | OpenF1 request timeout (seconds) |
-| `DATA_SOURCE_PREFER` | `auto` | Data source strategy: `auto`, `fastf1`, `openf1` |
-
-## API Endpoints
-
-### Race & Replay
-- `GET /api/replay/basic` — Fast OpenF1 replay metadata
-- `GET /api/replay/telemetry` — Sampled chunked FastF1 telemetry
-- `GET /api/race/overview` — Race summary
-- `GET /api/race/comparison` — 2–3 driver telemetry comparison
-- `GET /api/race/analysis` — Sector and compound analysis
-
-### Data & Predictions
-- `GET /api/standings` — Current season standings
-- `GET /api/calendar` — Season calendar with weather
-- `POST /api/predict/race` — ML race prediction
-- `GET /api/radar/drivers` — Driver radar chart data
-
-### Live (Simulated)
-- `GET /api/race/live/status` — Live / simulation state
-- `GET /api/race/live/snapshot` — Simulated live leaderboard
-
-## Deployment
-
-**Render** — push to GitHub; the `render.yaml` auto-configures.
-
-**Railway / Heroku** — uses the `Procfile`:
-```bash
-gunicorn app:app
-```
-
-For SocketIO (eventlet):
-```bash
-gunicorn --worker-class eventlet -w 1 app:app
-```
-
-## Notes
-
-- The first detailed telemetry load can be slow while FastF1 fills its disk cache. Subsequent loads are much faster.
-- Learning scripts were archived onto the `codex/learning-folders-archive` branch.
-
-## License
-
-[MIT](LICENSE)
+Unofficial fan project with no affiliation to Formula 1, FIA or any team. [FastF1](https://docs.fastf1.dev/) and [OpenF1](https://openf1.org/) supply historical timing and telemetry subject to their terms. Coverage and availability vary. The Shanghai illustration and local screenshots come from the supplied project and its running interface. Fonts are self-hosted through Fontsource. [F1DB](https://github.com/f1db/f1db) classification extracts are transformed into model and verification inputs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [source metadata](data/ml/SOURCE.json) and [verification data](tests/data/f1db/SOURCE.json). The project's [MIT license](LICENSE) covers the code. Data, trademarks, fonts and imagery retain their respective rights.

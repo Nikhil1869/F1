@@ -1,0 +1,47 @@
+# Release verification · 16 December 2026
+
+**RELEASE HOLD — BLOCKING ISSUES REMAIN**
+
+Local candidate for review on **nikhil/f1-production-ready**. The owner requested $0 spending and an explicit public deployment hold. No merge, paid resource, public deployment, production URL or production database. A hosted build alone cannot establish production readiness.
+
+## Executive findings
+
+- Remote HEAD was feature/strategy-radar-async at 40082482eb69a4b43d184190bf4ba167a1dcf86b. It contained both other remote branches. The supplied Downloads folder was a newer unversioned candidate. Its original files were left untouched. The work used a separate clone. [Architecture and changes](ARCHITECTURE.md)
+- [Initial audit](INITIAL_AUDIT.md) A01–A05 and A18 have local controls for startup, secrets, persistence, proxy bypass, malformed JSON, concurrent registration and interactive provider login. The obsolete backfill import was retired. [Security](SECURITY.md)
+- A06–A10 and A14–A17 have local fixes for replay buffering and finishing order, late starters, missing radar metrics, chart synchronization, session cancellation, source-aware chat, bounded encoded responses, model integrity, budgets and education. See [API contracts](API_REFERENCE.md). A13 was resolved through three compatible package updates. A11 needs exact-SHA hosted workflow evidence. A12 remains blocked on resources and authorization.
+- Accounts are optional. PostgreSQL migrations, owner index, year constraint, login, concurrent duplicate registration, save, cross-user denial, process restart and restoration were exercised on local PostgreSQL 17.12. No cloud persistence or redeployment result is implied. Fantasy is a temporary simulation. No persistent fantasy teams were introduced.
+- [Performance evidence](PERFORMANCE_REPORT.md) includes the repeated chunk baseline, HTTP test, cold Italian race, seven real browser checks and telemetry resolution comparison. The model reproduced its held-out 2025 scores. Log loss was 0.1915 versus grid baseline 0.2078. Brier was 0.0580 versus 0.0583. No proven general advantage. [Evaluation and limitations](ML_EVALUATION.md)
+
+## Commands and evidence
+
+PowerShell commands below use the virtual environment. [Testing](TESTING.md) gives the complete arguments and setup. Git status, remote HEAD, branch ancestry, tracked files, log and object size were inspected before integration. Source history was preserved.
+
+| Check | Execution and outcome |
+|---|---|
+| Installation | py -3.11 -m venv .venv, pip install -r requirements-dev.txt with Alembic, psycopg binary and psutil installed and pinned, pip check clean. npm.cmd ci installed 474 packages. Clean isolated npm ci repeated after the audit fix. |
+| Backend | python app.py on 127.0.0.1:5000. /health and /ready available. python -m pytest -q produced **237 passed in 49.08 s**. Includes offline racing references, security and regression tests. |
+| Database | python -m alembic upgrade head, downgrade base, upgrade head, check reported no pending changes. python -m scripts.check_postgres --marker .local/owner followed by --verify after pg_ctl restart and on the separate restored copy. Both recovered the event and owner. |
+| Frontend | npm.cmd run lint clean. npm.cmd test -- --maxWorkers=1 produced **51 passed in 9 files**. npm.cmd run build generated all 17 static pages. npm.cmd run start -- -H 127.0.0.1 -p 3000 served the site. |
+| End-to-end | npm.cmd run test:e2e on the optimized fixture build produced **53 passed, 3 skipped**. Skip link and proxy identity are desktop-only. The mobile menu check is mobile-only. E2E_DEV=1 targeted desktop registration, historical podium, home and replay produced **4 passed**. |
+| Live checks | python scripts/verify_live.py --suite smoke twice, **14/14 expected statuses each**. [First report](verification/live_20261216_0719.json) and [repeat](verification/live_20261216_0724.json). Included a 202 async response and model availability. No independent live reference dataset supplied. OpenF1 throttling and FastF1 credential warnings occurred. The repeat used cached data and no email prompt. |
+| Real browser data | node e2e/local-replays.mjs verified seven starts and finishes with zero browser errors. These were seek tests. No claim of exhaustive playback. Local production screenshots are in the README. |
+| Performance | python -m scripts.perf.replay_probe 2024 5 and 2024 8 --chunk-size 500. Warm Shanghai p95 3235 to 14.5 ms, Monaco 638 to 15.2 ms. Eight-client HTTP run 32/32 successful, p95 603 ms. First Italian GP import 205 s. |
+| Security and formatting | pyflakes clean. Ruff format --check on six new files passed. Bandit on the API, ML and migration paths returned clean. pip-audit -r requirements-dev.txt reported no known vulnerabilities. npm.cmd audit returned zero after compatible updates. Gitleaks 8.30.1 history and staged scans used redaction. PowerShell scripts and YAML parsed. The scripts were checked via their component commands, without a separate end-to-end installer run. |
+
+## Source history and handoff
+
+| Commit | Scope |
+|---|---|
+| 5ed55d1 | Baseline audit |
+| 2e672e4 | Supplied candidate, dependencies and fixtures |
+| f89a19f | API, security and PostgreSQL |
+| 524566c | Replay encoding, analytics, data-grounded help and ML integrity |
+| 65c6ed0 | User interface and browser coverage |
+| 23f6d9d | CI gates, setup and hosting template |
+| 1bf3396 | Unattended provider fallback |
+
+Use `git rev-parse HEAD` for the exact revision containing this report and `git log --oneline 4008248..HEAD` for all commits including documentation. [Hosted runs](https://github.com/Nikhil1869/F1/actions) must match the exact revision. The final handoff records the SHA and hosted outcome after push. There is no deployed SHA.
+
+## Remaining release blockers and limits
+
+No public launch is authorized. Rehearse the [deployment, monitoring and rollback procedure](DEPLOYMENT.md) only after a new authorization, access and validated capacity. Confirm durable managed PostgreSQL, production cookies, real proxy identity, recovery across deployment, authenticated metrics, provider availability and public browser journeys. Protect the branch with required checks. Optional live LLM access was not exercised. No claim is made for every historic session, every network condition, prolonged load or a complete accessibility audit. A free host has inadequate demonstrated headroom. FastF1, OpenF1, F1DB and authentication coverage can differ by event. The dashboard marks the historical ranking cutoff separately from the latest result.

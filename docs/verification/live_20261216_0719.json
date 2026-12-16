@@ -1,0 +1,120 @@
+{
+  "startedAt": "2026-12-16T07:19:59+00:00",
+  "suite": "smoke",
+  "reference": null,
+  "requests": [
+    {
+      "feature": "Health",
+      "url": "/api/health",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "feature": "Readiness",
+      "url": "/api/ready",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.2,
+      "note": ""
+    },
+    {
+      "feature": "Dashboard: latest race points",
+      "url": "/api/data/team-points",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.1,
+      "note": ""
+    },
+    {
+      "feature": "Calendar: season",
+      "url": "/api/calendar/season?year=2024",
+      "status": "SLOW",
+      "http": 200,
+      "seconds": 60.3,
+      "note": ""
+    },
+    {
+      "feature": "Head to head: drivers",
+      "url": "/api/h2h/drivers?year=2024",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 17.3,
+      "note": ""
+    },
+    {
+      "feature": "Radar",
+      "url": "/api/radar?year=2024&driver=VER",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 8.7,
+      "note": ""
+    },
+    {
+      "feature": "Replay: race list",
+      "url": "/api/replay/sessions?year=2024",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "feature": "ML: model card",
+      "url": "/api/ml/model",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "feature": "2024 R5 race classification",
+      "url": "/api/race/overview?year=2024&round=5",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "feature": "2024 R5 lap times",
+      "url": "/api/laptimes/analysis?year=2024&round=5",
+      "status": "SLOW",
+      "http": 200,
+      "seconds": 52.9,
+      "note": ""
+    },
+    {
+      "feature": "2024 R5 session load (async)",
+      "url": "/api/session/load",
+      "status": "PASS",
+      "http": 202,
+      "seconds": 0.0,
+      "note": ""
+    },
+    {
+      "feature": "2024 R5 tyre strategy",
+      "url": "/api/strategy?year=2024&round=5",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 0.2,
+      "note": ""
+    },
+    {
+      "feature": "2024 R5 telemetry VER vs NOR",
+      "url": "/api/data/telemetry?year=2024&round=5&session=Q&d1=VER&d2=NOR",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 12.0,
+      "note": ""
+    },
+    {
+      "feature": "2024 season standings",
+      "url": "/api/season/standings?year=2024",
+      "status": "PASS",
+      "http": 200,
+      "seconds": 9.2,
+      "note": ""
+    }
+  ],
+  "findings": []
+}

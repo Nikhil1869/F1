@@ -12,6 +12,7 @@ Explore a Grand Prix from the classification down to a corner. Race timing, tele
 - Select a constructor on the dashboard to see the top-ten drivers contributing to its total. The historical points panel excludes sprints. Open Season for full standings.
 - Compare two laps on synchronized distance charts. Inspect sectors, stints, pit windows, strategy, head-to-head results and radar indices. A missing metric stays blank.
 - Follow the calendar, replay a race on Canvas, select a car and seek by lap. Running order between timing samples is estimated. Final classification uses the provider's positions when available.
+- [Prepare all 275 Grand Prix replays for 2014–2026](docs/REPLAY_ARCHIVE.md) for local playback. Cached telemetry takes priority. Other races use recorded lap times to estimate locations.
 - Try the optional 100-credit fantasy challenge, examine the experimental podium model or ask “Who won 2023 round 1?” without an AI key. Sign in from the replay picker to bookmark an event.
 
 ## Run on Windows

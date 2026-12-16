@@ -2,6 +2,7 @@
 Race replay API.
 
     GET /api/replay/sessions   — races available for a season
+    GET /api/replay/laps       — locally prepared lap timing and circuit outline
     GET /api/replay/basic      — fast metadata (event, entry list) from OpenF1
     GET /api/replay/telemetry  — chunked replay frames built from FastF1
 
@@ -628,9 +629,58 @@ def _process_single_driver(args):
         return None
 
 
+ARCHIVE_START = 2014
+
+
+def _archive_file(year, round_num=None):
+    stem = str(year) if round_num is None else f"{year}-{round_num}"
+    return os.path.join(PRECOMPUTED_DIR, "lap_replays", stem + ".json")
+
+
+def _archive_read(year, round_num=None):
+    try:
+        with open(_archive_file(year, round_num), encoding="utf-8") as source:
+            return json.load(source, parse_constant=_invalid_number)
+    except FileNotFoundError:
+        return None
+    except (ValueError, OSError):
+        log.warning("Unreadable local lap archive for %s/%s", year, round_num)
+        return None
+
+
+@replay_bp.get("/laps")
+def timed_laps():
+    year = parse_year(request.args, default=DEFAULT_YEAR, minimum=ARCHIVE_START)
+    round_num = parse_round(request.args)
+    data = _archive_read(year, round_num)
+    if (not isinstance(data, dict) or data.get("version") != 1 or data.get("year") != year
+            or data.get("round") != round_num or not data.get("track") or not data.get("drivers")
+            or not data.get("timingSource") or not data.get("totalLaps")):
+        return jsonify({"error": "Lap timing is unavailable for this race."}), 404
+    data["provenance"] = provenance(
+        DataStatus.ESTIMATED, data["timingSource"],
+        notes=["Car locations are interpolated from lap times on a reference circuit outline."])
+    return jsonify(data)
+
+
 @replay_bp.route("/sessions")
 def available_sessions():
-    year = parse_year(request.args, default=DEFAULT_YEAR)
+    year = parse_year(request.args, default=DEFAULT_YEAR, minimum=ARCHIVE_START)
+    archive = _archive_read(year)
+    if isinstance(archive, list) and archive:
+        events = []
+        for event in archive:
+            if not isinstance(event, dict) or not isinstance(event.get("round"), int):
+                continue
+            rnd = event["round"]
+            available = os.path.isfile(_archive_file(year, rnd))
+            measured = any(os.path.isfile(path(year, rnd, "R", DEFAULT_SAMPLE_RATE))
+                           for path in (_cache_path, _precomputed_path))
+            events.append({**event, "hasLapReplay": available, "hasTelemetry": measured})
+        if events:
+            return jsonify(year=year, events=events, archive=True)
+    if year < 2018:
+        return jsonify(year=year, events=[])
     try:
         events = provider.get_session_list(year, completed_only=True)
     except Exception:

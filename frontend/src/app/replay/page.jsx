@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { useApi } from '@/hooks/useApi';
 import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fetchJSON, getReplayChunk, getReplaySessions } from '@/lib/api';
+import { buildLapReplay, sampleLapFrame } from '@/lib/lapReplay';
 import { seasonOptions } from '@/lib/constants';
 import { clampFrame, framesFor, frameForLap, makeProjector, runningOrder } from '@/lib/replayMath';
 import { Select } from '@/components/ui/Button';
@@ -61,6 +62,7 @@ export default function ReplayPage() {
       setSaving(false);
     }
   };
+  const [requestTelemetry, setRequestTelemetry] = useState(false);
   const [modalOpen, setModalOpen] = useState(true);
   const [replayData, setReplayData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -69,7 +71,7 @@ export default function ReplayPage() {
   const [chunksLoaded, setChunksLoaded] = useState({ loaded: 0, total: 0 });
   const loadToken = useRef(0);
   const active = useRef(null);
-  const race = useRef(null);
+  const [selectedRound, setSelectedRound] = useState(null);
 
   // Playback state
   const [frameIdx, setFrameIdx] = useState(0);
@@ -87,11 +89,11 @@ export default function ReplayPage() {
    * 202 while preparing), show the race as soon as the first chunk arrives,
    * then stream the remaining chunks in the background.
    */
-  const selectRace = async (round, retry = false) => {
+  const selectRace = async (round, retry = false, timing = false) => {
     active.current?.abort();
     active.current = new AbortController();
     const { signal } = active.current;
-    race.current = round;
+    setSelectedRound(round);
     let received = false;
     setSelectedDriver('');
     const token = ++loadToken.current;
@@ -100,9 +102,11 @@ export default function ReplayPage() {
     setLoadError(null);
     setLoading(true);
     setPlaying(false);
-    setLoadingText('Preparing telemetry…');
+    setLoadingText(timing ? 'Loading lap timing…' : 'Preparing telemetry…');
     try {
-      const first = await waitForFirstChunk(year, round, retry, stale, setLoadingText, signal);
+      const first = timing
+        ? buildLapReplay(await fetchJSON(`/api/replay/laps?year=${year}&round=${round}`, { signal }))
+        : await waitForFirstChunk(year, round, retry, stale, setLoadingText, signal);
       if (!first) return;
       if (stale()) return;
       if (!first.frames?.length) throw new Error('No telemetry frames available for this session.');
@@ -110,6 +114,7 @@ export default function ReplayPage() {
       let frames = first.frames;
       setReplayData({ ...first, frames });
       setFrameIdx(0);
+      setSpeed(timing ? 10 : 1);
       setChunksLoaded({ loaded: 1, total: first.totalChunks || 1 });
       setLoading(false);
 
@@ -127,6 +132,7 @@ export default function ReplayPage() {
     } catch (e) {
       if (stale()) return;
       setLoadError(e);
+      setRequestTelemetry(false);
       if (!received) {
         setReplayData(null);
         setModalOpen(true);
@@ -134,6 +140,9 @@ export default function ReplayPage() {
       setLoading(false);
     }
   };
+
+  const frame = useMemo(() => replayData ? sampleLapFrame(replayData, frameIdx) : null,
+    [replayData, frameIdx]);
 
   // Canvas drawing
   const drawFrame = useCallback(() => {
@@ -148,7 +157,6 @@ export default function ReplayPage() {
     ctx.clearRect(0, 0, rect.width, rect.height);
 
     const rawTrack = replayData.track || [];
-    const frame = replayData.frames?.[frameIdx];
     if (!frame || !rawTrack.length) return;
 
     const project = makeProjector(replayData.sessionInfo?.rotation);
@@ -202,6 +210,7 @@ export default function ReplayPage() {
     // Sort so selected driver is drawn last (on top)
     driverCodes.sort((a, b) => (a === selectedDriver ? 1 : b === selectedDriver ? -1 : 0));
 
+    const labels = [];
     for (const code of driverCodes) {
       const d = drivers[code];
       if (d.retired) continue; // retired cars are listed as OUT, not drawn on track
@@ -229,7 +238,9 @@ export default function ReplayPage() {
         ctx.globalAlpha = 1;
       }
 
-      // Labels
+      // Drivers can share the same timing line, especially at the start.
+      if (!isSelected && labels.some(([x, y]) => Math.abs(cx - x) < 24 && Math.abs(cy - y) < 11)) continue;
+      labels.push([cx, cy]);
       ctx.font = '600 9px Outfit, sans-serif';
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'center';
@@ -251,7 +262,7 @@ export default function ReplayPage() {
       ctx.fillText('SC', sx, sy + 3);
       ctx.globalAlpha = 1;
     }
-  }, [replayData, frameIdx, selectedDriver]);
+  }, [replayData, frame, selectedDriver]);
 
   useEffect(() => { drawFrame(); }, [drawFrame]);
 
@@ -273,19 +284,31 @@ export default function ReplayPage() {
   // Playback loop
   useEffect(() => {
     if (!playing || !replayData) return;
-    const buffered = chunksLoaded.loaded < chunksLoaded.total && !loadError;
     const totalFrames = replayData.frames?.length || 0;
     const interval = (replayData.dt || 0.5) * 1000 / speed;
 
     playRef.current = setInterval(() => {
       setFrameIdx((prev) => {
-        if (prev >= totalFrames - 2) { if (!buffered) setPlaying(false); return Math.max(0, totalFrames - 1); }
-        return prev + 1;
+        return Math.min(prev + 1, totalFrames - 1);
       });
     }, interval);
 
     return () => clearInterval(playRef.current);
-  }, [playing, speed, replayData, chunksLoaded, loadError]);
+  }, [playing, speed, replayData]);
+
+  useEffect(() => {
+    if (!playing || !replayData || frameIdx < replayData.frames.length - 1) return;
+    if (chunksLoaded.loaded < chunksLoaded.total && !loadError) return;
+    const stop = requestAnimationFrame(() => setPlaying(false));
+    return () => cancelAnimationFrame(stop);
+  }, [frameIdx, playing, replayData, chunksLoaded, loadError]);
+
+  const togglePlay = useCallback(() => {
+    if (!playing && chunksLoaded.loaded === chunksLoaded.total) {
+      setFrameIdx((index) => index === replayData.frames.length - 1 ? 0 : index);
+    }
+    setPlaying((value) => !value);
+  }, [playing, chunksLoaded, replayData]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -293,23 +316,21 @@ export default function ReplayPage() {
       if (!replayData || e.target.closest('input, select, button, a, textarea')) return;
       const totalFrames = replayData?.frames?.length || 0;
       switch (e.key) {
-        case ' ': e.preventDefault(); setPlaying((p) => !p); break;
+        case ' ': e.preventDefault(); togglePlay(); break;
         case 'ArrowLeft': setFrameIdx((p) => clampFrame(p - framesFor(5, replayData?.dt), totalFrames)); break;
         case 'ArrowRight': setFrameIdx((p) => clampFrame(p + framesFor(5, replayData?.dt), totalFrames)); break;
         case 'PageUp': setFrameIdx((p) => frameForLap(replayData?.frames, (replayData?.frames?.[p]?.lap || 1) + 1)); break;
         case 'PageDown': setFrameIdx((p) => frameForLap(replayData?.frames, Math.max(1, (replayData?.frames?.[p]?.lap || 1) - 1))); break;
         case 'r': case 'R': setFrameIdx(0); setPlaying(false); break;
-        case '1': setSpeed(0.5); break;
-        case '2': setSpeed(1); break;
-        case '3': setSpeed(2); break;
-        case '4': setSpeed(4); break;
+        case '1': case '2': case '3': case '4':
+          setSpeed((replayData.timingOnly ? [1, 5, 10, 20] : [0.5, 1, 2, 4])[Number(e.key) - 1]);
+          break;
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [replayData]);
+  }, [replayData, togglePlay]);
 
-  const frame = replayData?.frames?.[frameIdx];
   const totalFrames = replayData?.frames?.length || 0;
   const currentLap = frame?.lap || 1;
   const totalLaps = replayData?.totalLaps || 1;
@@ -320,6 +341,12 @@ export default function ReplayPage() {
     chunksLoaded.loaded === chunksLoaded.total && currentLap === totalLaps &&
     Object.values(replayData.drivers || {}).some((d) => d.position === 1));
   const leaderboard = frame ? runningOrder(frame.drivers, replayData.drivers, classified) : [];
+
+  const lapFallback = loadError && events.some((ev) => ev.round === selectedRound && ev.hasLapReplay) && (
+    <button className="mx-2 underline text-cyan-200" onClick={() => selectRace(selectedRound, false, true)}>
+      Play with recorded lap times
+    </button>
+  );
 
   return (
     <div className="h-[calc(100vh-4rem)] flex flex-col overflow-hidden bg-[#0a0a12]">
@@ -336,23 +363,24 @@ export default function ReplayPage() {
       {replayData && loadError && (
         <div role="alert" className="bg-amber-950 px-4 py-2 text-sm">
           Partial replay. Later frames could not load.{' '}
-          <button className="underline" onClick={() => selectRace(race.current, true)}>Retry race</button>
+          <button className="underline" onClick={() => selectRace(selectedRound, true)}>Retry race</button>
+          {lapFallback}
         </div>
       )}
       {/* Top Bar */}
       {replayData && (
         <div className="h-12 border-b border-white/[0.06] flex items-center justify-between px-4 shrink-0" style={{ background: 'rgba(12,12,20,0.95)', backdropFilter: 'blur(12px)' }}>
-          <button onClick={() => { active.current?.abort(); loadToken.current += 1; setReplayData(null); setModalOpen(true); setPlaying(false); }}
+          <button onClick={() => { active.current?.abort(); loadToken.current += 1; setReplayData(null); setModalOpen(true); setPlaying(false); setRequestTelemetry(false); }}
             className="text-sm text-[#9a9ab0] hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-2">
             ← Back
           </button>
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-[#e10600] text-white text-[0.6rem] font-bold rounded uppercase tracking-wider">Race Replay</span>
-            <span className="text-sm font-bold">{replayData.eventName}</span>
+            <span className="hidden md:inline-block px-2 py-0.5 bg-[#e10600] text-white text-[0.6rem] font-bold rounded uppercase tracking-wider">Race Replay</span>
+            <span className="px-2 text-center text-xs font-bold md:text-sm">{year} · {replayData.eventName}</span>
           </div>
           <div className="flex items-center gap-4 text-xs text-[#9a9ab0]">
             <div><span className="uppercase tracking-wider">Lap</span> <span className="text-white font-bold ml-1">{currentLap}/{totalLaps}</span></div>
-            <div><span className="uppercase tracking-wider">Speed</span> <span className="text-white font-bold ml-1">{speed}x</span></div>
+            <div className="hidden sm:block"><span className="uppercase tracking-wider">Speed</span> <span className="text-white font-bold ml-1">{speed}x</span></div>
             {chunksLoaded.loaded < chunksLoaded.total && (
               <div aria-live="polite">Loading {chunksLoaded.loaded}/{chunksLoaded.total}</div>
             )}
@@ -376,28 +404,43 @@ export default function ReplayPage() {
               </div>
               <div className="flex items-center gap-3 mb-5">
                 <label htmlFor="replay-season" className="text-xs text-[#9a9ab0] uppercase font-semibold">Season:</label>
-                <Select id="replay-season" value={year} onChange={(e) => { setYear(+e.target.value); setLoadError(null); }}>
-                  {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
+                <Select id="replay-season" value={year} onChange={(e) => { setYear(+e.target.value); setRequestTelemetry(false); setLoadError(null); }}>
+                  {seasonOptions(2014).map((y) => <option key={y} value={y}>{y}</option>)}
                 </Select>
               </div>
+              {races.data?.archive && (
+                <div className="mb-4 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-slate-300">
+                  <p><strong className="text-white">{events.length} races</strong> · Lap timing replays estimate car locations from recorded laps.</p>
+                  {year >= 2018 && <label className="mt-2 flex cursor-pointer items-center gap-2">
+                    <input type="checkbox" checked={requestTelemetry} onChange={(e) => setRequestTelemetry(e.target.checked)} />
+                    Request full telemetry instead (requires provider coverage)
+                  </label>}
+                </div>
+              )}
               {account.data?.authenticated && <p className="mb-3 text-xs text-slate-300">
                 Saved races · {saved.data?.replays?.filter((r) => r.year === year).map((r) => r.eventName).join(', ') || 'None this season'}
               </p>}
               {(saveError || saved.error) && <p role="alert">{saveError || saved.error.message}</p>}
               {loadError && (
-                <ErrorState error={loadError} onRetry={undefined} />
+                <>
+                  <ErrorState error={loadError} onRetry={undefined} />
+                  {lapFallback}
+                </>
               )}
               {races.error && <ErrorState error={races.error} onRetry={races.retry} />}
               {races.loading && <LoadingState label={`Loading races for ${year}…`} />}
               {races.data && !events.length && (
-                <p className="text-sm text-[#9a9ab0] mb-4">No completed races found for {year} yet.</p>
+                <p className="text-sm text-[#9a9ab0] mb-4">{year < 2018 ? 'This season needs the local lap timing archive.' : 'No completed races found for ' + year + ' yet.'}</p>
               )}
               <div className="space-y-2">
                 {events.map((ev) => (
-                  <motion.button key={ev.round} whileHover={{ x: 4 }} onClick={() => selectRace(ev.round, true)}
+                  <motion.button key={ev.round} whileHover={{ x: 4 }} onClick={() => selectRace(ev.round, true, ev.hasLapReplay && !ev.hasTelemetry && !requestTelemetry)}
                     className="w-full text-left p-3.5 rounded-lg bg-[#12121e] border border-white/[0.06] hover:border-[#e10600] hover:bg-[rgba(225,6,0,0.05)] transition-all cursor-pointer flex items-center justify-between group">
                     <div>
                       <div className="font-bold text-sm">{ev.name}</div>
+                      {ev.hasLapReplay && <div className="text-xs text-cyan-300">
+                        R{ev.round} · {ev.totalLaps} {ev.totalLaps === 1 ? 'lap' : 'laps'} · {ev.hasTelemetry ? 'Telemetry' : requestTelemetry ? 'Request telemetry' : 'Lap timing'}
+                      </div>}
                       <div className="text-xs text-[#8c8ca3]">{ev.country} · {ev.date?.split(' ')[0]}</div>
                     </div>
                     <span className="text-[#e10600] opacity-0 group-hover:opacity-100 transition-opacity text-lg">→</span>
@@ -422,7 +465,7 @@ export default function ReplayPage() {
 
       {/* Main Replay Area */}
       {replayData && !loading && (
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <div className="flex-1 flex flex-col md:flex-row overflow-auto">
           {/* Leaderboard — below the track on phones, left column from md up */}
           <aside aria-label="Running order" className="order-last md:order-none w-full md:w-56 max-h-56 md:max-h-none border-t md:border-t-0 md:border-r border-white/[0.06] overflow-y-auto shrink-0" style={{ background: 'rgba(12,12,20,0.8)' }}>
             <div className="p-3 border-b border-white/[0.06]">
@@ -441,7 +484,9 @@ export default function ReplayPage() {
                   ) : d.inPit ? (
                     <span className="text-[10px] font-bold text-[#f3d9a0] border border-[#e0b04a]/50 rounded px-1">PIT</span>
                   ) : (
-                    <span className="text-[#8c8ca3] tabular-nums">{d.speed} km/h</span>
+                    <span className="text-[#adb0c5] tabular-nums">{replayData.timingOnly
+                      ? (d.lastSeconds == null ? '—' : `${d.lastSeconds.toFixed(3)} s`)
+                      : `${d.speed} km/h`}</span>
                   )}
                 </button>
               ))}
@@ -449,7 +494,7 @@ export default function ReplayPage() {
           </aside>
 
           {/* Canvas + Controls */}
-          <div className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col min-w-0">
             {/* Weather */}
             {frame?.weather && (
               <div className="h-8 flex items-center gap-4 px-4 text-[0.65rem] text-[#9a9ab0] border-b border-white/[0.04] shrink-0">
@@ -468,8 +513,17 @@ export default function ReplayPage() {
               </div>
             )}
 
+            {replayData.timingOnly && (
+              <div className="flex flex-wrap justify-between gap-1 border-b border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-cyan-200">
+                <strong>Lap timing · estimated locations</strong>
+                {Object.values(frame.drivers).some((d) => d.longInterval) && <span>Long lap interval · may include a stoppage</span>}
+                <span>Last completed lap (s) · {Math.floor(frame.t / 60)}m {Math.floor(frame.t % 60)}s elapsed</span>
+              </div>
+            )}
             {/* Track Canvas */}
-            <div className="flex-1 relative min-h-[260px]">
+            <div className="flex-1 relative min-h-[200px]">
+              {replayData.timingOnly && !Object.keys(frame.drivers).length &&
+                <p className="absolute inset-x-0 top-4 text-center text-sm text-amber-200">No timing samples in this interval</p>}
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" role="img"
                 aria-label={`Track map for ${replayData.eventName}, lap ${currentLap} of ${totalLaps}. Leader: ${leaderboard[0]?.code || 'unknown'}.`} />
             </div>
@@ -494,17 +548,17 @@ export default function ReplayPage() {
             )}
 
             {/* Controls */}
-            <div className="h-12 flex items-center justify-center gap-3 px-4 border-t border-white/[0.06] shrink-0" style={{ background: 'rgba(12,12,20,0.9)' }}>
+            <div className="min-h-12 flex flex-wrap items-center justify-center gap-1 sm:gap-3 px-1 sm:px-4 border-t border-white/[0.06] shrink-0" style={{ background: 'rgba(12,12,20,0.9)' }}>
               <button onClick={() => { setFrameIdx(0); setPlaying(false); }} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Restart" aria-label="Restart">⏮</button>
               <button onClick={() => setFrameIdx((p) => Math.max(0, p - 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Rewind" aria-label="Rewind">⏪</button>
-              <button onClick={() => setPlaying((p) => !p)} className="w-11 h-11 rounded-full bg-[#e10600] flex items-center justify-center text-white text-lg shadow-[0_0_16px_rgba(225,6,0,0.4)]" title="Play/Pause" aria-label={playing ? 'Pause' : 'Play'}>
+              <button onClick={togglePlay} className="w-11 h-11 rounded-full bg-[#e10600] flex items-center justify-center text-white text-lg shadow-[0_0_16px_rgba(225,6,0,0.4)]" title="Play/Pause" aria-label={playing ? 'Pause' : 'Play'}>
                 {playing ? '⏸' : '▶'}
               </button>
               <button onClick={() => setFrameIdx((p) => Math.min(totalFrames - 1, p + 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Forward" aria-label="Forward">⏩</button>
-              <div className="flex gap-1 ml-3">
-                {[0.5, 1, 2, 4].map((s) => (
+              <div className="flex gap-0.5 sm:gap-1 sm:ml-3">
+                {(replayData.timingOnly ? [1, 5, 10, 20] : [0.5, 1, 2, 4]).map((s) => (
                   <button key={s} onClick={() => setSpeed(s)}
-                    className={`px-2 py-1 rounded text-[0.65rem] font-bold transition-all ${speed === s ? 'bg-[#e10600] text-white' : 'bg-[#12121e] text-[#9a9ab0] border border-white/[0.08] hover:border-[#e10600]'}`}>
+                    className={`px-1 sm:px-2 py-1 rounded text-[0.65rem] font-bold transition-all ${speed === s ? 'bg-[#e10600] text-white' : 'bg-[#12121e] text-[#9a9ab0] border border-white/[0.08] hover:border-[#e10600]'}`}>
                     {s}x
                   </button>
                 ))}
@@ -527,9 +581,13 @@ export default function ReplayPage() {
                       <span className="font-bold text-sm">{selectedDriver}</span>
                       <span className="text-xs text-[#8c8ca3]">{info?.team}</span>
                     </div>
-                    {[['Speed', `${d.speed} km/h`], ['Gear', d.gear], ['Throttle', `${d.throttle}%`], ['Brake', d.brake >= 0.5 ? 'On' : 'Off'],
+                    {(replayData.timingOnly ? [
+                      ['Lap', d.lap],
+                      ['Grid', info.grid ? 'P' + info.grid : '—'],
+                      ['Last lap', d.lastSeconds == null ? '—' : `${d.lastSeconds.toFixed(3)} s`],
+                    ] : [['Speed', `${d.speed} km/h`], ['Gear', d.gear], ['Throttle', `${d.throttle}%`], ['Brake', d.brake >= 0.5 ? 'On' : 'Off'],
                       ['DRS', d.drs >= 10 ? 'OPEN' : 'Closed'], ['Tyre', d.compound], ['Tyre Life', d.tyreLife == null ? '—' : `${d.tyreLife} laps`]
-                    ].map(([label, val]) => (
+                    ]).map(([label, val]) => (
                       <div key={label} className="flex justify-between text-xs">
                         <span className="text-[#8c8ca3] uppercase tracking-wide">{label}</span>
                         <span className="font-bold tabular-nums">{val}</span>

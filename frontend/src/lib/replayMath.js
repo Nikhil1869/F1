@@ -43,7 +43,8 @@ export function runningOrder(frameDrivers = {}, driverInfo = {}, classified = fa
       .map(([code, info]) => ({ code, ...frameDrivers[code], info }))
       .sort((a, b) => a.info.position - b.info.position);
   }
-  const byProgress = (a, b) => (b.dist - a.dist) || (b.lap - a.lap) || a.code.localeCompare(b.code);
+  const byProgress = (a, b) => (b.dist - a.dist) || (b.lap - a.lap) ||
+    ((a.info?.grid ?? Infinity) - (b.info?.grid ?? Infinity)) || a.code.localeCompare(b.code);
   const racing = rows.filter((r) => !r.retired).sort(byProgress);
   const out = rows.filter((r) => r.retired).sort(byProgress);
   return [...racing, ...out];

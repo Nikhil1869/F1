@@ -21,12 +21,16 @@ PowerShell commands below use the virtual environment. [Testing](TESTING.md) giv
 | Installation | py -3.11 -m venv .venv, pip install -r requirements-dev.txt with Alembic, psycopg binary and psutil installed and pinned, pip check clean. npm.cmd ci installed 474 packages. Clean isolated npm ci repeated after the audit fix. |
 | Backend | python app.py on 127.0.0.1:5000. /health and /ready available. python -m pytest -q produced **237 passed in 49.08 s**. Includes offline racing references, security and regression tests. |
 | Database | python -m alembic upgrade head, downgrade base, upgrade head, check reported no pending changes. python -m scripts.check_postgres --marker .local/owner followed by --verify after pg_ctl restart and on the separate restored copy. Both recovered the event and owner. |
-| Frontend | npm.cmd run lint clean. npm.cmd test -- --maxWorkers=1 produced **51 passed in 9 files**. npm.cmd run build generated all 17 static pages. npm.cmd run start -- -H 127.0.0.1 -p 3000 served the site. |
+| Frontend | npm.cmd run lint clean. npm.cmd test -- --maxWorkers=1 produced **52 passed in 10 files**. npm.cmd run build generated all 17 static pages. npm.cmd run start -- -H 127.0.0.1 -p 3000 served the site. |
 | End-to-end | npm.cmd run test:e2e on the optimized fixture build produced **53 passed, 3 skipped**. Skip link and proxy identity are desktop-only. The mobile menu check is mobile-only. E2E_DEV=1 targeted desktop registration, historical podium, home and replay produced **4 passed**. |
 | Live checks | python scripts/verify_live.py --suite smoke twice, **14/14 expected statuses each**. [First report](verification/live_20261216_0719.json) and [repeat](verification/live_20261216_0724.json). Included a 202 async response and model availability. No independent live reference dataset supplied. OpenF1 throttling and FastF1 credential warnings occurred. The repeat used cached data and no email prompt. |
 | Real browser data | node e2e/local-replays.mjs verified seven starts and finishes with zero browser errors. These were seek tests. No claim of exhaustive playback. Local production screenshots are in the README. |
 | Performance | python -m scripts.perf.replay_probe 2024 5 and 2024 8 --chunk-size 500. Warm Shanghai p95 3235 to 14.5 ms, Monaco 638 to 15.2 ms. Eight-client HTTP run 32/32 successful, p95 603 ms. First Italian GP import 205 s. |
 | Security and formatting | pyflakes clean. Ruff format --check on six new files passed. Bandit on the API, ML and migration paths returned clean. pip-audit -r requirements-dev.txt reported no known vulnerabilities. npm.cmd audit returned zero after compatible updates. Gitleaks 8.30.1 history and staged scans used redaction. PowerShell scripts and YAML parsed. The scripts were checked via their component commands, without a separate end-to-end installer run. |
+
+### Additional tablet verification
+
+An 820-pixel-wide Chromium check used the real local model and historical data. It verified a constructor total, the five-channel telemetry view and the budget challenge through simulation. The first run found A19 after the original browser fixture had exercised only the model-unavailable state. The new Vitest case failed before the fix with a metadata initialization error. After correction the final build, all 52 component and utility tests, lint and the real-data tablet journey passed. The browser logged no errors and all three documents fit the viewport.
 
 ## Source history and handoff
 
@@ -39,6 +43,7 @@ PowerShell commands below use the virtual environment. [Testing](TESTING.md) giv
 | 65c6ed0 | User interface and browser coverage |
 | 23f6d9d | CI gates, setup and hosting template |
 | 1bf3396 | Unattended provider fallback |
+| ee2b6ff | Documentation and live evidence. [Hosted run](https://github.com/Nikhil1869/F1/actions/runs/49743796384) succeeded on all five jobs. |
 
 Use `git rev-parse HEAD` for the exact revision containing this report and `git log --oneline 4008248..HEAD` for all commits including documentation. [Hosted runs](https://github.com/Nikhil1869/F1/actions) must match the exact revision. The final handoff records the SHA and hosted outcome after push. There is no deployed SHA.
 

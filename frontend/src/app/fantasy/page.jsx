@@ -17,13 +17,13 @@ export default function FantasyPage() {
   const [drivers, setDrivers] = useState([]);
   const [picks, setPicks] = useState(new Set());
   const [budgetMode, setBudgetMode] = useState(false);
-  const spent = drivers.reduce((total, d) => total + (picks.has(d.driver) ? d.cost || 0 : 0), 0);
-  const over = budgetMode && spent > meta?.budget;
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [driversLoading, setDriversLoading] = useState(true);
   const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
+  const spent = drivers.reduce((total, d) => total + (picks.has(d.driver) ? d.cost || 0 : 0), 0);
+  const over = budgetMode && spent > meta?.budget;
 
   useEffect(() => {
     getFantasyDrivers()

@@ -7,9 +7,9 @@ with the response so the UI can show what the numbers mean.
 """
 
 import logging
-import warnings
 
 import numpy as np
+import pandas as pd
 from flask import Blueprint, jsonify, request
 
 from extensions import expensive_limit, limiter
@@ -19,7 +19,6 @@ from services.cache_service import MemoryCache
 from services.validation import parse_driver_code, parse_year
 from services.provenance import DataStatus, provenance, unavailable_body
 
-warnings.filterwarnings("ignore")
 log = logging.getLogger(__name__)
 
 radar_bp = Blueprint("radar", __name__, url_prefix="/api")
@@ -31,7 +30,7 @@ AXIS_NOTES = {
     "Race Pace": "Average points per race as a share of a win (25 pts = 100).",
     "Consistency": "Lower spread of finishing positions scores higher (std-dev 0 = 100, 10+ = 0).",
     "Overtaking": "Average places gained from grid to finish; 50 = no net change, each place = 5 points.",
-    "Wet Weather": "Average finish in races where OpenF1 reported rainfall; 50 when there were none.",
+    "Wet Weather": "Average finish in races where OpenF1 reported rainfall; unavailable without a finish in those races.",
 }
 
 
@@ -62,89 +61,32 @@ def _get_wet_rounds(year):
 
 def _compute_radar_5_axis(driver_df, all_df, wet_rounds):
     """Compute normalized 0-100 radar scores for 5 axes."""
-    if driver_df.empty:
-        return {
-            "qualifyingPace": 0,
-            "racePace": 0,
-            "consistency": 0,
-            "overtaking": 0,
-            "wetWeather": 50,
-        }
+    def scaled(value):
+        return None if pd.isna(value) else round(float(np.clip(value, 0, 100)), 1)
 
-    positions = driver_df["Position"].dropna()
-    # GridPosition 0 means a pit-lane start; it is not "pole position".
-    grids = driver_df["GridPosition"].dropna()
-    grids = grids[grids > 0]
-
-    # 1. Qualifying: Based on average grid position (lower is better)
-    avg_grid = grids.mean() if len(grids) > 0 else 20
-    qualifying = max(0, min(100, (20 - avg_grid) / 19 * 100))
-
-    # 2. Race Pace: Based on points per race (or average finish)
-    total_points = driver_df["Points"].sum()
-    races = len(driver_df)
-    pts_per_race = total_points / max(races, 1)
-    race_pace = max(0, min(100, pts_per_race / 25 * 100))
-
-    # 3. Consistency: Based on standard deviation of finishes
-    if len(positions) > 1:
-        stddev = positions.std()
-        consistency = max(0, min(100, (10 - stddev) / 10 * 100))
-    else:
-        consistency = 50
-
-    # 4. Overtaking: positions gained (grid → finish), computed per race so
-    #    the grid and finish values always come from the same row.
-    paired = driver_df.dropna(subset=["GridPosition", "Position"])
-    paired = paired[paired["GridPosition"] > 0]
-    gains = (paired["GridPosition"] - paired["Position"]).to_numpy()
-    avg_gain = float(np.mean(gains)) if len(gains) > 0 else 0.0
-    overtaking = max(0, min(100, 50 + avg_gain * 5))
-
-    # 5. Wet Weather: Based on average finish in wet races
-    if wet_rounds:
-        wet_df = driver_df[driver_df["RoundNumber"].isin(wet_rounds)]
-        wet_positions = wet_df["Position"].dropna()
-        if len(wet_positions) > 0:
-            avg_wet_finish = wet_positions.mean()
-            wet_weather = max(0, min(100, (20 - avg_wet_finish) / 19 * 100))
-        else:
-            wet_weather = 50  # Default if they didn't finish or race in wet conditions
-    else:
-        wet_weather = 50  # Default if no wet races that year
-
+    # Preserve the original P20 reference scale across seasons, even for larger fields.
+    positions = driver_df["Position"].where(driver_df["Position"] > 0)
+    grids = driver_df["GridPosition"].where(driver_df["GridPosition"] > 0)
+    wet = positions[driver_df["RoundNumber"].isin(wet_rounds)]
     return {
-        "qualifyingPace": round(qualifying, 1),
-        "racePace": round(race_pace, 1),
-        "consistency": round(consistency, 1),
-        "overtaking": round(overtaking, 1),
-        "wetWeather": round(wet_weather, 1),
+        "qualifyingPace": scaled((20 - grids.mean()) * 100 / 19),
+        "racePace": scaled(driver_df["Points"].mean() * 4),
+        "consistency": scaled((10 - positions.std()) * 10),
+        "overtaking": scaled(50 + (grids - positions).mean() * 5),
+        "wetWeather": scaled((20 - wet.mean()) * 100 / 19),
     }
 
 
 def _compute_grid_average_radar(all_df, wet_rounds):
-    """Compute average radar scores for the grid to use as a baseline."""
-    # We just average the axes across all drivers who scored at least 1 point
-    scorers = all_df.groupby("Abbreviation")["Points"].sum()
-    valid_drivers = scorers[scorers > 0].index.tolist()
-    
-    if not valid_drivers:
-        valid_drivers = all_df["Abbreviation"].unique()
+    """Each driver with evidence has one vote per axis, including non-scorers."""
+    scores = [_compute_radar_5_axis(df, all_df, wet_rounds)
+              for _, df in all_df.groupby("Abbreviation")]
+    return {axis: _average([row[axis] for row in scores]) for axis in scores[0]} if scores else {}
 
-    axes_totals = {"qualifyingPace": 0, "racePace": 0, "consistency": 0, "overtaking": 0, "wetWeather": 0}
-    count = 0
-    
-    for drv in valid_drivers:
-        drv_df = all_df[all_df["Abbreviation"] == drv]
-        radar = _compute_radar_5_axis(drv_df, all_df, wet_rounds)
-        for key in axes_totals:
-            axes_totals[key] += radar[key]
-        count += 1
-        
-    if count == 0:
-        return axes_totals
-        
-    return {k: round(v / count, 1) for k, v in axes_totals.items()}
+
+def _average(values):
+    known = [value for value in values if value is not None]
+    return round(sum(known) / len(known), 1) if known else None
 
 
 @radar_bp.route("/radar")
@@ -201,7 +143,7 @@ def get_radar():
         ]
 
         # Calculate a simple "overall rating"
-        overall = round(sum(driver_radar.values()) / 5, 1)
+        overall = _average(driver_radar.values())
 
         return jsonify({
             "year": year,

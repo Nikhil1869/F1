@@ -13,6 +13,6 @@ python -m ml.dataset_f1db --source .f1db --seasons 2014-2026 --out data/ml
 start, an empty `position` means not classified.
 
 The API also reads these files at prediction time for each driver's recent form, so they ship with the
-backend. They are used only for the podium model; race pages always use FastF1/OpenF1.
+backend. They support predictions, fantasy, the dashboard GP-only ranking and sourced chat answers. Telemetry comes from racing providers.
 
 `python -m ml.dataset --seasons 2018-2025` builds the same format from FastF1 instead (needs internet).

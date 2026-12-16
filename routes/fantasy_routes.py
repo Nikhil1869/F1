@@ -32,6 +32,7 @@ fantasy_bp = Blueprint("fantasy", __name__, url_prefix="/api/fantasy")
 
 POINTS_SYSTEM = {1: 25, 2: 18, 3: 15, 4: 12, 5: 10, 6: 8, 7: 6, 8: 4, 9: 2, 10: 1}
 TEAM_SIZE = 5
+BUDGET = 100
 DISCLAIMER = ("Independent simulation for fun. Not affiliated with the official F1 Fantasy game, "
               "and scores are model estimates, not real results.")
 RULES = [
@@ -40,8 +41,24 @@ RULES = [
     "average grid slot over their last five races.",
     "Drivers are ordered by predicted podium chance and score Grand Prix points (25-18-15-12-10-8-6-4-2-1).",
     "Your rating compares your total with the best possible five-driver team.",
-    "No budget or constructor picks in this version.",
+    "Optional 100-credit challenge. Cost is 30 minus the assumed starting slot (minimum 10).",
 ]
+
+
+def _cost(grid):
+    return max(10, 30 - int(grid))
+
+
+def _best_affordable(grid, prices):
+    # Bounded knapsack. Count each driver once, including zero-point finishers.
+    scores = {(0, 0): 0}
+    for row in grid:
+        for (count, spent), score in list(scores.items()):
+            total = spent + prices[row["driver"]]
+            if total <= BUDGET and count < TEAM_SIZE:
+                key = count + 1, total
+                scores[key] = max(scores.get(key, 0), score + row["points"])
+    return max((v for (count, _), v in scores.items() if count == TEAM_SIZE), default=0)
 
 
 def _latest_grid(history):
@@ -81,9 +98,9 @@ def list_drivers():
         _, meta, _, entries, season, _ = _context()
     except ModelUnavailable as exc:
         return _unavailable(exc)
-    drivers = sorted(({"driver": e["driver"], "team": e["team"], "assumedGrid": e["grid"]} for e in entries),
+    drivers = sorted(({"driver": e["driver"], "team": e["team"], "assumedGrid": e["grid"], "cost": _cost(e["grid"])} for e in entries),
                      key=lambda d: d["driver"])
-    return jsonify({"season": season, "drivers": drivers, "teamSize": TEAM_SIZE, "rules": RULES,
+    return jsonify({"season": season, "drivers": drivers, "teamSize": TEAM_SIZE, "budget": BUDGET, "rules": RULES,
                     "disclaimer": DISCLAIMER, "modelVersion": meta["modelVersion"]})
 
 
@@ -107,6 +124,13 @@ def simulate():
     if unknown:
         raise ValidationError(f"Not on the latest grid: {', '.join(unknown)}.", "drivers")
 
+    capped = data.get("budgetMode", False)
+    if not isinstance(capped, bool):
+        raise ValidationError("budgetMode must be a boolean.", "budgetMode")
+    prices = {entry["driver"]: _cost(entry["grid"]) for entry in entries}
+    spent = sum(prices[code] for code in picks)
+    if capped and spent > BUDGET:
+        raise ValidationError("Your team exceeds 100 credits.", "drivers")
     sim_date = (last_date + timedelta(days=7)).to_pydatetime() if last_date is not None else datetime.now(timezone.utc)
     scored = ml_predict.score_entries(history, entries, season + 1, 99, "Simulated Grand Prix", sim_date, model)
     grid = []
@@ -116,12 +140,12 @@ def simulate():
                      "podiumProb": round(float(row["probability"]), 4)})
     user_team = [g for g in grid if g["driver"] in picks]
     user_score = sum(g["points"] for g in user_team)
-    best_score = sum(g["points"] for g in grid[:TEAM_SIZE])
+    best_score = _best_affordable(grid, prices) if capped else sum(g["points"] for g in grid[:TEAM_SIZE])
     pct = (user_score / best_score * 100) if best_score else 0
     rating = ("S-Tier" if pct >= 80 else "A-Tier" if pct >= 60 else "B-Tier" if pct >= 40
               else "C-Tier" if pct >= 20 else "D-Tier")
     return jsonify({
-        "season": season, "userScore": user_score, "bestScore": best_score, "rating": rating,
+        "budgetMode": capped, "spent": spent, "season": season, "userScore": user_score, "bestScore": best_score, "rating": rating,
         "userTeam": user_team, "fullGrid": grid[:10], "isSimulation": True,
         "disclaimer": DISCLAIMER, "rules": RULES, "modelVersion": meta["modelVersion"],
         "provenance": provenance(DataStatus.SIMULATED, f"Fantasy simulation (model {meta['modelVersion']})",

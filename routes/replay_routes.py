@@ -19,6 +19,8 @@ What the frames contain (also returned as ``dataNotes``):
   real car's position is not in the data.
 """
 
+import gzip
+import uuid
 import json
 import logging
 import os
@@ -30,7 +32,7 @@ from datetime import timedelta
 
 import numpy as np
 import pandas as pd
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, Response, jsonify, request
 from scipy.spatial import cKDTree
 
 from config import CACHE_DIR, DEFAULT_YEAR, PRECOMPUTED_DIR
@@ -81,6 +83,37 @@ _telemetry_jobs_lock = threading.Lock()
 _replay_memory = OrderedDict()   # small LRU of parsed replay payloads
 _replay_memory_lock = threading.Lock()
 _REPLAY_MEMORY_MAX = 2
+_encoded = OrderedDict()
+_disk_lock = threading.Lock()
+_encode_locks = [threading.Lock() for _ in range(8)]
+_MAX_ENCODED_BYTES = 8 * 1024 * 1024
+
+
+def _chunk_response(key, data, payload):
+    """Bound gzip reuse by bytes. Only serve a hit for the same parsed replay."""
+    if request.accept_encodings["gzip"] <= 0:
+        response = jsonify(payload)
+        response.vary.add("Accept-Encoding")
+        return response
+    cache_key = (key, payload["chunkIndex"], payload["chunkSize"])
+    with _encode_locks[hash(cache_key) % len(_encode_locks)]:
+        with _replay_memory_lock:
+            body = _encoded.get(cache_key) if _replay_memory.get(key) is data else None
+            if body is not None:
+                _encoded.move_to_end(cache_key)
+        hit = body is not None
+        if not hit:
+            body = gzip.compress(jsonify(payload).get_data(), compresslevel=5)
+            with _replay_memory_lock:
+                if _replay_memory.get(key) is data:
+                    _encoded[cache_key] = body
+                    while sum(map(len, _encoded.values())) > _MAX_ENCODED_BYTES or len(_encoded) > 32:
+                        _encoded.popitem(last=False)
+    response = Response(body, mimetype="application/json")
+    response.headers["Content-Encoding"] = "gzip"
+    response.headers["X-Replay-Cache"] = "hit" if hit else "miss"
+    response.vary.add("Accept-Encoding")
+    return response
 
 TEAM_COLORS = {
     "Red Bull Racing": "#3671C6",
@@ -120,6 +153,9 @@ def _precomputed_path(year, round_num, session_type, sample_rate):
 
 def _remember(key, data):
     with _replay_memory_lock:
+        for variant in list(_encoded):
+            if variant[0] == key:
+                del _encoded[variant]
         _replay_memory[key] = data
         _replay_memory.move_to_end(key)
         while len(_replay_memory) > _REPLAY_MEMORY_MAX:
@@ -135,17 +171,55 @@ def _load_replay_cache(year, round_num, session_type, sample_rate, refresh=False
         if key in _replay_memory:
             _replay_memory.move_to_end(key)
             return _replay_memory[key]
+    with _disk_lock:
+        with _replay_memory_lock:
+            if key in _replay_memory:
+                return _replay_memory[key]
+        return _read_disk(key, year, round_num, session_type, sample_rate)
+
+
+def _invalid_number(_):
+    raise ValueError("Nonfinite replay sample")
+
+
+def _valid_replay(data):
+    if not isinstance(data, dict) or data.get("schemaVersion") != REPLAY_SCHEMA_VERSION:
+        return False
+    if not isinstance(data.get("dt"), (float, int)) or not 0 < data["dt"] < 60:
+        return False
+    frames = data.get("frames")
+    if not isinstance(frames, list) or not frames:
+        return False
+    previous, lap = -1, 1
+    for frame in frames:
+        if not isinstance(frame, dict) or not isinstance(frame.get("drivers"), dict):
+            return False
+        if not isinstance(frame.get("t"), (float, int)) or frame["t"] <= previous:
+            return False
+        previous = frame["t"]
+        for code, car in list(frame["drivers"].items()):
+            if not isinstance(car, dict) or not all(isinstance(car.get(k), (int, float)) for k in ("dist", "lap", "x", "y")):
+                return False
+            # Older v4 caches padded late starters back to t=0 with lap 2 at zero distance.
+            if car["dist"] == 0 and car["lap"] > 1 and lap == 1:
+                del frame["drivers"][code]
+        lap = max(lap, max((c["lap"] for c in frame["drivers"].values()), default=1))
+        frame["lap"] = lap
+    return True
+
+
+def _read_disk(key, year, round_num, session_type, sample_rate):
     for path in (_cache_path(year, round_num, session_type, sample_rate),
                  _precomputed_path(year, round_num, session_type, sample_rate)):
         if not os.path.exists(path):
             continue
         try:
             with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = json.load(f, parse_constant=_invalid_number)
         except (OSError, ValueError):
             log.warning("Ignoring unreadable replay cache %s", path)
             continue
-        if data.get("schemaVersion") == REPLAY_SCHEMA_VERSION and data.get("frames"):
+        if _valid_replay(data):
             _remember(key, data)
             return data
     return None
@@ -153,13 +227,18 @@ def _load_replay_cache(year, round_num, session_type, sample_rate, refresh=False
 
 def _save_replay_cache(data, year, round_num, session_type, sample_rate):
     path = _cache_path(year, round_num, session_type, sample_rate)
-    tmp = path + ".tmp"
+    tmp = path + "." + uuid.uuid4().hex + ".tmp"
     try:
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(data, f, separators=(",", ":"))
+            json.dump(data, f, separators=(",", ":"), allow_nan=False)
         os.replace(tmp, path)
-    except (OSError, TypeError, ValueError):
+    except OSError:
         log.warning("Could not write replay cache %s", path, exc_info=True)
+    finally:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
     _remember(_replay_key(year, round_num, session_type, sample_rate), data)
 
 
@@ -423,10 +502,12 @@ def build_frames(timeline, resampled, driver_info, laps_info, pit_windows=None):
     frames = []
     retired_at = {}
     for i, t in enumerate(timeline):
-        frame = {"t": t, "lap": 1, "drivers": {}}
+        frame = {"t": t, "lap": frames[-1]["lap"] if frames else 1, "drivers": {}}
         for code, d in resampled.items():
             if code in retired_at:
                 frame["drivers"][code] = dict(retired_at[code])
+                continue
+            if "available" in d and not d["available"][i]:
                 continue
             dist = float(d["dist"][i])
             lap = int(round(d["lap"][i]))
@@ -707,11 +788,20 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
 
     for code, dd in driver_data.items():
         t_shifted = dd["t"] - t_global_min
+        # Do not synthesize a lap before first contact or draw across long outages.
+        left = np.searchsorted(t_shifted, timeline, side="right") - 1
+        idx = np.clip(left, 0, len(t_shifted) - 1)
+        following = np.minimum(idx + 1, len(t_shifted) - 1)
+        available = (left >= 0) & ((timeline - t_shifted[idx] <= local_dt) |
+                                  (t_shifted[following] - t_shifted[idx] <= max(10, 3 * local_dt)))
+        if not driver_info.get(code, {}).get("isRetired"):
+            available &= timeline <= t_shifted[-1] + local_dt
         resampled_data[code] = {
+            "available": available,
             "x": np.interp(timeline, t_shifted, dd["x"]),
             "y": np.interp(timeline, t_shifted, dd["y"]),
             "dist": np.interp(timeline, t_shifted, dd["dist"]),
-            "lap": np.interp(timeline, t_shifted, dd["lap"]),
+            "lap": np.asarray(dd["lap"])[idx],
             "speed": np.interp(timeline, t_shifted, dd["speed"]),
             "gear": np.interp(timeline, t_shifted, dd["gear"]),
             "drs": np.interp(timeline, t_shifted, dd["drs"]),
@@ -752,6 +842,7 @@ def _build_sampled_replay_data(year, round_num, session_type, sample_rate):
         w_df = session.weather_data
         w_time = w_df["Time"].dt.total_seconds().to_numpy() - t_global_min
         valid_w = w_time > 0
+        w_df = w_df.loc[valid_w].reset_index(drop=True)
         w_time = w_time[valid_w]
         if len(w_time) > 0:
             for _, t in enumerate(timeline):
@@ -910,4 +1001,4 @@ def replay_telemetry():
         payload["provenance"] = provenance(
             DataStatus.ESTIMATED, data.get("dataSource", "FastF1") + " telemetry",
             notes=["Positions between telemetry samples are interpolated; running order is calculated."])
-    return jsonify(payload)
+    return _chunk_response(job_key, data, payload)

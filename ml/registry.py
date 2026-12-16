@@ -9,6 +9,7 @@ never trains on demand or substitutes fake predictions.
 """
 
 import hashlib
+import io
 import json
 import re
 import logging
@@ -79,9 +80,13 @@ def load_model():
         # written by ml.train (operator-controlled directory, never a user
         # path) are loaded, and only if their bytes match the recorded hash.
         expected = metadata.get("artifactSha256")
-        if not expected or _sha256(model_path) != expected:
+        with open(model_path, "rb") as artifact:
+            content = artifact.read()
+        from config import IS_PRODUCTION
+        trusted = os.getenv("F1LAB_MODEL_SHA256") or "4b4f5a68559d39df183f89e2d327699201940d5cfaa5ffe8b8104aaa82a546ab"
+        if not expected or hashlib.sha256(content).hexdigest() != expected or (IS_PRODUCTION and expected != trusted):
             raise ModelUnavailable(f"Model artifact {version} failed its integrity check; it was not loaded.")
-        bundle = joblib.load(model_path)
+        bundle = joblib.load(io.BytesIO(content))
         if bundle.get("schemaVersion") != SCHEMA_VERSION or bundle.get("features") != FEATURES:
             raise ModelUnavailable(f"Model {version} was trained with a different feature schema; retrain it.")
         _cache.clear()

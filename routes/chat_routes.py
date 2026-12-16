@@ -14,6 +14,7 @@ Safety rules:
 
 import logging
 import math
+import re
 
 import requests
 from flask import Blueprint, current_app, jsonify, request
@@ -74,13 +75,21 @@ def _reply(text, *, available, source):
 @limiter.limit(chat_limit)
 def chat():
     data = request.get_json(silent=True) or {}
-    msg = str(data.get("message", "")).strip()
+    if not isinstance(data.get("message", ""), str):
+        raise ValidationError("Message must be text.", "message")
+    msg = data.get("message", "").strip()
     max_chars = current_app.config.get("CHAT_MAX_MESSAGE_CHARS", 500)
     if not msg:
         raise ValidationError("Message cannot be empty.", "message")
     if len(msg) > max_chars:
         raise ValidationError(f"Message must be at most {max_chars} characters.", "message")
 
+    local = _local_answer(msg)
+    if local:
+        answer, source, verified = local
+        return jsonify(reply=answer, source=source, verified=verified,
+                       aiAvailable=bool(current_app.config.get("LLM_API_KEY")),
+                       disclaimer="Historical classification from F1DB." if verified else "General guidance. Live results are not verified.")
     context = _clean_context(data.get("context"))
     api_key = current_app.config.get("LLM_API_KEY")
 
@@ -125,4 +134,41 @@ def chat():
         return _reply("Radio check — we lost the AI provider. Please try again shortly.",
                       available=True, source="error"), 502
 
-    return _reply(reply, available=True, source="llm")
+    if not isinstance(reply, str) or not reply.strip() or api_key in reply or RACE_ENGINEER_PROMPT.strip() in reply:
+        return _reply("The provider returned an unusable answer.", available=True, source="error"), 502
+    return _reply(reply[:2000], available=True, source="llm")
+
+_GUIDE = {
+    "undercut": "An undercut means stopping before a rival to gain time on fresh tyres. Compare the out-lap with the rival’s in-lap and check traffic and pit loss in Strategy.",
+    "overcut": "An overcut means staying out longer than a rival. It can work when old tyres still have pace or fresh tyres take a long time to warm up.",
+    "telemetry": "Compare two drivers at the same track distance. In Telemetry, align a speed dip with the brake and throttle traces to see how each driver enters and exits the corner.",
+    "stint": "A stint is a continuous run on a tyre set. Compare lap times within a stint, excluding pit laps and interruptions, before attributing a slowdown to tyre wear.",
+    "delta": "A time delta measures the difference between two lap times at the same distance. Read the chart legend to identify the reference driver and sign convention.",
+}
+
+
+def _local_answer(message):
+    from ml.predict import load_history
+
+    text = message.casefold()
+    if re.search(r"\b(won|winner|podium|results?|finished|standings|fastest lap)\b", text):
+        year = re.search(r"\b(20[0-9]{2})\b", text)
+        rnd = re.search(r"\b(?:round|r)\s*([0-9]{1,2})\b", text)
+        if year and rnd and re.search(r"\b(won|winner|podium)\b", text):
+            try:
+                df = load_history()
+                if not df.empty:
+                    event = df[(df.year == int(year[1])) & (df["round"] == int(rnd[1]))]
+                    top = event[event.position.isin([1, 2, 3])].sort_values("position")
+                    if top.position.tolist() == [1, 2, 3]:
+                        podium = ", ".join(f"P{int(row.position)} {row.driver}" for row in top.itertuples())
+                        return (f"{year[1]} {top.iloc[0].event}, round {rnd[1]}. {podium}.",
+                                "F1DB · Grand Prix classification", True)
+            except (OSError, ValueError, KeyError) as exc:
+                log.warning("Unavailable classification (%s)", type(exc).__name__)
+        return ("I can’t verify that result. Ask for a podium by season and round, or open Season for standings.",
+                "F1 Data Lab guide", False)
+    for term, answer in _GUIDE.items():
+        if re.search(r"\b" + term + r"s?\b", text):
+            return answer, "F1 Data Lab guide", False
+    return None

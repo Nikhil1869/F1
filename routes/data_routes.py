@@ -64,7 +64,7 @@ def _latest_completed_round():
         if events:
             last = events[-1]
             return year, int(last["RoundNumber"]), last["EventName"]
-    return 2024, 1, None
+    return None, None, None
 
 
 def _team_points_from_fastf1(year, round_num):
@@ -133,6 +133,8 @@ def team_points():
     else:
         year, round_num, race_name = _latest_completed_round()
 
+    if not year or not round_num:
+        return jsonify(unavailable_body("No completed race could be verified.", "FastF1")), 503
     cache_key = f"data_team_points_{year}_{round_num}"
     hit = _data_cache.get(cache_key)
     if hit:
@@ -159,6 +161,17 @@ def team_points():
                                         "FastF1 / OpenF1")), 503
 
     result.update({"year": year, "round": round_num, "generatedAt": _now_iso()})
+    from ml.predict import load_history
+    try:
+        history = load_history()
+        if not history.empty:
+            rounds = history[(history.year == year) & (history["round"] <= round_num)]
+            totals = rounds.groupby("driver").points.sum(min_count=1).dropna().nlargest(3)
+            if len(totals):
+                result["gpLeaders"] = {"through": int(rounds["round"].max()),
+                                       "points": {code: float(n) for code, n in totals.items()}}
+    except (OSError, ValueError, KeyError) as exc:
+        log.warning("Historical standings unavailable (%s)", type(exc).__name__)
     _data_cache.set(cache_key, result)
     save_cached_result(cache_key, result)
     return jsonify(result)

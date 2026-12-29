@@ -2,6 +2,8 @@
 
 The local archive covers 275 completed Grands Prix from 2014 through 2026. It excludes sprint races, practice, qualifying and cancelled events. It needs no external service during lap playback.
 
+The public service ships a [separate noncommercial package](../data/replay/README.md) with Jolpica lap durations and classifications for the same 275 Grands Prix. Install it into the configured replay directory with `python -m scripts.prepare_public_replays --install`. Public full-telemetry requests use the background provider queue and may take minutes on a cold cache.
+
 ## Watch a race
 
 Open [Race Replay](http://127.0.0.1:3000/replay) with the local app running, choose a season, then select a round. The picker identifies the source for each race.

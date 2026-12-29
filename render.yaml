@@ -5,8 +5,11 @@ services:
     plan: free                      # 0.1 CPU, 512 MB; spins down after 15 idle minutes
     branch: nikhil/f1-production-ready
     autoDeployTrigger: "off"          # manual releases only
-    buildCommand: pip install --no-cache-dir -r requirements.txt && python -m scripts.replay_bundle
-    startCommand: python -m alembic upgrade head && exec gunicorn -c gunicorn.conf.py app:app
+    buildCommand: >-
+      pip install --no-cache-dir -r requirements.txt &&
+      python -m scripts.prepare_public_replays --install &&
+      if [ -n "$REPLAY_BUNDLE_URL" ] || [ -n "$REPLAY_BUNDLE_SHA256" ]; then python -m scripts.replay_bundle; fi
+    startCommand: export SSL_CERT_FILE="$(python -m certifi)" && python -m alembic upgrade head && exec gunicorn -c gunicorn.conf.py app:app
     healthCheckPath: /health  # DB readiness is checked at deployment, not on every heartbeat.
     envVars:
       - key: PYTHON_VERSION
@@ -26,10 +29,6 @@ services:
       - key: ACCOUNTS_ENABLED
         value: "true"
       - key: DATABASE_URL
-        sync: false
-      - key: REPLAY_BUNDLE_URL
-        sync: false
-      - key: REPLAY_BUNDLE_SHA256
         sync: false
       - key: PREWARM_ON_START
         value: "false"

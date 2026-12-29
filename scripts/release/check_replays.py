@@ -15,6 +15,11 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--site")
     group.add_argument("--local", action="store_true")
+    parser.add_argument(
+        "--timing-only",
+        action="store_true",
+        help="Verify the public lap package without rebuilding telemetry.",
+    )
     args = parser.parse_args()
     if args.local:
         from app import app
@@ -57,7 +62,7 @@ def main():
             if (
                 event["round"] != rnd
                 or not event["hasLapReplay"]
-                or event["hasTelemetry"] != full
+                or (not args.timing_only and event["hasTelemetry"] != full)
             ):
                 raise ValueError(event)
             query = f"year={year}&round={rnd}"
@@ -74,7 +79,7 @@ def main():
                 raise ValueError(query)
             if rnd in rows and float(rows[rnd][winners[0]]["position"]) != 1:
                 raise ValueError("Wrong winner " + query)
-            if full:
+            if full and not args.timing_only:
                 end = 0
                 for i in range(2):
                     block = get(f"telemetry?{query}&sample_rate=5&chunk={i}")
@@ -95,7 +100,14 @@ def main():
             total += 1
             laps += event["totalLaps"]
         print(year, count, "passed", flush=True)
-    print(total, "races", laps, "laps", len(FULL), "full telemetry")
+    print(
+        total,
+        "races",
+        laps,
+        "laps",
+        0 if args.timing_only else len(FULL),
+        "telemetry races checked",
+    )
 
 
 if __name__ == "__main__":

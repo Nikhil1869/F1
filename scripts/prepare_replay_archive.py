@@ -404,7 +404,7 @@ SEASON_COUNTS = dict(
 )
 
 
-def publish(records, shapes, years):
+def publish(records, shapes, years, out_dir=OUT):
     index = defaultdict(list)
     for y, rnd, date, name, country, layout, drivers, source in records:
         podium = [code for code, info in drivers.items() if info["position"] == 1]
@@ -446,13 +446,13 @@ def publish(records, shapes, years):
             if layout == "sakhir"
             else "Bacinger F1 Circuits",
         )
-        save(OUT / f"{y}-{rnd}.json", out)
+        save(out_dir / f"{y}-{rnd}.json", out)
         index[y].append(event)
     for year in years:
         events = sorted(index[year], key=lambda e: e["round"])
         if [e["round"] for e in events] != list(range(1, SEASON_COUNTS[year] + 1)):
             raise ValueError(f"Missing round in {year}")
-        save(OUT / f"{year}.json", events)
+        save(out_dir / f"{year}.json", events)
         print(year, len(events), "races", sum(e["totalLaps"] for e in events), "laps")
 
 

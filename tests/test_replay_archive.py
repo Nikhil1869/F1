@@ -55,3 +55,25 @@ def test_missing_or_corrupt_race(client, archive, bad):
     (archive / "2014-1.json").unlink()
     year = client.get("/api/replay/sessions?year=2014").get_json()
     assert not year["events"][0]["hasLapReplay"]
+
+
+def test_public_package_installs_all_seasons_without_overwriting(client, tmp_path, monkeypatch):
+    from scripts.prepare_public_replays import install
+    from scripts.prepare_replay_archive import SEASON_COUNTS
+
+    monkeypatch.setenv("F1LAB_PRECOMPUTED_DIR", str(tmp_path))
+    monkeypatch.setattr(replay_routes, "PRECOMPUTED_DIR", str(tmp_path))
+    install()
+    for year, count in SEASON_COUNTS.items():
+        listing = client.get(f"/api/replay/sessions?year={year}").get_json()
+        assert listing["archive"]
+        assert len(listing["events"]) == count
+        assert all(event["hasLapReplay"] for event in listing["events"])
+
+    response = client.get("/api/replay/laps?year=2014&round=4")
+    assert response.status_code == 200
+    assert response.get_json()["totalLaps"] == 54
+    marker = tmp_path / "lap_replays" / "2014-4.json"
+    marker.write_text("Existing timing", encoding="utf-8")
+    install()
+    assert marker.read_text(encoding="utf-8") == "Existing timing"

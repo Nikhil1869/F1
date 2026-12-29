@@ -1,11 +1,14 @@
 // Traverse every half-second tick offline, including the exact final crossing.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { buildLapReplay, sampleLapFrame } from '../src/lib/lapReplay.js';
 
 async function read(name) {
-  const url = new URL('../../precomputed/lap_replays/' + name + '.json', import.meta.url);
-  return JSON.parse(await readFile(url, 'utf8'));
+  const file = process.env.F1LAB_PRECOMPUTED_DIR
+    ? join(process.env.F1LAB_PRECOMPUTED_DIR, 'lap_replays', `${name}.json`)
+    : new URL(`../../precomputed/lap_replays/${name}.json`, import.meta.url);
+  return JSON.parse(await readFile(file, 'utf8'));
 }
 
 let races = 0;

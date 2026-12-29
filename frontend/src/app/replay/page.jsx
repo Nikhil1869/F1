@@ -272,6 +272,7 @@ export default function ReplayPage() {
               {races.data?.archive && (
                 <div className="mb-4 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-slate-300">
                   <p><strong className="text-white">{events.length} races</strong> · Lap timing replays estimate car locations from recorded laps.</p>
+                  <a className="mt-1 inline-block underline" href="https://github.com/Nikhil1869/F1/blob/nikhil/f1-production-ready/data/replay/README.md" target="_blank" rel="noreferrer">Replay data sources and licenses</a>
                   {year >= 2018 && <label className="mt-2 flex cursor-pointer items-center gap-2">
                     <input type="checkbox" checked={requestTelemetry} onChange={(e) => setRequestTelemetry(e.target.checked)} />
                     Request full telemetry instead (requires provider coverage)
@@ -291,7 +292,7 @@ export default function ReplayPage() {
               {races.error && <ErrorState error={races.error} onRetry={races.retry} />}
               {races.loading && <LoadingState label={`Loading races for ${year}…`} />}
               {races.data && !events.length && (
-                <p className="text-sm text-[#9a9ab0] mb-4">{year < 2018 ? 'This season needs the local lap timing archive.' : 'No completed races found for ' + year + ' yet.'}</p>
+                <p className="text-sm text-[#9a9ab0] mb-4">{year < 2018 ? 'Lap timing is unavailable for this season.' : 'No completed races found for ' + year + ' yet.'}</p>
               )}
               <div className="space-y-2">
                 {events.map((ev) => (

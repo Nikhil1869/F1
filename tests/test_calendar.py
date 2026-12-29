@@ -63,6 +63,18 @@ def test_results_budget_bounds_request_time(monkeypatch):
     assert data["resultsPending"] == 3
 
 
+def test_recorded_podium_does_not_call_the_provider(monkeypatch):
+    p = _provider(monkeypatch, fail=True)
+    monkeypatch.setattr(p, "get_schedule_entries", lambda year: [
+        {**ENTRIES[0], "name": "Bahrain Grand Prix", "date": "2024-03-02",
+         "raceStartUtc": "2024-03-02T15:00:00Z", "source": "OpenF1"},
+    ])
+    data = p.get_calendar_data(2024, now=utc(2024, 3, 3), results_budget_s=0)
+    assert data["sources"] == ["F1DB", "OpenF1"]
+    assert data["resultsPending"] == 0
+    assert [row["driver"] for row in data["races"][0]["podium"]] == ["VER", "PER", "SAI"]
+
+
 def test_calendar_route_never_caches_response(client, monkeypatch):
     from services import data_provider
     monkeypatch.setattr(data_provider.provider, "get_calendar_data",

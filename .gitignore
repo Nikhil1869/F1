@@ -73,6 +73,7 @@ frontend/playwright-report/
 *.pem
 *.key
 *.zip
+!data/replay/jolpica-laps.zip
 *.dump
 .local/
 .ruff_cache/

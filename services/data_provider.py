@@ -17,6 +17,7 @@ cached, so they cannot freeze at the moment the cache was first filled.
 import logging
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pandas as pd
 
@@ -28,6 +29,7 @@ log = logging.getLogger(__name__)
 # A race is treated as finished this long after its scheduled start.
 RACE_DURATION_ALLOWANCE = timedelta(hours=3)
 DEFAULT_RESULTS_BUDGET_SECONDS = 15
+F1DB_RESULTS_DIR = Path(__file__).resolve().parents[1] / "data" / "ml"
 
 # ── Country flag mapping (shared with calendar_routes) ───────────────────
 COUNTRY_FLAGS = {
@@ -96,6 +98,25 @@ def _format_offset(offset):
         minutes = abs(minutes)
         return f"{sign}{minutes // 60:02d}:{minutes % 60:02d}"
     return None
+
+
+def _recorded_podiums(year):
+    """Index bundled F1DB podiums by round and UTC date for schedule matching."""
+    from ml.predict import load_history
+
+    try:
+        history = load_history(data_dir=F1DB_RESULTS_DIR)
+        if history.empty:
+            return {}
+        podium_rows = history[(history["year"] == year) & history["position"].isin([1, 2, 3])]
+        return {
+            (int(round_num), date[:10]): ordered[["driver", "team"]].to_dict("records")
+            for (round_num, date), rows in podium_rows.groupby(["round", "date"])
+            if (ordered := rows.sort_values("position"))["position"].tolist() == [1, 2, 3]
+        }
+    except (OSError, ValueError, KeyError):
+        log.warning("Could not read bundled F1DB podiums for %s", year, exc_info=True)
+        return {}
 
 
 class DataProvider:
@@ -197,10 +218,8 @@ class DataProvider:
         """
         Calendar with podiums for completed races.
 
-        Podium lookups share a time budget so a cold cache cannot hold the
-        request open for minutes; races whose results were not fetched in
-        time are flagged ``resultsPending`` and fill in on a later request
-        (each race's result is cached individually).
+        Use recorded podiums when the round and date match. Provider lookups
+        for races outside the snapshot share the existing results budget.
         """
         now = now or datetime.now(timezone.utc)
         entries = self.get_schedule_entries(year)
@@ -208,6 +227,7 @@ class DataProvider:
             return None
 
         deadline = time.monotonic() + max(0, results_budget_s)
+        recorded_podiums = _recorded_podiums(year)
         races, next_race, pending = [], None, 0
         sources = {entries[0].get("source", "unknown")}
 
@@ -229,7 +249,13 @@ class DataProvider:
             }
 
             if status == "completed":
-                if time.monotonic() < deadline:
+                lookup_date = start.date().isoformat() if entry.get("raceStartUtc") and start else entry.get("date")
+                podium = recorded_podiums.get((entry["round"], lookup_date))
+                if podium:
+                    sources.add("F1DB")
+                    race["podium"] = podium
+                    race["winner"] = podium[0]["driver"]
+                elif time.monotonic() < deadline:
                     try:
                         podium, src = self._podium_for(year, entry)
                         sources.add(src)

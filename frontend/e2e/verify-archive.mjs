@@ -1,11 +1,14 @@
 // Run against the local production app after preparing the archive.
 import { chromium, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const read = async (name) => JSON.parse(await readFile(
-  new URL('../../precomputed/lap_replays/' + name + '.json', import.meta.url), 'utf8',
-));
+const archive = process.env.F1LAB_PRECOMPUTED_DIR;
+const read = async (name) => JSON.parse(await readFile(archive
+  ? join(archive, 'lap_replays', name + '.json')
+  : new URL('../../precomputed/lap_replays/' + name + '.json', import.meta.url), 'utf8'));
+const base = process.env.REPLAY_TEST_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch();
 const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 940 } });
 const errors = [];
@@ -19,7 +22,7 @@ let total = 0;
 let measured = 0;
 let current;
 try {
-  await page.goto('http://127.0.0.1:3000/replay', { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL('/replay', base).href, { waitUntil: 'domcontentloaded' });
   const dialog = page.getByRole('dialog');
   const slider = page.getByLabel('Replay position');
   const canvas = page.locator('canvas');

@@ -9,8 +9,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { fetchJSON, getReplayChunk, getReplaySessions } from '@/lib/api';
 import { buildLapReplay, sampleLapFrame } from '@/lib/lapReplay';
 import { seasonOptions } from '@/lib/constants';
-import { clampFrame, framesFor, frameForLap, makeProjector, runningOrder } from '@/lib/replayMath';
+import { clampFrame, framesFor, frameForLap, runningOrder } from '@/lib/replayMath';
 import { Select } from '@/components/ui/Button';
+import ReplayCanvas from '@/components/ReplayCanvas';
 
 const SAMPLE_RATE = 5;
 const MAX_PREPARE_MS = 8 * 60 * 1000;
@@ -75,11 +76,15 @@ export default function ReplayPage() {
 
   // Playback state
   const [frameIdx, setFrameIdx] = useState(0);
+  const playhead = useRef(0);
+  const seek = useCallback((index) => {
+    const target = typeof index === 'function' ? index(Math.floor(playhead.current)) : index;
+    playhead.current = target;
+    setFrameIdx(target);
+  }, []);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1.0);
   const [selectedDriver, setSelectedDriver] = useState('');
-  const playRef = useRef(null);
-  const canvasRef = useRef(null);
 
   // Invalidate outstanding work when navigating away during replay preparation.
   useEffect(() => () => { active.current?.abort(); loadToken.current += 1; }, []);
@@ -113,7 +118,7 @@ export default function ReplayPage() {
       received = true;
       let frames = first.frames;
       setReplayData({ ...first, frames });
-      setFrameIdx(0);
+      seek(0);
       setSpeed(timing ? 10 : 1);
       setChunksLoaded({ loaded: 1, total: first.totalChunks || 1 });
       setLoading(false);
@@ -144,128 +149,6 @@ export default function ReplayPage() {
   const frame = useMemo(() => replayData ? sampleLapFrame(replayData, frameIdx) : null,
     [replayData, frameIdx]);
 
-  // Canvas drawing
-  const drawFrame = useCallback(() => {
-    if (!replayData || !canvasRef.current) return;
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, rect.width, rect.height);
-
-    const rawTrack = replayData.track || [];
-    if (!frame || !rawTrack.length) return;
-
-    const project = makeProjector(replayData.sessionInfo?.rotation);
-    const track = rawTrack.map(([x, y]) => project(x, y));
-
-    // Compute bounds
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const [x, y] of track) {
-      if (x < minX) minX = x; if (x > maxX) maxX = x;
-      if (y < minY) minY = y; if (y > maxY) maxY = y;
-    }
-    const pad = 40;
-    const trackW = maxX - minX || 1;
-    const trackH = maxY - minY || 1;
-    const scaleX = (rect.width - pad * 2) / trackW;
-    const scaleY = (rect.height - pad * 2) / trackH;
-    const scale = Math.min(scaleX, scaleY);
-    const offX = (rect.width - trackW * scale) / 2 - minX * scale;
-    const offY = (rect.height - trackH * scale) / 2 - minY * scale;
-    const toCanvas = (x, y) => {
-      const [px, py] = project(x, y);
-      return [px * scale + offX, py * scale + offY];
-    };
-
-    // Draw track outline
-    ctx.beginPath();
-    ctx.moveTo(track[0][0] * scale + offX, track[0][1] * scale + offY);
-    for (let i = 1; i < track.length; i++) ctx.lineTo(track[i][0] * scale + offX, track[i][1] * scale + offY);
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 10;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.stroke();
-
-    // Draw DRS zones
-    if (replayData.drsZones) {
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = 'rgba(0,210,255,0.15)';
-      for (const zone of replayData.drsZones) {
-        if (!zone.length) continue;
-        ctx.beginPath();
-        ctx.moveTo(...toCanvas(zone[0][0], zone[0][1]));
-        for (let i = 1; i < zone.length; i++) ctx.lineTo(...toCanvas(zone[i][0], zone[i][1]));
-        ctx.stroke();
-      }
-    }
-
-    // Draw drivers
-    const drivers = frame.drivers || {};
-    const driverCodes = Object.keys(drivers);
-    // Sort so selected driver is drawn last (on top)
-    driverCodes.sort((a, b) => (a === selectedDriver ? 1 : b === selectedDriver ? -1 : 0));
-
-    const labels = [];
-    for (const code of driverCodes) {
-      const d = drivers[code];
-      if (d.retired) continue; // retired cars are listed as OUT, not drawn on track
-      const info = replayData.drivers?.[code];
-      const color = info?.teamColor || '#fff';
-      const isSelected = code === selectedDriver;
-      const r = isSelected ? 7 : 5;
-      const [cx, cy] = toCanvas(d.x, d.y);
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-      if (isSelected) {
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        // Glow
-        ctx.beginPath();
-        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = 0.3;
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-
-      // Drivers can share the same timing line, especially at the start.
-      if (!isSelected && labels.some(([x, y]) => Math.abs(cx - x) < 24 && Math.abs(cy - y) < 11)) continue;
-      labels.push([cx, cy]);
-      ctx.font = '600 9px Outfit, sans-serif';
-      ctx.fillStyle = '#fff';
-      ctx.textAlign = 'center';
-      ctx.fillText(code, cx, cy - r - 4);
-    }
-
-    // Safety car
-    if (frame.safety_car) {
-      const sc = frame.safety_car;
-      const [sx, sy] = toCanvas(sc.x, sc.y);
-      ctx.globalAlpha = sc.alpha || 1;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffc906';
-      ctx.fill();
-      ctx.font = 'bold 8px Outfit, sans-serif';
-      ctx.fillStyle = '#000';
-      ctx.textAlign = 'center';
-      ctx.fillText('SC', sx, sy + 3);
-      ctx.globalAlpha = 1;
-    }
-  }, [replayData, frame, selectedDriver]);
-
-  useEffect(() => { drawFrame(); }, [drawFrame]);
-
   // The race picker is a modal dialog: Escape closes it.
   useEffect(() => {
     if (!modalOpen) return undefined;
@@ -273,28 +156,6 @@ export default function ReplayPage() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [modalOpen]);
-
-  // Resize handler
-  useEffect(() => {
-    const handler = () => drawFrame();
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, [drawFrame]);
-
-  // Playback loop
-  useEffect(() => {
-    if (!playing || !replayData) return;
-    const totalFrames = replayData.frames?.length || 0;
-    const interval = (replayData.dt || 0.5) * 1000 / speed;
-
-    playRef.current = setInterval(() => {
-      setFrameIdx((prev) => {
-        return Math.min(prev + 1, totalFrames - 1);
-      });
-    }, interval);
-
-    return () => clearInterval(playRef.current);
-  }, [playing, speed, replayData]);
 
   useEffect(() => {
     if (!playing || !replayData || frameIdx < replayData.frames.length - 1) return;
@@ -305,10 +166,10 @@ export default function ReplayPage() {
 
   const togglePlay = useCallback(() => {
     if (!playing && chunksLoaded.loaded === chunksLoaded.total) {
-      setFrameIdx((index) => index === replayData.frames.length - 1 ? 0 : index);
+      seek((index) => index === replayData.frames.length - 1 ? 0 : index);
     }
     setPlaying((value) => !value);
-  }, [playing, chunksLoaded, replayData]);
+  }, [playing, chunksLoaded, replayData, seek]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -317,11 +178,11 @@ export default function ReplayPage() {
       const totalFrames = replayData?.frames?.length || 0;
       switch (e.key) {
         case ' ': e.preventDefault(); togglePlay(); break;
-        case 'ArrowLeft': setFrameIdx((p) => clampFrame(p - framesFor(5, replayData?.dt), totalFrames)); break;
-        case 'ArrowRight': setFrameIdx((p) => clampFrame(p + framesFor(5, replayData?.dt), totalFrames)); break;
-        case 'PageUp': setFrameIdx((p) => frameForLap(replayData?.frames, (replayData?.frames?.[p]?.lap || 1) + 1)); break;
-        case 'PageDown': setFrameIdx((p) => frameForLap(replayData?.frames, Math.max(1, (replayData?.frames?.[p]?.lap || 1) - 1))); break;
-        case 'r': case 'R': setFrameIdx(0); setPlaying(false); break;
+        case 'ArrowLeft': seek((p) => clampFrame(p - framesFor(5, replayData?.dt), totalFrames)); break;
+        case 'ArrowRight': seek((p) => clampFrame(p + framesFor(5, replayData?.dt), totalFrames)); break;
+        case 'PageUp': seek((p) => frameForLap(replayData?.frames, (replayData?.frames?.[p]?.lap || 1) + 1)); break;
+        case 'PageDown': seek((p) => frameForLap(replayData?.frames, Math.max(1, (replayData?.frames?.[p]?.lap || 1) - 1))); break;
+        case 'r': case 'R': seek(0); setPlaying(false); break;
         case '1': case '2': case '3': case '4':
           setSpeed((replayData.timingOnly ? [1, 5, 10, 20] : [0.5, 1, 2, 4])[Number(e.key) - 1]);
           break;
@@ -329,7 +190,7 @@ export default function ReplayPage() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [replayData, togglePlay]);
+  }, [replayData, togglePlay, seek]);
 
   const totalFrames = replayData?.frames?.length || 0;
   const currentLap = frame?.lap || 1;
@@ -525,13 +386,18 @@ export default function ReplayPage() {
             <div className="flex-1 relative min-h-[200px]">
               {replayData.timingOnly && !Object.keys(frame.drivers).length &&
                 <p className="absolute inset-x-0 top-4 text-center text-sm text-amber-200">No timing samples in this interval</p>}
-              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" role="img"
-                aria-label={`Track map for ${replayData.eventName}, lap ${currentLap} of ${totalLaps}. Leader: ${leaderboard[0]?.code || 'unknown'}.`} />
+              <ReplayCanvas replay={replayData} frameIndex={frameIdx} playhead={playhead}
+                playing={playing} speed={speed} onFrame={setFrameIdx} selectedDriver={selectedDriver}
+                label={`Track map for ${replayData.eventName}, lap ${currentLap} of ${totalLaps}. Leader: ${leaderboard[0]?.code || 'unknown'}.`} />
             </div>
+
+            {playing && frameIdx === totalFrames - 1 && chunksLoaded.loaded < chunksLoaded.total && !loadError && (
+              <p className="px-4 py-2 text-xs text-cyan-200" role="status">Buffering the next replay segment…</p>
+            )}
 
             {/* Progress Bar */}
             <div className="px-4 py-2 border-t border-white/[0.06] shrink-0">
-              <input type="range" aria-label="Replay position" min={0} max={Math.max(0, totalFrames - 1)} value={frameIdx} onChange={(e) => setFrameIdx(+e.target.value)}
+              <input type="range" aria-label="Replay position" min={0} max={Math.max(0, totalFrames - 1)} value={frameIdx} onChange={(e) => seek(+e.target.value)}
                 className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
                 style={{ background: `linear-gradient(to right, #e10600 ${totalFrames > 1 ? (frameIdx / (totalFrames - 1)) * 100 : 0}%, rgba(255,255,255,0.1) 0%)` }} />
               <div className="flex justify-between text-[0.6rem] text-[#8c8ca3] mt-1">
@@ -550,12 +416,12 @@ export default function ReplayPage() {
 
             {/* Controls */}
             <div className="min-h-12 flex flex-wrap items-center justify-center gap-1 sm:gap-3 px-1 sm:px-4 border-t border-white/[0.06] shrink-0" style={{ background: 'rgba(12,12,20,0.9)' }}>
-              <button onClick={() => { setFrameIdx(0); setPlaying(false); }} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Restart" aria-label="Restart">⏮</button>
-              <button onClick={() => setFrameIdx((p) => Math.max(0, p - 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Rewind" aria-label="Rewind">⏪</button>
+              <button onClick={() => { seek(0); setPlaying(false); }} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Restart" aria-label="Restart">⏮</button>
+              <button onClick={() => seek((p) => Math.max(0, p - 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Rewind" aria-label="Rewind">⏪</button>
               <button onClick={togglePlay} className="w-11 h-11 rounded-full bg-[#e10600] flex items-center justify-center text-white text-lg shadow-[0_0_16px_rgba(225,6,0,0.4)]" title="Play/Pause" aria-label={playing ? 'Pause' : 'Play'}>
                 {playing ? '⏸' : '▶'}
               </button>
-              <button onClick={() => setFrameIdx((p) => Math.min(totalFrames - 1, p + 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Forward" aria-label="Forward">⏩</button>
+              <button onClick={() => seek((p) => Math.min(totalFrames - 1, p + 20))} className="w-9 h-9 rounded-md bg-[#12121e] border border-white/[0.08] flex items-center justify-center text-white hover:border-[#e10600] transition-colors" title="Forward" aria-label="Forward">⏩</button>
               <div className="flex gap-0.5 sm:gap-1 sm:ml-3">
                 {(replayData.timingOnly ? [1, 5, 10, 20] : [0.5, 1, 2, 4]).map((s) => (
                   <button key={s} onClick={() => setSpeed(s)}

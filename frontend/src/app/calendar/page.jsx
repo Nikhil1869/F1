@@ -1,9 +1,10 @@
 'use client';
 
-import { ErrorState } from '@/components/ui/AsyncState';
+import { ErrorState, LoadingState } from '@/components/ui/AsyncState';
+import { CardGridSkeleton } from '@/components/ui/Skeleton';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useApi } from '@/hooks/useApi';
 import { getCalendar } from '@/lib/api';
 import { seasonOptions } from '@/lib/constants';
 import GlassCard from '@/components/ui/GlassCard';
@@ -76,35 +77,16 @@ const STATUS_LABEL = { completed: 'Completed', next: 'Next race', upcoming: 'Upc
 
 export default function CalendarPage() {
   const [year, setYear] = useState(String(new Date().getUTCFullYear()));
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [requestedYear, setRequestedYear] = useState(year);
+  const calendar = useApi(`calendar|${requestedYear}`, (signal) => getCalendar(requestedYear, signal));
+  const { data, loading, error } = calendar;
   const [timeMode, setTimeMode] = useState('local');
   const [now, setNow] = useState(() => Date.now());
 
-  const load = async (y = year) => {
-    setLoading(true);
-    setError(null);
-    try {
-      setData(await getCalendar(y));
-    } catch (e) {
-      setData(null);
-      setError(e);
-    } finally {
-      setLoading(false);
-    }
+  const load = () => {
+    if (requestedYear === year) calendar.retry();
+    else setRequestedYear(year);
   };
-
-  // Load the current season on first visit.
-  useEffect(() => {
-    let active = true;
-    getCalendar(new Date().getUTCFullYear())
-      .then((res) => active && setData(res))
-      .catch((e) => active && setError(e));
-    return () => {
-      active = false;
-    };
-  }, []);
 
   // Tick once a second; the countdown is derived from the UTC start time,
   // so it stays correct however long the page is open.
@@ -129,8 +111,8 @@ export default function CalendarPage() {
               {seasonOptions().map((y) => <option key={y} value={y}>{y}</option>)}
             </Select>
           </label>
-          <Button onClick={() => load()} disabled={loading}>
-            {loading ? 'Loading…' : 'Load calendar'}
+          <Button onClick={load} disabled={loading && requestedYear === year}>
+            {loading && requestedYear === year ? 'Loading…' : 'Load calendar'}
           </Button>
           <fieldset className="flex items-center gap-3 text-xs text-[#9a9ab0] ml-auto">
             <legend className="sr-only">Time zone</legend>
@@ -147,15 +129,19 @@ export default function CalendarPage() {
       </GlassCard>
 
       {error && (
-        <ErrorState error={error} onRetry={() => load()} />
+        <ErrorState error={error} onRetry={calendar.retry} />
       )}
 
+      {loading && <LoadingState label={`Loading the ${requestedYear} race calendar…`}>
+        <CardGridSkeleton count={3} />
+      </LoadingState>}
+
       {data && !loading && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <>
           {next && (
             <GlassCard className="mb-6 relative overflow-hidden flex flex-col items-center py-10 text-center">
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, rgba(225,6,0,0.15) 0%, transparent 70%)' }} />
-              <div className="text-[10px] text-[#e10600] font-bold tracking-[4px] uppercase mb-1">NEXT RACE</div>
+              <div className="text-[10px] text-[#ff746a] font-bold tracking-[4px] uppercase mb-1">NEXT RACE</div>
               <h2 className="text-3xl font-black text-white tracking-tight">
                 <span aria-hidden="true">{next.flag}</span> {next.name}
               </h2>
@@ -179,10 +165,10 @@ export default function CalendarPage() {
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {data.races.map((race) => (
               <li key={race.round}>
-                <GlassCard className={`h-full flex flex-col relative overflow-hidden ${race.status === 'completed' ? 'opacity-90' : race.status === 'next' ? 'border-[#e10600]/50' : ''}`}>
+                <GlassCard className={`h-full flex flex-col relative overflow-hidden ${race.status === 'next' ? 'border-[#e10600]/50' : ''}`}>
                   <div className="flex items-center justify-between mb-3 border-b border-white/[0.06] pb-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-black text-[#e10600] tracking-widest">R{race.round}</span>
+                      <span className="text-xs font-black text-[#ff746a] tracking-widest">R{race.round}</span>
                       <span className="text-xl" aria-hidden="true">{race.flag}</span>
                     </div>
                     <div className="text-[10px] text-[#9a9ab0] uppercase tracking-widest font-semibold">{STATUS_LABEL[race.status]}</div>
@@ -212,7 +198,7 @@ export default function CalendarPage() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </>
       )}
     </div>
   );

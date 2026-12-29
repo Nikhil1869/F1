@@ -167,3 +167,34 @@ test('analyze a race, toggle a driver and change races', async ({ page }) => {
   await race.selectOption('1');
   await expect(page.getByRole('heading', { name: /Fastest Laps/ })).toHaveCount(0);
 });
+
+
+test('calendar: a newer season can load while the first request is pending', async ({ page }) => {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const initial = String(new Date().getUTCFullYear());
+  const selected = initial === '2025' ? '2024' : '2025';
+  await page.route('**/api/calendar/season?*', async (route) => {
+    if (new URL(route.request().url()).searchParams.get('year') !== initial) {
+      await route.continue();
+      return;
+    }
+    await pending;
+    await route.fulfill({ status: 503, json: { error: 'Stale calendar request' } });
+  });
+  try {
+    await page.goto('/calendar');
+    await expect(page.getByRole('button', { name: 'Loading…' })).toBeDisabled();
+    await page.getByLabel('Season:').selectOption(selected);
+    const newResponse = page.waitForResponse((response) =>
+      response.url().includes('/api/calendar/season?') &&
+      new URL(response.url()).searchParams.get('year') === selected);
+    await page.getByRole('button', { name: 'Load calendar' }).click();
+    expect((await newResponse).ok()).toBe(true);
+    release();
+    await expect(page.getByText('Stale calendar request')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Load calendar' })).toBeEnabled();
+  } finally {
+    release();
+  }
+});

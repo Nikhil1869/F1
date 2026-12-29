@@ -2,14 +2,10 @@
 
 Explore a Grand Prix from the classification down to a corner. Race timing, telemetry and season data come from different providers, with different clocks and coverage. F1 Data Lab puts them on comparable axes, explains estimates and lets a reader retrace a claim to its source.
 
-**The public results explorer is live.** Explore 274 Grand Prix classifications across 2014–2026, see places gained from the grid, track Grand Prix points through any round, and share a two-driver comparison. [Open the public results explorer](https://nikhil1869.github.io/F1/)
-
-[![Two-driver comparison in the live results explorer](docs/screenshots/public-results.png)](https://nikhil1869.github.io/F1/?year=2024&round=16&view=compare&driver1=LEC&driver2=VER)
-
-The Flask and Next.js telemetry app has a separate deployment status. [Verification and limitations](docs/RELEASE_READINESS.md)
+**Full application release status.** Run the Next.js and Flask application locally using the setup below. Public replay hosting is still on hold. The [release report](docs/RELEASE_READINESS.md) records the exact deployment blockers.
 
 ![Dashboard on the local production build](docs/screenshots/dashboard.png)
-![Italian GP on the replay canvas](docs/screenshots/replay.png)
+![Chinese Grand Prix on the replay canvas](docs/screenshots/replay-playback.png)
 
 ## Explore
 
@@ -18,6 +14,8 @@ The Flask and Next.js telemetry app has a separate deployment status. [Verificat
 - Follow the calendar, replay a race on Canvas, select a car and seek by lap. Running order between timing samples is estimated. Final classification uses the provider's positions when available.
 - [Prepare all 275 Grand Prix replays for 2014–2026](docs/REPLAY_ARCHIVE.md) for local playback. Cached telemetry takes priority. Other races use recorded lap times to estimate locations.
 - Try the optional 100-credit fantasy challenge, examine the experimental podium model or ask “Who won 2023 round 1?” without an AI key. Sign in from the replay picker to bookmark an event and save or restore your five-driver fantasy team.
+
+The separate [results explorer](https://nikhil1869.github.io/F1/) covers 274 results from the public F1DB snapshot. It offers standings and driver comparisons from that dataset.
 
 ## Run on Windows
 
@@ -64,7 +62,7 @@ npm.cmd --prefix frontend test -- --maxWorkers=1
 npm.cmd --prefix frontend run build
 ```
 
-[Browser and integration testing](docs/TESTING.md) · [Deployment and rollback](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
+[Feature and release verification](docs/FULL_APP_VERIFICATION.md) · [Browser and integration testing](docs/TESTING.md) · [Deployment and rollback](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md)
 
 ## Sources and rights
 

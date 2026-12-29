@@ -11,7 +11,9 @@
  */
 
 import PageHeader from "@/components/ui/PageHeader";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useApi } from "@/hooks/useApi";
+import { ErrorState } from "@/components/ui/AsyncState";
 import { useSessionLoader } from "@/hooks/useSessionLoader";
 import StrategyGanttChart from "@/components/StrategyGanttChart";
 import { getStrategy } from "@/lib/api";
@@ -70,28 +72,15 @@ export default function StrategyPage() {
   // Laps are enough for stints — no need for the heavy telemetry load.
   const {
     loading: sessionLoading,
-    error: sessionError,
+    issue: sessionError,
+    retry: retrySession,
     ready: sessionReady,
   } = useSessionLoader(validYear ? year : null, validRound ? round : null, sessionType, false);
 
-  const [result, setResult] = useState({ key: null, data: null, error: null });
-  const [selected, setSelected] = useState(null);
-
-  useEffect(() => {
-    if (!sessionReady || !requestKey) return undefined;
-    let cancelled = false;
-    getStrategy(year, round, sessionType)
-      .then((json) => !cancelled && setResult({ key: requestKey, data: json, error: null }))
-      .catch((err) => !cancelled && setResult({ key: requestKey, data: null, error: err.message }));
-    return () => {
-      cancelled = true;
-    };
-  }, [sessionReady, requestKey, year, round]);
-
-  const current = result.key === requestKey;
-  const data = current ? result.data : null;
-  const dataError = current ? result.error : null;
-  const dataLoading = sessionReady && !current;
+  const strategy = useApi(sessionReady ? requestKey : null, (signal) => getStrategy(year, round, sessionType, signal));
+  const { data, loading: dataLoading, error: dataError } = strategy;
+  const [selection, setSelected] = useState(null);
+  const selected = data && selection?.key === requestKey ? selection : null;
   const inputError = !validYear
     ? `Year must be between 2018 and ${maxYear}.`
     : !validRound
@@ -123,7 +112,7 @@ export default function StrategyPage() {
               min={2018}
               max={maxYear}
               aria-label="Season year"
-              onChange={(e) => setYear(Number(e.target.value))}
+              onChange={(e) => { setSelected(null); setYear(Number(e.target.value)); }}
               style={{ width: "90px", fontFamily: "var(--font-mono)", fontSize: "13px" }}
             />
           </div>
@@ -145,7 +134,7 @@ export default function StrategyPage() {
               min={1}
               max={30}
               aria-label="Round number"
-              onChange={(e) => setRound(Number(e.target.value))}
+              onChange={(e) => { setSelected(null); setRound(Number(e.target.value)); }}
               style={{ width: "90px", fontFamily: "var(--font-mono)", fontSize: "13px" }}
             />
           </div>
@@ -159,18 +148,9 @@ export default function StrategyPage() {
 
       {/* ── Errors ────────────────────────────────────────────────────── */}
       {(inputError || sessionError || dataError) && (
-        <div
-          style={{
-            padding: "12px 16px",
-            background: "var(--color-background-danger)",
-            border: "0.5px solid var(--color-border-danger)",
-            borderRadius: "var(--border-radius-md)",
-            color: "var(--color-text-danger)",
-            fontSize: "13px",
-            marginBottom: "1rem",
-          }}
-        >
-          {inputError || sessionError || dataError}
+        <div className="mb-4">
+          <ErrorState error={inputError || sessionError || dataError}
+            onRetry={dataError ? strategy.retry : retrySession} />
         </div>
       )}
 
@@ -193,7 +173,7 @@ export default function StrategyPage() {
           <StrategyGanttChart
             data={data}
             loading={dataLoading}
-            onStintClick={(driver, stint) => setSelected({ driver, stint })}
+            onStintClick={(driver, stint) => setSelected({ key: requestKey, driver, stint })}
           />
 
           {/* ── Selected stint detail panel ───────────────────────────── */}
@@ -225,6 +205,7 @@ export default function StrategyPage() {
                 </span>
               )}
               <button
+                type="button" aria-label="Close stint details"
                 onClick={() => setSelected(null)}
                 style={{
                   marginLeft: "auto",

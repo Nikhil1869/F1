@@ -1,0 +1,53 @@
+name: Release the full application
+
+# The candidate branch can be released without changing the default branch.
+# A release tag is an explicit deployment request. Regular pushes only run CI.
+on:
+  push:
+    tags: ['full-app-v*']
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: full-app-production
+  cancel-in-progress: false
+
+jobs:
+  verify-revision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require the current candidate and successful CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git fetch origin refs/heads/nikhil/f1-production-ready
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          sha=$(git rev-parse HEAD)
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&event=push" --jq '.workflow_runs[0].conclusion')
+          test "$result" = success
+  deploy:
+    needs: verify-revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    environment: full-app-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests==2.34.2
+      - name: Deploy the verified revision and check the public site
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
+          VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          FULL_APP_URL: ${{ vars.FULL_APP_URL }}
+        run: python -m scripts.release.deploy_full_app

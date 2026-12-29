@@ -65,3 +65,15 @@ export function frameForLap(frames = [], lap) {
   const idx = frames.findIndex((f) => (f.lap || 1) >= lap);
   return idx === -1 ? Math.max(0, frames.length - 1) : idx;
 }
+
+
+// Interpolate the displayed marker only. Timing, order and classifications
+// use the stored source samples. Do not draw across pit or retirement changes.
+export function replayMarker(sample, next, fraction) {
+  if (!next || !fraction || next.retired || Boolean(sample.inPit) !== Boolean(next.inPit) ||
+      !Number.isFinite(next.x) || !Number.isFinite(next.y)) return sample;
+  return {
+    x: sample.x + (next.x - sample.x) * fraction,
+    y: sample.y + (next.y - sample.y) * fraction,
+  };
+}

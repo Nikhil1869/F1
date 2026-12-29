@@ -20,7 +20,7 @@ npm.cmd --prefix frontend run test:e2e -- --project=desktop --grep "register,|hi
 Remove-Item Env:E2E_DEV
 ```
 
-Playwright starts a fixture API on 5055 and a separate Next build on 3100. Run one suite at a time. The fixture server intentionally has no model or LLM. The browser checks include proxy identity, auth and replay ownership journeys, comparison, outage recovery, keyboard support and automated accessibility checks. A synthetic fixture is never evidence of historical race accuracy. Use the actual local build on 3000 for real-data checks.
+Playwright starts a fixture API on 5055 and a separate Next build on 3100. Run one suite at a time. The fixture server intentionally has no model or LLM. The browser checks include proxy identity, auth and replay ownership journeys, comparison, outage recovery, keyboard support and automated accessibility checks. The tablet project also runs the page and layout checks at 820 × 1180. A synthetic fixture is never evidence of historical race accuracy. Use the actual local build on 3000 for real-data checks.
 
 ## Database integration
 

@@ -1,5 +1,22 @@
 # Local performance report · 16 December 2026
 
+## Playback rendering update
+
+The same local browser loaded each prepared race three times with a fresh Chromium page, 1440×925 viewport, normal motion preference, local Next.js production build and packed data over loopback. First-canvas times include the browser test click and scheduling overhead. Draw frequency counts actual canvas draws over 2.5 seconds after seeking to 25% and pressing Play at the default speed. Rendering between samples estimates only the visual marker. The underlying telemetry, timing, order and final classification are unchanged.
+
+| Workload | Before first canvas | After first canvas | Before / after draws per second | After p95 draw interval |
+|---|---:|---:|---:|---:|
+| 2024 Chinese GP, prepared telemetry | 717 ms median | 636 ms median | 0.4 / 60.0 | 18.0 ms |
+| 2014 Australian GP, historical timing | 517 ms median | 518 ms median | 20.0 / 60.4 | 17.9 ms |
+
+The old dashboard-sized canvas resized its backing buffer for each sample. The new canvas rebuilds the circuit backdrop on resize or circuit change, and interpolates car positions in a browser animation frame. Reduced-motion users see the original sample cadence. These draw counts characterize this desktop Chromium run. Display smoothness on other devices, public LCP, field INP, and public CLS need measurements after deployment.
+
+On the latest local dashboard build, one desktop Chromium run measured LCP at 1.09 s and cumulative observed layout shift at 0.0016. A 390px mobile viewport run measured 0.65 s and 0.00045. Opening the dashboard's learning disclosure reached the second animation callback after 24 ms on desktop and 38 ms on mobile. Chromium reported event durations of 96 ms and 88 ms for those clicks. These are individual lab observations on a local machine, not field INP or percentile scores. No pre-change dashboard trace is available for comparison.
+
+In a separate loopback HTTP probe, 12 warm requests per endpoint produced these nearest-rank p95 response latencies, including client transfer and JSON decompression. Replay sessions 145 ms, historical timing replay 80 ms, a packed telemetry chunk 296 ms, dashboard race points 294 ms, and health 31 ms. The first dashboard request in that run took 4.52 s. The standings probe encountered a 429 and has no p95 reported. The earlier cold provider timings below are separate from these warm and prepared tests.
+
+Run `node frontend/e2e/replay-performance.mjs` after installing the private archive and starting a local production build. Set `REPLAY_TEST_URL` to run against a different local port. The reproducible probe places its start mark at click dispatch, so it excludes locator wait time.
+
 ## Repeated replay chunks
 
 Windows, Python 3.11.9, Flask test client, gzip, four threads, 16 requests after one disk load. Historical real replay JSON was copied into the ignored cache for repeatability. Each invocation starts a fresh process. The baseline is the supplied candidate before encoding reuse. No provider calls are needed on this path. Command from the repository root with the development environment active:

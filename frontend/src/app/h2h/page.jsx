@@ -43,13 +43,13 @@ export default function HeadToHeadPage() {
   const [chosen1, setD1] = useState('');
   const [chosen2, setD2] = useState('');
   const [submitted, setSubmitted] = useState(null);
-  const roster = useApi(`roster|${year}`, () => getH2HDrivers(year));
+  const roster = useApi(`roster|${year}`, (signal) => getH2HDrivers(year, signal));
   const drivers = roster.data?.drivers || [];
   const codes = drivers.map((entry) => entry.driver);
   const d1 = codes.includes(chosen1) ? chosen1 : codes[0] || '';
   const d2 = codes.includes(chosen2) ? chosen2 : codes.find((code) => code !== d1) || '';
   const key = d1 && d2 && d1 !== d2 ? `${year}|${d1}|${d2}` : null;
-  const comparison = useApi(key && key === submitted ? key : null, () => compareH2H(year, d1, d2));
+  const comparison = useApi(key && key === submitted ? key : null, (signal) => compareH2H(year, d1, d2, signal));
   const {data, loading} = comparison;
   const load = () => {
     if (key === submitted) comparison.retry();

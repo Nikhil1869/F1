@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampFrame, fitTransform, frameForLap, framesFor, makeProjector, runningOrder } from '../replayMath';
+import { clampFrame, fitTransform, frameForLap, framesFor, makeProjector, runningOrder, replayMarker } from '../replayMath';
 
 describe('makeProjector', () => {
   it('flips Y so north (larger y) is drawn higher on the canvas', () => {
@@ -72,4 +72,21 @@ it('uses the published finish only at the end, including missing late samples', 
   const info = { VER: { position: 1 }, PER: { position: 2 }, TSU: { position: 11 } };
   expect(runningOrder(cars, info)[0].code).toBe('TSU');
   expect(runningOrder(cars, info, true).map((d) => d.code)).toEqual(['VER', 'PER', 'TSU']);
+});
+
+
+describe('replayMarker', () => {
+  it('moves the marker between recorded samples without changing source positions', () => {
+    const a = { x: 10, y: 20, lap: 2 };
+    const b = { x: 20, y: 40, lap: 2 };
+    expect(replayMarker(a, b, 0.25)).toEqual({ x: 12.5, y: 25 });
+    expect(a).toEqual({ x: 10, y: 20, lap: 2 });
+  });
+
+  it('holds position across pit entry, retirement, and unavailable data', () => {
+    const sample = { x: 10, y: 20 };
+    expect(replayMarker(sample, { x: 20, y: 40, inPit: true }, 0.5)).toBe(sample);
+    expect(replayMarker(sample, { x: 20, y: 40, retired: true }, 0.5)).toBe(sample);
+    expect(replayMarker(sample, null, 0.5)).toBe(sample);
+  });
 });

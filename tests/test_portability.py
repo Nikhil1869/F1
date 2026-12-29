@@ -16,6 +16,23 @@ def test_neon_requires_verified_tls():
     assert url.query["channel_binding"] == "require"
 
 
+def test_neon_migration_uses_direct_host_and_preserves_tls():
+    from config import database_uri
+    from sqlalchemy.engine import make_url
+
+    pooled = "postgresql://test@ep-demo-pooler.us-east-2.aws.neon.tech/test"
+    normal = make_url(database_uri(pooled))
+    direct = make_url(database_uri(normal.render_as_string(), neon_direct=True))
+    assert normal.host == "ep-demo-pooler.us-east-2.aws.neon.tech"
+    assert direct.host == "ep-demo.us-east-2.aws.neon.tech"
+    assert direct.query == normal.query
+
+    generic = "postgresql://test@example-pooler.local/test"
+    assert (
+        make_url(database_uri(generic, neon_direct=True)).host == "example-pooler.local"
+    )
+
+
 def test_bad_bundle_does_not_write(tmp_path, monkeypatch):
     from scripts import replay_bundle
 

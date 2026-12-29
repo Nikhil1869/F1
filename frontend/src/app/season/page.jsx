@@ -16,7 +16,7 @@ import { CardGridSkeleton, MetricSkeleton } from '@/components/ui/Skeleton';
 
 export default function SeasonPage() {
   const [year, setYear] = useState(String(new Date().getUTCFullYear()));
-  const { data, error, loading, retry } = useApi(`standings|${year}`, () => getSeasonStandings(year));
+  const { data, error, loading, retry } = useApi(`standings|${year}`, (signal) => getSeasonStandings(year, signal));
 
   const buildProgressionData = (progression, rounds) => {
     if (!progression || !rounds) return [];

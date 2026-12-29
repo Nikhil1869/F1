@@ -57,11 +57,11 @@ export function buildLapReplay(data) {
   };
 }
 
-export function sampleLapFrame(replay, index) {
+export function sampleLapFrame(replay, index, timeSeconds) {
   const frame = replay.frames[index];
   if (!frame || !replay.timingOnly) return frame;
   const { distances, length, track } = replay;
-  const time = Math.round(frame.t * 1000);
+  const time = Math.round((timeSeconds ?? frame.t) * 1000);
   const drivers = {};
   for (const [code, info] of Object.entries(replay.drivers)) {
     const spans = info.spans;

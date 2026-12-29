@@ -113,7 +113,7 @@ def resolve_secret_key(raw=None, is_production=None):
     return value
 
 
-def database_uri(value):
+def database_uri(value, *, neon_direct=False):
     from sqlalchemy.engine import make_url
     from sqlalchemy.exc import ArgumentError
 
@@ -123,6 +123,10 @@ def database_uri(value):
             return value
         if url.drivername in {"postgres", "postgresql", "postgresql+psycopg"} and url.database:
             if (url.host or "").lower().endswith((".neon.tech", ".neon.build")):
+                if neon_direct:
+                    # PgBouncer uses transaction pooling. Alembic needs a direct connection.
+                    endpoint, _, region = url.host.lower().partition(".")
+                    url = url.set(host=f"{endpoint.removesuffix('-pooler')}.{region}")
                 url = url.update_query_dict({"sslmode": "verify-full", "sslrootcert": "system",
                                              "connect_timeout": "10", "channel_binding": "require"})
             return url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)

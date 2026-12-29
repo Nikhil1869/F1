@@ -2,7 +2,7 @@
 
 import { ErrorState } from '@/components/ui/AsyncState';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
@@ -32,21 +32,11 @@ function CustomTooltip({ active, payload, label }) {
 }
 
 export default function DashboardPage() {
-  const [data, setData] = useState(null);
+  const { data, loading, error, retry } = useApi('dashboard-points', (signal) => getTeamPoints(undefined, undefined, signal));
   const year = new Date().getUTCFullYear();
   const schedule = useApi(`schedule|${year}`, (signal) => getEvents(year, signal));
   const next = schedule.data?.events?.find((event) => event.sessions?.some((s) => s.id === 'R' && s.status === 'upcoming'));
   const [team, setTeam] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    getTeamPoints()
-      .then(setData)
-      .catch((e) => setError(e))
-      .finally(() => setLoading(false));
-  }, []);
-
   if (loading) {
     return (
       <div className="max-w-6xl mx-auto px-5 pb-16">
@@ -67,7 +57,7 @@ export default function DashboardPage() {
       <HeroSection />
 
       {error && (
-        <ErrorState error={error} onRetry={() => window.location.reload()} />
+        <ErrorState error={error} onRetry={retry} />
       )}
       {data && (
         <p className="mb-4 text-xs text-[#8c8ca3]">

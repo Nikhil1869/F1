@@ -29,31 +29,37 @@ const FRIENDLY = {
   504: 'The request took too long. Please try again.',
 };
 
+let slowRequests = 0;
+
+function reportSlowRequests(change) {
+  slowRequests += change;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('f1:api-wait', { detail: slowRequests }));
+  }
+}
+
 async function request(url, opts = {}) {
-  let res;
-  const notify = (event) => {
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event(event));
-  };
-  const slow = setTimeout(() => notify('api-slow'), 7000);
+  let waiting = false;
+  const slow = setTimeout(() => {
+    waiting = true;
+    reportSlowRequests(1);
+  }, 7000);
   try {
-    res = await fetch(url, {
+    const res = await fetch(url, {
       credentials: 'same-origin',
       ...opts,
       headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
     });
-  } catch {
+    const body = await res.json().catch(() => null);
+    opts.signal?.throwIfAborted();
+    return { res, body };
+  } catch (error) {
+    if (opts.signal?.aborted) throw error;
     throw new ApiError('Could not reach the server. Check your connection and try again.', 0, null);
   } finally {
     clearTimeout(slow);
-    notify('api-response');
+    if (waiting) reportSlowRequests(-1);
   }
-  let body = null;
-  try {
-    body = await res.json();
-  } catch {
-    body = null;
-  }
-  return { res, body };
 }
 
 /** GET/POST JSON; throws ApiError with a human-readable message on failure. */
@@ -72,8 +78,8 @@ const q = (params) =>
   ).toString();
 
 // Dashboard & telemetry
-export const getTeamPoints = (year, round) =>
-  fetchJSON(year && round ? `/api/data/team-points?${q({ year, round })}` : '/api/data/team-points');
+export const getTeamPoints = (year, round, signal) =>
+  fetchJSON(year && round ? `/api/data/team-points?${q({ year, round })}` : '/api/data/team-points', { signal });
 export const getTelemetry = ({ year, round, session, d1, d2, lap1 = 'fastest', lap2 = 'fastest', resolution }, signal) =>
   fetchJSON(`/api/data/telemetry?${q({ year, round, session, d1, d2, lap1, lap2, resolution })}`, { signal });
 
@@ -87,7 +93,7 @@ export const sendChat = (message, context = {}) =>
   fetchJSON('/api/chat', { method: 'POST', body: JSON.stringify({ message, context }) });
 
 // Season
-export const getSeasonStandings = (year) => fetchJSON(`/api/season/standings?${q({ year })}`);
+export const getSeasonStandings = (year, signal) => fetchJSON(`/api/season/standings?${q({ year })}`, { signal });
 
 // Fantasy
 export const getFantasyDrivers = () => fetchJSON('/api/fantasy/drivers');
@@ -116,8 +122,8 @@ export const logout = () => fetchJSON('/api/auth/logout', { method: 'POST' });
 export const getMe = () => fetchJSON('/api/auth/me');
 
 // Head to head
-export const getH2HDrivers = (year) => fetchJSON(`/api/h2h/drivers?${q({ year })}`);
-export const compareH2H = (year, d1, d2) => fetchJSON(`/api/h2h/compare?${q({ year, d1, d2 })}`);
+export const getH2HDrivers = (year, signal) => fetchJSON(`/api/h2h/drivers?${q({ year })}`, { signal });
+export const compareH2H = (year, d1, d2, signal) => fetchJSON(`/api/h2h/compare?${q({ year, d1, d2 })}`, { signal });
 
 // Lap times
 export const getLaptimeRaces = (year) => fetchJSON(`/api/laptimes/sessions?${q({ year })}`);
@@ -133,11 +139,11 @@ export async function analyzeLaptimes(year, round, signal) {
 }
 
 // Calendar
-export const getCalendar = (year) => fetchJSON(`/api/calendar/season?${q({ year })}`);
+export const getCalendar = (year, signal) => fetchJSON(`/api/calendar/season?${q({ year })}`, { signal });
 
 // Strategy & radar
-export const getStrategy = (year, round, session = 'R') => fetchJSON(`/api/strategy?${q({ year, round, session })}`);
-export const getRadar = (year, driver) => fetchJSON(`/api/radar?${q({ year, driver })}`);
+export const getStrategy = (year, round, session = 'R', signal) => fetchJSON(`/api/strategy?${q({ year, round, session })}`, { signal });
+export const getRadar = (year, driver, signal) => fetchJSON(`/api/radar?${q({ year, driver })}`, { signal });
 
 // Catalog: dependent selectors (season → Grand Prix → session → driver → lap)
 export const getSeasons = () => fetchJSON('/api/seasons');

@@ -1,7 +1,9 @@
 "use client";
 
 import PageHeader from "@/components/ui/PageHeader";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useApi } from "@/hooks/useApi";
+import { ErrorState, LoadingState } from "@/components/ui/AsyncState";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip, Legend } from "recharts";
 import { TEAM_COLORS, DRIVERS } from "@/lib/constants";
 import { getH2HDrivers, getRadar } from "@/lib/api";
@@ -27,64 +29,18 @@ function GlassCard({ children, style = {} }) {
 
 export default function RadarPage() {
   const [year, setYear] = useState(2024);
-  const [driver, setDriver] = useState("VER");
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [driverList, setDriverList] = useState(DRIVERS);
+  const [preferredDriver, setDriver] = useState("VER");
   const maxYear = new Date().getUTCFullYear();
   const validYear = Number.isInteger(year) && year >= 2018 && year <= maxYear;
-
-  // Driver list for the chosen season (falls back to a static list).
-  useEffect(() => {
-    if (!validYear) return undefined;
-    let active = true;
-    getH2HDrivers(year)
-      .then((res) => {
-        const codes = (res.drivers || []).map((d) => d.driver);
-        if (active && codes.length) {
-          setDriverList(codes);
-          setDriver((current) => codes.includes(current) ? current : codes[0]);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [year, validYear]);
-
-  useEffect(() => {
-    let active = true;
-
-    async function fetchRadar() {
-      if (!validYear) {
-        setLoading(false);
-        setData(null);
-        setError(`Season must be between 2018 and ${maxYear}.`);
-        return;
-      }
-      setLoading(true);
-      setError(null);
-      setData(null);
-
-      try {
-        const json = await getRadar(year, driver);
-        if (active) {
-          setData(json);
-        }
-      } catch (err) {
-        if (active) setError(err.message);
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    fetchRadar();
-
-    return () => {
-      active = false;
-    };
-  }, [year, driver, validYear, maxYear]);
+  const roster = useApi(validYear ? `roster|${year}` : null, (signal) => getH2HDrivers(year, signal));
+  const codes = (roster.data?.drivers || []).map((entry) => entry.driver);
+  const driverList = codes.length ? codes : DRIVERS;
+  const driver = driverList.includes(preferredDriver) ? preferredDriver : driverList[0];
+  const radar = useApi(validYear && !roster.loading ? `radar|${year}|${driver}` : null,
+    (signal) => getRadar(year, driver, signal));
+  const { data } = radar;
+  const loading = roster.loading || radar.loading;
+  const error = validYear ? radar.error : `Season must be between 2018 and ${maxYear}.`;
 
   // Try to use team color for the driver, fallback to a nice energetic color
   const driverColor = data?.team ? TEAM_COLORS[data.team] : "#E10600";
@@ -128,6 +84,7 @@ export default function RadarPage() {
             <select
               value={driver}
               aria-label="Driver"
+              disabled={roster.loading}
               onChange={(e) => setDriver(e.target.value)}
               style={{
                 width: "120px",
@@ -140,7 +97,7 @@ export default function RadarPage() {
                 color: "var(--color-text-primary)"
               }}
             >
-              {(driverList.includes(driver) ? driverList : [driver, ...driverList]).map((d) => (
+              {driverList.map((d) => (
                 <option key={d} value={d}>{d}</option>
               ))}
             </select>
@@ -148,19 +105,13 @@ export default function RadarPage() {
         </div>
       </GlassCard>
 
-      {/* Errors */}
-      {error && (
-        <div style={{ padding: "16px", background: "var(--color-background-danger)", color: "var(--color-text-danger)", borderRadius: "var(--border-radius-md)", marginBottom: "1.5rem" }}>
-          {error}
-        </div>
-      )}
-
-      {/* Loading */}
-      {loading && (
-        <div style={{ display: "flex", justifyContent: "center", padding: "4rem" }}>
-          <span style={{ color: "var(--color-text-secondary)", fontSize: "14px" }}>Loading stats for {driver} in {year}...</span>
-        </div>
-      )}
+      {roster.error && <div className="mb-4">
+        <ErrorState error={roster.error} onRetry={roster.retry} />
+      </div>}
+      {error && <div className="mb-4">
+        <ErrorState error={error} onRetry={radar.retry} />
+      </div>}
+      {loading && <LoadingState label={`Loading stats for ${driver} in ${year}…`} />}
 
       {/* Chart */}
       {data && !loading && (

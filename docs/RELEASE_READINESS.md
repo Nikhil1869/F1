@@ -2,7 +2,11 @@
 
 **RELEASE HOLD — VERIFIED BLOCKERS REMAIN**
 
-The requested deployment is limited to $0. Neither a public frontend nor a public API has been created. Neon, Render and Vercel require authentication. No production database, billing plan or external replay storage was created. Only the candidate branch is in scope.
+## Public results explorer
+
+The GitHub Pages workflow deployed commit `e22bdefb78a8` at $0. The site provides 274 Grand Prix classifications from the checked-in F1DB snapshot, including points through a selected round and shareable two-driver comparisons. The public JSON matched the locally built artifact. Unauthenticated desktop and mobile Chromium checks verified classification, standings, driver comparison and direct reload. [Live site](https://nikhil1869.github.io/F1/) · [Pages deployment](https://github.com/Nikhil1869/F1/actions/runs/52453413083)
+
+The full telemetry service still requires authenticated Render and Vercel access and cleared redistribution rights for the private replay bundle. The empty Neon Free database migrated to `0002_fantasy` without importing local accounts. The full-app CI rerun surfaced two dependency advisories. The `es-toolkit` lockfile update passed npm audit. Pillow remains a transitive FastF1 dependency with no patched release in the advisory. [JavaScript advisory](https://github.com/advisories/GHSA-mc5p-3gj7-h877) · [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
 
 ## Latest deployment checks
 
@@ -36,7 +40,7 @@ The original four-request path peaked at 302.6 MiB. Precompressing standard chun
 
 ## Public release requirements
 
-Obtain provider access and publication rights, place the cleared immutable bundle in durable free storage, then follow [the ordered deployment and rollback guide](DEPLOYMENT.md). The project cannot publish a verified link until the public checks pass. [Hosted CI](https://github.com/Nikhil1869/F1/actions/workflows/ci.yml) must correspond to the exact candidate head.
+Obtain provider access and publication rights, place the cleared immutable bundle in durable free storage, then follow [the ordered deployment and rollback guide](DEPLOYMENT.md). Publish a full-stack link after the public replay and API checks pass. [Hosted CI](https://github.com/Nikhil1869/F1/actions/workflows/ci.yml) must correspond to the exact candidate head.
 
 ## Prior engineering work
 

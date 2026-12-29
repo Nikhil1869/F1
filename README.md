@@ -2,7 +2,11 @@
 
 Explore a Grand Prix from the classification down to a corner. Race timing, telemetry and season data come from different providers, with different clocks and coverage. F1 Data Lab puts them on comparable axes, explains estimates and lets a reader retrace a claim to its source.
 
-**Release hold.** Public URLs are unverified. The target stack is Vercel Hobby, Render Free and Neon Free. [Verification and limitations](docs/RELEASE_READINESS.md)
+**The public results explorer is live.** Explore 274 Grand Prix classifications across 2014–2026, see places gained from the grid, track Grand Prix points through any round, and share a two-driver comparison. [Open the public results explorer](https://nikhil1869.github.io/F1/)
+
+[![Two-driver comparison in the live results explorer](docs/screenshots/public-results.png)](https://nikhil1869.github.io/F1/?year=2024&round=16&view=compare&driver1=LEC&driver2=VER)
+
+The Flask and Next.js telemetry app has a separate deployment status. [Verification and limitations](docs/RELEASE_READINESS.md)
 
 ![Dashboard on the local production build](docs/screenshots/dashboard.png)
 ![Italian GP on the replay canvas](docs/screenshots/replay.png)

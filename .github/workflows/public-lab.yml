@@ -1,0 +1,42 @@
+name: Publish results explorer
+
+on:
+  push:
+    branches: [nikhil/f1-production-ready]
+    paths:
+      - public-lab/**
+      - data/ml/**
+      - .github/workflows/public-lab.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: f1-public-lab
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python public-lab/build.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy results explorer
+        id: deployment
+        uses: actions/deploy-pages@v4

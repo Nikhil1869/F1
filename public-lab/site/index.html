@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore Grand Prix classifications, compare drivers and see how race results change a season.">
+  <title>F1 Data Lab | Grand Prix Results</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to results</a>
+  <header class="masthead wrap">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>F1 Data Lab</a>
+    <a class="quiet" href="https://github.com/Nikhil1869/F1/tree/nikhil/f1-production-ready">View source <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="heading">
+      <div>
+        <p class="eyebrow">GRAND PRIX RESULTS</p>
+        <h1 id="heading">Read the Race.</h1>
+        <p>See who gained places from the grid, compare any two drivers race by race, and follow the points through a season.</p>
+      </div>
+      <div class="coverage" aria-live="polite">
+        <strong id="race-count">—</strong> Grand Prix classifications
+        <span id="coverage-years">Loading the F1DB snapshot</span>
+      </div>
+    </section>
+    <section id="explore" class="workbench" aria-labelledby="explorer-title" tabindex="-1">
+      <div class="toolbar">
+        <h2 id="explorer-title">Results explorer</h2>
+        <div class="field"><label for="year">Season</label><select id="year" disabled></select></div>
+        <div class="field"><label for="round">Grand Prix</label><select id="round" disabled></select></div>
+        <button class="share" type="button" id="share" disabled>Copy link</button>
+      </div>
+      <p id="status" class="status" role="status">Loading results…</p>
+      <div id="report" hidden>
+        <div class="headline">
+          <div><p class="eyebrow" id="race-meta"></p><h2 id="race-name"></h2></div>
+          <dl class="numbers">
+            <div><dt>Winner</dt><dd id="winner"></dd></div>
+            <div><dt>Started</dt><dd id="winner-grid"></dd></div>
+            <div><dt>Winner points</dt><dd id="winner-points"></dd></div>
+          </dl>
+        </div>
+        <div class="views" aria-label="Show analysis">
+          <button type="button" data-view="race" aria-pressed="true">Race results</button>
+          <button type="button" data-view="season" aria-pressed="false">Season points</button>
+          <button type="button" data-view="compare" aria-pressed="false">Driver comparison</button>
+        </div>
+        <section id="race" aria-labelledby="classification-title">
+          <h3 id="classification-title">Race classification</h3>
+          <p class="muted">Places gained compare the recorded grid position with the finishing position. A dash means the comparison is unavailable.</p>
+          <div class="table-scroll"><table id="race-table" aria-label="Race classification"></table></div>
+        </section>
+        <section id="season" aria-labelledby="standings-title" hidden>
+          <h3 id="standings-title">Points through <span id="points-cutoff"></span></h3>
+          <p class="muted">Totals add Grand Prix points through the selected round. They exclude sprints and championship adjustments. Ties use race wins and then the driver or team name.</p>
+          <label for="group">Rank by</label>
+          <select id="group"><option value="driver">Driver</option><option value="team">Constructor</option></select>
+          <div class="table-scroll"><table id="season-table" aria-label="Points standings"></table></div>
+        </section>
+        <section id="compare" aria-labelledby="compare-title" hidden>
+          <h3 id="compare-title">Driver comparison</h3>
+          <p class="muted">Compare points and finishing positions across the selected season. The head-to-head count uses rounds where both drivers have a finishing position.</p>
+          <div class="compare-fields"><div class="field"><label for="driver-one">Driver 1</label><select id="driver-one"></select></div><div class="field"><label for="driver-two">Driver 2</label><select id="driver-two"></select></div></div>
+          <p class="compare-summary" id="compare-summary" aria-live="polite"></p>
+          <div class="table-scroll"><table id="compare-table" aria-label="Driver comparison by round"></table></div>
+        </section>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to use the results explorer.</noscript>
+  </main>
+  <footer class="wrap footer">
+    <p>Unofficial fan project. Classification snapshot from <a href="https://github.com/f1db/f1db">F1DB</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. F1 Data Lab groups the data by race and calculates the points and comparisons shown here.</p>
+    <p>This edition covers the results available in the repository snapshot. The <a href="https://github.com/Nikhil1869/F1/blob/nikhil/f1-production-ready/docs/REPLAY_ARCHIVE.md">local app</a> also supports timing and telemetry playback.</p>
+  </footer>
+</body>
+</html>

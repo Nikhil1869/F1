@@ -16,3 +16,9 @@ The public default key was development material. Production rejects missing, sho
 See [test commands](TESTING.md). Tests include isolation, malformed input, unsafe production configuration, hostile headers, limits, provider timeouts, corrupt cache and model tampering. Bandit initially reported a low-confidence timeout expression. The bounded numeric timeout is now explicit and covered by a provider test. The initial npm advisories were fixed with compatible lock changes. No security check was disabled for release.
 
 On suspected compromise restrict traffic, rotate affected credentials at the provider, revoke affected sessions, inspect redacted logs, rebuild from a known-good commit, rerun verification and document the incident. Never paste live credentials into an issue. No external penetration test or hosted security validation was performed.
+
+## Pillow ImageMath
+
+Pillow is installed through the FastF1 plotting dependency chain. The Flask process disables the unused `PIL.ImageMath` and `PIL._imagingmath` modules to mitigate [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). Startup fails if another import loaded either of those modules first. This protection applies to the running API and does not patch the installed wheel for unrelated Python processes.
+
+The dependency audit reports this exception only for Pillow 13.0.0 and this advisory, with regression coverage for the import block and the audit decision. Check for a patched release before each dependency update. When the fixed wheel is available, upgrade and remove the exception.

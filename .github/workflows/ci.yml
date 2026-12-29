@@ -34,7 +34,7 @@ jobs:
       - name: Dependency audit (Python)
         run: |
           pip install pip-audit==2.10.1 ruff==0.17.7 bandit==1.9.4
-          pip-audit -r requirements-dev.txt
+          python -m scripts.release.audit_dependencies
           bandit -q -r app.py models.py config.py routes services ml migrations
           ruff format --check migrations scripts/check_postgres.py scripts/perf/replay_probe.py tests/test_release.py tests/test_candidate.py
       - name: Scan Git history

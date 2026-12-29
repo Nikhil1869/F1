@@ -20,7 +20,10 @@ from werkzeug.exceptions import HTTPException
 from config import APP_ENV, BASE_DIR, CACHE_DIR, Config, resolve_accounts_enabled
 from services import metrics
 from services.client_ip import ClientIPMiddleware
+from services.runtime_security import block_unused_image_math
 from services.validation import ValidationError
+
+block_unused_image_math()
 
 
 def _read_version():
